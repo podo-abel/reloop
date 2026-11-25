@@ -1,0 +1,89 @@
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
+import { api, getCsrfCookie } from '../lib/api'
+import type { Role, User } from '../types'
+
+type SignUpData = {
+  name: string
+  email: string
+  phone: string
+  password: string
+  password_confirmation: string
+  terms: boolean
+}
+
+type AuthState = {
+  user: User | null
+  loading: boolean
+  signIn: (login: string, password: string, remember: boolean) => Promise<User>
+  signUp: (data: SignUpData) => Promise<User>
+  signOut: () => Promise<void>
+}
+
+const AuthContext = createContext<AuthState | null>(null)
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  // On page load, ask Laravel who is signed in. A 401 just means nobody.
+  useEffect(() => {
+    api
+      .get('/user')
+      .then((response) => setUser(response.data.data))
+      .catch(() => setUser(null))
+      .finally(() => setLoading(false))
+  }, [])
+
+  const signIn = useCallback(async (login: string, password: string, remember: boolean) => {
+    await getCsrfCookie()
+
+    const response = await api.post('/login', { login, password, remember })
+    setUser(response.data.data)
+
+    return response.data.data as User
+  }, [])
+
+  const signUp = useCallback(async (data: SignUpData) => {
+    await getCsrfCookie()
+
+    const response = await api.post('/register', data)
+    setUser(response.data.data)
+
+    return response.data.data as User
+  }, [])
+
+  const signOut = useCallback(async () => {
+    await api.post('/logout')
+    setUser(null)
+  }, [])
+
+  return (
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut }}>
+      {children}
+    </AuthContext.Provider>
+  )
+}
+
+export function useAuth(): AuthState {
+  const context = useContext(AuthContext)
+
+  if (!context) {
+    throw new Error('useAuth must be used inside AuthProvider')
+  }
+
+  return context
+}
+
+// Where each role lands after signing in.
+export function homeForRole(role: Role): string {
+  if (role === 'admin') {
+    return '/admin'
+  }
+
+  if (role === 'worker') {
+    return '/worker'
+  }
+
+  return '/'
+}
