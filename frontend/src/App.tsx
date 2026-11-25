@@ -1,0 +1,88 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './auth/AuthContext'
+import RequireAuth from './auth/RequireAuth'
+import PublicLayout from './components/PublicLayout'
+import HomePage from './pages/HomePage'
+import ExplorePage from './pages/ExplorePage'
+import SignInPage from './pages/SignInPage'
+import SignUpPage from './pages/SignUpPage'
+import CartPage from './pages/CartPage'
+import SellPage from './pages/SellPage'
+import WorkerOverviewPage from './pages/WorkerOverviewPage'
+import AdminOverviewPage from './pages/AdminOverviewPage'
+import AdminUsersPage from './pages/AdminUsersPage'
+import AdminActivityPage from './pages/AdminActivityPage'
+import NotFoundPage from './pages/NotFoundPage'
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Public pages with the marketplace header and footer */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/explore" element={<ExplorePage />} />
+
+            {/* Customers only. Visitors are sent to sign in first. */}
+            <Route
+              path="/cart"
+              element={
+                <RequireAuth roles={['customer']}>
+                  <CartPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/sell"
+              element={
+                <RequireAuth roles={['customer']}>
+                  <SellPage />
+                </RequireAuth>
+              }
+            />
+
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+
+          <Route path="/sign-in" element={<SignInPage />} />
+          <Route path="/sign-up" element={<SignUpPage />} />
+
+          {/* Staff dashboards. Laravel checks the role again on every request. */}
+          <Route
+            path="/worker"
+            element={
+              <RequireAuth roles={['worker']}>
+                <WorkerOverviewPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <RequireAuth roles={['admin']}>
+                <AdminOverviewPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin/users"
+            element={
+              <RequireAuth roles={['admin']}>
+                <AdminUsersPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/admin/activity"
+            element={
+              <RequireAuth roles={['admin']}>
+                <AdminActivityPage />
+              </RequireAuth>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  )
+}
