@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Enums;
+
+enum ActivityAction: string
+{
+    case Login = 'auth.login';
+    case LoginFailed = 'auth.login_failed';
+    case LoginBlocked = 'auth.login_blocked';
+    case Logout = 'auth.logout';
+    case Registered = 'auth.registered';
+
+    case UserCreated = 'user.created';
+    case UserSuspended = 'user.suspended';
+    case UserReactivated = 'user.reactivated';
+
+    case ListingApproved = 'listing.approved';
+    case ListingRejected = 'listing.rejected';
+    case ListingChangesRequested = 'listing.changes_requested';
+
+    // Groups used by the filter on the admin Activity page.
+    public function group(): string
+    {
+        return explode('.', $this->value)[0];
+    }
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Login => 'Signed in',
+            self::LoginFailed => 'Failed sign-in',
+            self::LoginBlocked => 'Blocked sign-in',
+            self::Logout => 'Signed out',
+            self::Registered => 'Signed up',
+            self::UserCreated => 'User created',
+            self::UserSuspended => 'User suspended',
+            self::UserReactivated => 'User reactivated',
+            self::ListingApproved => 'Listing approved',
+            self::ListingRejected => 'Listing rejected',
+            self::ListingChangesRequested => 'Changes requested',
+        };
+    }
+}
