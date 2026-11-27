@@ -22,7 +22,7 @@
 
 ## About
 
-Reloop is a marketplace for pre-loved items in Ethiopia. Anyone can browse. Customers can buy and sell from the same account, and every new listing is reviewed by a moderator before the public sees it. Moderators review the photos and details online; Reloop does not inspect items in person.
+Reloop is a marketplace for pre loved items in Ethiopia. Anyone can browse. Customers can buy and sell from the same account, and every new listing is reviewed by a moderator before the public sees it. Moderators review the photos and details online; Reloop does not inspect items in person.
 
 ## Features
 
