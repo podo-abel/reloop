@@ -1,56 +1,155 @@
-# Reloop
+<h1 align="center">RELOOP</h1>
 
-Good things deserve another life. An Ethiopian second-hand marketplace.
+<p align="center">
+  <b>Good things deserve another life.</b><br />
+  Ethiopia's second-hand marketplace, where every listing is reviewed before it goes live.
+</p>
 
-- `backend/`: Laravel 13 REST API (PHP 8.3, MySQL, Sanctum)
-- `frontend/`: React + TypeScript + Tailwind CSS (Vite)
-- `design/`: the approved Stitch homepage and design rules
-- `docs/`: project plan, database design, progress reports
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 13" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8" />
+  <img src="https://img.shields.io/badge/tests-44_passing-2EA043?style=flat-square" alt="44 tests passing" />
+</p>
 
-## Start the app
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="Reloop homepage" width="900" />
+</p>
 
-You need two terminals: one for the backend, one for the frontend.
+---
 
-**Terminal 1: backend (Laravel)**
+## About
+
+Reloop is a marketplace for pre-loved items in Ethiopia. Anyone can browse. Customers can buy and sell from the same account, and every new listing is reviewed by a moderator before the public sees it. Moderators review the photos and details online; Reloop does not inspect items in person.
+
+## Features
+
+**For buyers and sellers**
+- Browse and search listings with filters for category, city, condition and price
+- Save items to a wishlist and keep a cart, grouped by seller
+- Sign in with an email address or an Ethiopian phone number
+- Light and dark mode
+
+**For moderators**
+- Dashboard with the review queue and daily numbers
+
+**For admins**
+- Platform overview with live numbers
+- Add users (customers, moderators or admins), suspend and reactivate accounts
+- Activity log: who signed in, who failed to sign in, who created or suspended an account, and every moderation decision
+
+**Security**
+- Every role is checked on the server, not only in the browser
+- Only approved listings are public, and seller contact details are never exposed
+- Sign-in attempts are rate limited, and suspended accounts lose access on their next request
+
+## Screenshots
+
+| Explore | Dark mode |
+|---|---|
+| <img src="docs/screenshots/explore-dark.png" alt="Explore page" /> | <img src="docs/screenshots/home-dark.png" alt="Homepage in dark mode" /> |
+
+## Built with
+
+| Part | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Tailwind CSS, React Router, Vite |
+| Backend | Laravel 13 REST API, PHP 8.3 |
+| Database | MySQL 8 |
+| Authentication | Laravel Sanctum (cookie-based sessions) |
+| Tests | PHPUnit |
+
+## Getting started
+
+### Requirements
+
+- PHP 8.3 or newer and Composer
+- Node.js 22 or newer and npm
+- MySQL 8
+
+### 1. Clone the project
 
 ```bash
-cd ~/Desktop/laravel-practice/reloop/backend
-php artisan serve --host=localhost --port=8000
+git clone https://github.com/podo-abel/reloop.git
+cd reloop
 ```
 
-**Terminal 2: frontend (React)**
+### 2. Set up the backend
 
 ```bash
-cd ~/Desktop/laravel-practice/reloop/frontend
+cd backend
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+Create an empty MySQL database called `reloop`, then put your MySQL username and password in `backend/.env` (`DB_USERNAME` and `DB_PASSWORD`).
+
+```bash
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
+
+The API now runs on `http://localhost:8000`.
+
+### 3. Set up the frontend
+
+Open a second terminal in the project folder:
+
+```bash
+cd frontend
+npm install
 npm run dev
 ```
 
-Then open **http://localhost:5173** in your browser. The React app forwards `/api` calls to Laravel on port 8000.
+Open **http://localhost:5173**. The frontend forwards `/api` requests to the backend, so both must be running.
 
-To stop either one, click its terminal and press `Ctrl + C`.
+### Sample accounts
 
-## Sample accounts (local only)
+The seeder creates demo accounts on local machines only. They all use the password `password`.
 
-All use the password `password`. They only exist on your computer.
+| Email | Role |
+|---|---|
+| `admin@sample.reloop.test` | Admin |
+| `worker@sample.reloop.test` | Moderator |
+| `hanna@sample.reloop.test` | Customer and seller |
+| `abel@sample.reloop.test` | Customer with items in the cart |
 
-| Email | Role | Lands on |
-|---|---|---|
-| `admin@sample.reloop.test` | Admin | `/admin` |
-| `worker@sample.reloop.test` | Worker (moderator) | `/worker` |
-| `hanna@sample.reloop.test` | Customer | homepage |
-| `abel@sample.reloop.test` | Customer (has 2 items in the cart) | homepage |
+You can also sign in with a phone number, for example `+251911000004`.
 
-You can also sign in with a phone number, for example `+251911000004` for Abel.
-
-## Useful commands
+## Running the tests
 
 ```bash
-# Rebuild the database with fresh sample data
-cd backend && php artisan migrate:fresh --seed
-
-# Run the backend tests
-cd backend && php artisan test
-
-# Check the frontend for type errors and build it
-cd frontend && npm run build
+cd backend
+php artisan test
 ```
+
+## Project structure
+
+```
+reloop/
+├── backend/    Laravel REST API
+├── frontend/   React app
+├── design/     Approved homepage design and design rules
+└── docs/       Project plan, database design and progress reports
+```
+
+## Documentation
+
+- [Project plan](docs/project-plan.md)
+- [Database design](docs/database.md)
+- [Week 1 progress report](docs/progress-week-1.md)
+
+## Roadmap
+
+- [x] Accounts, roles and protected dashboards
+- [x] Homepage, explore page, cart and saved items
+- [x] Admin user management and activity log
+- [ ] Product details page
+- [ ] Create and edit listings with photo upload
+- [ ] Moderator approve, reject and request changes
+- [ ] Messaging between buyers and sellers
+- [ ] Checkout and orders
