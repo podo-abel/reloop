@@ -1,0 +1,3 @@
+# The design folder holds the exported design files, not app code,
+# so GitHub should not count it in the language bar.
+design/** linguist-documentation
