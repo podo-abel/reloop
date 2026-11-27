@@ -10,7 +10,7 @@ export default function PublicFooter() {
     { label: 'Architectural Property', slug: 'property' },
   ]
 
-  const companyItems = ['About RELOOP', 'Monograph & Editorial', 'Authentication & Trust', 'Press & Inquiries']
+  const companyItems = ['About RELOOP', 'Monograph & Editorial', 'How We Check Listings', 'Press & Inquiries']
   const supportItems = ['Consignment Guidelines', 'Buyer & Seller Safety', 'Contact Addis HQ', 'VIP Concierge']
 
   return (
@@ -23,8 +23,8 @@ export default function PublicFooter() {
                 RELOOP
               </span>
               <p className="font-body-md text-body-md text-on-surface-variant max-w-sm">
-                Good things deserve another life. Curating archival fashion, design artifacts, and authenticated
-                rarities across Ethiopia.
+                Good things deserve another life. Curating archival fashion, design artifacts, and other second-hand
+                finds across Ethiopia.
               </p>
             </div>
             <div className="pt-space-md">

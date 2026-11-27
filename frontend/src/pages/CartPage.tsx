@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, errorMessage } from '../lib/api'
 import { formatPrice } from '../lib/format'
-import type { Listing } from '../types'
+import { useShop } from '../shop/ShopContext'
+import type { CartLine } from '../types'
 
 type CartGroup = {
   seller: { id: number; name: string }
-  items: Listing[]
+  items: CartLine[]
   subtotal: number
 }
 
@@ -18,15 +19,36 @@ type Cart = {
 
 // The cart is split by seller, because checkout makes one order per seller.
 export default function CartPage() {
+  const { setCartQuantity, removeFromCart } = useShop()
   const [cart, setCart] = useState<Cart | null>(null)
   const [error, setError] = useState('')
+  const [busyId, setBusyId] = useState<number | null>(null)
 
-  useEffect(() => {
-    api
+  function loadCart() {
+    return api
       .get('/cart')
       .then((response) => setCart(response.data.data))
       .catch((failure) => setError(errorMessage(failure)))
+  }
+
+  useEffect(() => {
+    loadCart()
   }, [])
+
+  // Change or remove a line, then load the cart again so the totals are right.
+  async function changeLine(listingId: number, action: () => Promise<void>) {
+    setBusyId(listingId)
+    setError('')
+
+    try {
+      await action()
+      await loadCart()
+    } catch (failure) {
+      setError(errorMessage(failure))
+    } finally {
+      setBusyId(null)
+    }
+  }
 
   return (
     <section className="w-full px-margin md:px-margin-desktop py-space-xl">
@@ -38,7 +60,7 @@ export default function CartPage() {
           Cart
         </h1>
 
-        {error && <p className="font-body-md text-body-md text-error">{error}</p>}
+        {error && <p className="font-body-md text-body-md text-error mb-space-md">{error}</p>}
         {!cart && !error && <p className="font-body-md text-body-md text-on-surface-variant">Loading...</p>}
 
         {cart && cart.item_count === 0 && (
@@ -74,29 +96,83 @@ export default function CartPage() {
                   </span>
                 </div>
 
-                {group.items.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center gap-space-md px-space-md py-space-md border-b border-surface-variant last:border-b-0"
-                  >
-                    <div className="w-20 h-20 rounded bg-surface-container-low overflow-hidden shrink-0 flex items-center justify-center">
-                      {item.cover_image_url ? (
-                        <img src={item.cover_image_url} alt="" className="w-full h-full object-cover" />
-                      ) : (
-                        <span className="material-symbols-outlined text-outline">image</span>
-                      )}
+                {group.items.map(({ listing, quantity }) => {
+                  const busy = busyId === listing.id
+
+                  return (
+                    <div
+                      key={listing.id}
+                      className="flex items-center gap-space-md px-space-md py-space-md border-b border-surface-variant last:border-b-0"
+                    >
+                      <div className="w-20 h-20 rounded bg-surface-container-low overflow-hidden shrink-0 flex items-center justify-center">
+                        {listing.cover_image_url ? (
+                          <img src={listing.cover_image_url} alt="" className="w-full h-full object-cover" />
+                        ) : (
+                          <span className="material-symbols-outlined text-outline">image</span>
+                        )}
+                      </div>
+
+                      <div className="flex-1">
+                        <p className="font-body-md text-body-md text-on-surface">{listing.title}</p>
+                        <p className="font-body-sm text-body-sm text-on-surface-variant">
+                          {listing.condition_label} · {listing.city}
+                        </p>
+
+                        {/* Only items with several units can change amount. */}
+                        {listing.quantity > 1 && (
+                          <div className="mt-space-sm flex items-center gap-space-sm">
+                            <div className="inline-flex items-center border border-surface-variant rounded">
+                              <button
+                                type="button"
+                                onClick={() => changeLine(listing.id, () => setCartQuantity(listing.id, quantity - 1))}
+                                disabled={busy || quantity <= 1}
+                                aria-label="One less"
+                                className="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface disabled:opacity-40"
+                              >
+                                <span className="material-symbols-outlined text-[18px]">remove</span>
+                              </button>
+                              <span className="w-8 text-center font-label-md text-label-md text-on-surface">
+                                {quantity}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => changeLine(listing.id, () => setCartQuantity(listing.id, quantity + 1))}
+                                disabled={busy || quantity >= listing.quantity}
+                                aria-label="One more"
+                                className="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface disabled:opacity-40"
+                              >
+                                <span className="material-symbols-outlined text-[18px]">add</span>
+                              </button>
+                            </div>
+                            <span className="font-body-sm text-body-sm text-outline">
+                              {listing.quantity} available
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="text-right">
+                        <p className="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                          {formatPrice(listing.price * quantity)}{' '}
+                          <span className="font-label-md text-label-md font-normal">ETB</span>
+                        </p>
+                        {quantity > 1 && (
+                          <p className="font-body-sm text-body-sm text-outline">
+                            {quantity} x {formatPrice(listing.price)} ETB
+                          </p>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => changeLine(listing.id, () => removeFromCart(listing.id))}
+                          disabled={busy}
+                          className="font-label-md text-label-md text-on-surface-variant underline underline-offset-4 decoration-outline-variant hover:text-error disabled:opacity-60"
+                        >
+                          Remove
+                        </button>
+                      </div>
                     </div>
-                    <div className="flex-1">
-                      <p className="font-body-md text-body-md text-on-surface">{item.title}</p>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">
-                        {item.condition_label} · {item.city}
-                      </p>
-                    </div>
-                    <p className="font-headline-sm text-headline-sm text-on-surface font-semibold">
-                      {formatPrice(item.price)} <span className="font-label-md text-label-md font-normal">ETB</span>
-                    </p>
-                  </div>
-                ))}
+                  )
+                })}
               </div>
             ))}
 

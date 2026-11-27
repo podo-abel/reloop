@@ -2,22 +2,20 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
 import { api } from '../lib/api'
-import type { Category, Listing } from '../types'
+import type { Listing } from '../types'
 
 // The approved Stitch homepage (design/homepage.html), now with live data.
-// Layout, classes and wording stay the same as the design.
+// Layout and classes stay the same as the design. The categories section was
+// removed on 2026-11-27 because the Categories menu in the top bar does the same job.
 export default function HomePage() {
-  const [categories, setCategories] = useState<Category[]>([])
   const [listings, setListings] = useState<Listing[]>([])
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    Promise.all([api.get('/categories'), api.get('/listings', { params: { per_page: 6 } })])
-      .then(([categoryResponse, listingResponse]) => {
-        setCategories(categoryResponse.data.data)
-        setListings(listingResponse.data.data)
-      })
+    api
+      .get('/listings', { params: { per_page: 6 } })
+      .then((response) => setListings(response.data.data))
       .catch(() => setFailed(true))
       .finally(() => setLoading(false))
   }, [])
@@ -32,8 +30,8 @@ export default function HomePage() {
               Good things deserve another life.
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant font-light max-w-xl mb-space-xl leading-relaxed">
-              Discover pre-loved finds. Give unused things a new home. Ethiopia’s authenticated destination for
-              design artifacts, precision tools, and treasured estates.
+              Discover pre-loved finds. Give unused things a new home. Ethiopia’s trusted marketplace for
+              second-hand finds, where every listing is checked before it goes live.
             </p>
           </div>
 
@@ -49,55 +47,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Categories */}
-      <section className="w-full px-margin md:px-margin-desktop py-space-xl bg-surface-container-low">
-        <div className="max-w-[1400px] mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-space-lg">
-            <div>
-              <span className="font-label-caps text-label-caps text-outline uppercase tracking-widest block mb-space-xs">
-                Systematic Classification
-              </span>
-              <h2 className="font-headline-md text-headline-md text-on-surface font-light tracking-tight">
-                Curated Categories
-              </h2>
-            </div>
-            <p className="font-body-sm text-body-sm text-on-surface-variant max-w-sm mt-space-xs sm:mt-0">
-              Six meticulously inspected domains. Each listing passes direct physical or verified provenance
-              inspection before entering the exchange.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-space-md">
-            {categories.map((category, index) => (
-              <Link
-                key={category.id}
-                to={`/explore?category=${category.slug}`}
-                className="group flex flex-col justify-between p-space-md bg-surface-container-lowest rounded hover:bg-surface-container-highest transition-all duration-300 shadow-sm h-48"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[28px]">
-                    {category.icon}
-                  </span>
-                  <span className="font-label-caps text-label-caps text-outline">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                </div>
-                <div>
-                  <h3 className="font-headline-sm text-headline-sm text-on-surface font-medium group-hover:text-primary transition-colors mb-0.5">
-                    {category.name}
-                  </h3>
-                  <span className="font-body-sm text-body-sm text-on-surface-variant block">
-                    {category.listing_count} {category.listing_count === 1 ? 'Listing' : 'Listings'}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Fresh Finds */}
-      <section className="w-full px-margin md:px-margin-desktop py-space-xl lg:py-24">
+      {/* 2. Fresh Finds. No top padding, because the hero above already has bottom padding. */}
+      <section className="w-full px-margin md:px-margin-desktop pb-space-xl lg:pb-24">
         <div className="max-w-[1400px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-space-xl">
             <div className="space-y-space-xs">
@@ -108,7 +59,7 @@ export default function HomePage() {
                 Fresh Finds
               </h2>
               <p className="font-body-md text-body-md text-on-surface-variant max-w-lg">
-                Recently verified and listed across Ethiopia — Addis Ababa, Hawassa, Bahir Dar, Dire Dawa, and
+                Recently checked and listed across Ethiopia — Addis Ababa, Hawassa, Bahir Dar, Dire Dawa, and
                 beyond.
               </p>
             </div>
@@ -150,16 +101,13 @@ export default function HomePage() {
               <div className="flex items-center gap-space-xs mb-space-xs">
                 <span className="material-symbols-outlined text-primary text-[20px]">verified_user</span>
                 <span className="font-label-caps text-label-caps text-primary tracking-widest uppercase font-semibold">
-                  The RELOOP Provenance Standard
+                  How RELOOP Checks Listings
                 </span>
               </div>
               <h3 className="font-headline-sm text-headline-sm text-on-surface font-medium mb-1">
-                Every listed item across Ethiopia undergoes physical in-person inspection.
+                Every listing is checked online by our team before it goes live.
               </h3>
-              <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                From mechanical movement testing of vintage rangefinders to title validation of motor vehicles, our
-                concierge protocol ensures you receive authentic pieces in certified condition nationwide.
-              </p>
+             
             </div>
           </div>
         </div>

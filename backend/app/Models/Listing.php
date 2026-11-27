@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 // Status and dates are not fillable. They only change through the
 // submit and moderation steps, so a seller cannot publish their own listing.
-#[Fillable(['category_id', 'title', 'description', 'price', 'condition', 'city', 'area'])]
+#[Fillable(['category_id', 'title', 'description', 'price', 'quantity', 'condition', 'city', 'area'])]
 class Listing extends Model
 {
     use HasFactory;

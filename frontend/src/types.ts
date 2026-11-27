@@ -27,6 +27,8 @@ export type Listing = {
   title: string
   description: string
   price: number
+  // How many the seller has left. Most used items have 1.
+  quantity: number
   condition: string
   condition_label: string
   city: string
@@ -34,10 +36,17 @@ export type Listing = {
   status: string
   published_at: string | null
   submitted_at: string | null
+  seller_id: number
   category?: Category
   cover_image_url?: string | null
   images?: string[]
   seller?: { id: number; name: string; city: string | null; member_since: string | null }
+}
+
+// One line in the cart: a listing and how many of it the buyer wants.
+export type CartLine = {
+  listing: Listing
+  quantity: number
 }
 
 // The shape Laravel uses for paginated lists.

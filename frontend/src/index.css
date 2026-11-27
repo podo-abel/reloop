@@ -2,6 +2,114 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Site colors. The light values are the approved Stitch design.
+  The dark values come from the same Material color families, made with
+  Google's material-color-utilities. Each value is "red green blue" so
+  Tailwind can still add opacity, like bg-background/95.
+*/
+:root {
+  color-scheme: light;
+  --color-background: 251 249 245;
+  --color-error: 186 26 26;
+  --color-error-container: 255 218 214;
+  --color-inverse-on-surface: 242 241 237;
+  --color-inverse-primary: 153 211 182;
+  --color-inverse-surface: 48 49 46;
+  --color-on-background: 27 28 26;
+  --color-on-error: 255 255 255;
+  --color-on-error-container: 147 0 10;
+  --color-on-primary: 255 255 255;
+  --color-on-primary-container: 153 210 181;
+  --color-on-primary-fixed: 0 33 20;
+  --color-on-primary-fixed-variant: 22 80 58;
+  --color-on-secondary: 255 255 255;
+  --color-on-secondary-container: 120 85 17;
+  --color-on-secondary-fixed: 40 25 0;
+  --color-on-secondary-fixed-variant: 95 65 0;
+  --color-on-surface: 27 28 26;
+  --color-on-surface-variant: 64 73 67;
+  --color-on-tertiary: 255 255 255;
+  --color-on-tertiary-container: 255 178 176;
+  --color-on-tertiary-fixed: 55 13 14;
+  --color-on-tertiary-fixed-variant: 109 55 54;
+  --color-outline: 112 121 115;
+  --color-outline-variant: 192 201 194;
+  --color-primary: 4 68 47;
+  --color-primary-container: 36 92 69;
+  --color-primary-fixed: 181 239 209;
+  --color-primary-fixed-dim: 153 211 182;
+  --color-secondary: 123 88 20;
+  --color-secondary-container: 253 205 127;
+  --color-secondary-fixed: 255 222 172;
+  --color-secondary-fixed-dim: 238 191 114;
+  --color-surface: 251 249 245;
+  --color-surface-bright: 251 249 245;
+  --color-surface-container: 239 238 234;
+  --color-surface-container-high: 233 232 228;
+  --color-surface-container-highest: 228 226 223;
+  --color-surface-container-low: 245 243 240;
+  --color-surface-container-lowest: 255 255 255;
+  --color-surface-dim: 219 218 214;
+  --color-surface-tint: 49 105 81;
+  --color-surface-variant: 228 226 223;
+  --color-tertiary: 95 44 43;
+  --color-tertiary-container: 123 66 65;
+  --color-tertiary-fixed: 255 218 216;
+  --color-tertiary-fixed-dim: 255 179 176;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-background: 35 36 33;
+  --color-error: 255 180 171;
+  --color-error-container: 147 0 9;
+  --color-inverse-on-surface: 52 53 50;
+  --color-inverse-primary: 49 105 81;
+  --color-inverse-surface: 227 226 223;
+  --color-on-background: 227 226 223;
+  --color-on-error: 105 0 4;
+  --color-on-error-container: 255 218 213;
+  --color-on-primary: 0 33 20;
+  --color-on-primary-container: 180 239 209;
+  --color-on-primary-fixed: 0 33 20;
+  --color-on-primary-fixed-variant: 22 80 58;
+  --color-on-secondary: 67 44 0;
+  --color-on-secondary-container: 255 222 172;
+  --color-on-secondary-fixed: 40 25 0;
+  --color-on-secondary-fixed-variant: 95 65 0;
+  --color-on-surface: 227 226 223;
+  --color-on-surface-variant: 192 201 194;
+  --color-on-tertiary: 82 33 33;
+  --color-on-tertiary-container: 255 218 216;
+  --color-on-tertiary-fixed: 55 13 14;
+  --color-on-tertiary-fixed-variant: 109 55 54;
+  --color-outline: 138 147 141;
+  --color-outline-variant: 64 73 68;
+  --color-primary: 180 239 209;
+  --color-primary-container: 153 211 182;
+  --color-primary-fixed: 181 239 209;
+  --color-primary-fixed-dim: 153 211 182;
+  --color-secondary: 238 191 114;
+  --color-secondary-container: 95 65 0;
+  --color-secondary-fixed: 255 222 172;
+  --color-secondary-fixed-dim: 238 191 114;
+  --color-surface: 35 36 33;
+  --color-surface-bright: 72 73 70;
+  --color-surface-container: 45 47 44;
+  --color-surface-container-high: 54 55 52;
+  --color-surface-container-highest: 63 64 61;
+  --color-surface-container-low: 30 32 29;
+  --color-surface-container-lowest: 45 47 44;
+  --color-surface-dim: 35 36 33;
+  --color-surface-tint: 153 211 182;
+  --color-surface-variant: 64 73 68;
+  --color-tertiary: 255 179 176;
+  --color-tertiary-container: 109 55 54;
+  --color-tertiary-fixed: 255 218 216;
+  --color-tertiary-fixed-dim: 255 179 176;
+}
+
 /* Base rules from the approved Stitch homepage */
 @layer base {
   html,

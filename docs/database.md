@@ -104,9 +104,10 @@ any → removed (by an admin)
 
 ## Cart and orders
 
-1. A buyer adds listings to their cart (`cart_items`). Each listing can be in a cart only once, because second-hand items are one of a kind.
+1. A buyer adds listings to their cart (`cart_items`). A listing is one line in the cart, with a `quantity`. Most used items have `listings.quantity = 1`, so they can be added once. When a seller has several of the same item (for example 4 chairs), the buyer can add up to that many. (Decided 2026-11-27.)
 2. At checkout, the cart is **split by seller**. Each seller gets their own order (`orders`), so they only see and manage their own items.
-3. Each order lists its items in `order_items`. The title and price are copied at order time, so the order stays the same if the listing changes later.
+3. Each order lists its items in `order_items`. The title, price and quantity are copied at order time, so the order stays the same if the listing changes later.
+4. When all units of a listing are sold, the listing becomes `sold`. If only some are sold, it stays up with fewer left.
 
 **Order status** (`orders.status`): `pending` → `confirmed` → `processing` → `completed`, or `cancelled`.
 
@@ -129,7 +130,7 @@ All prices are **whole Ethiopian Birr** stored as integers (`price`, `total`). N
 - Listings: the 6 "Fresh Finds" from the approved homepage (approved), 2 waiting for review, 1 with changes requested, and 1 draft.
 - Also: a conversation, an order, a cart with items from two sellers, a favorite and a report.
 
-Four of the sample photos still load from the Stitch image servers. They should be replaced with our own photos before the final demo.
+All six sample photos live in `database/seeders/sample-images/`. The seeder copies them into public storage, so they show even without the internet.
 
 ---
 

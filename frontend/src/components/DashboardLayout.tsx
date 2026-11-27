@@ -1,6 +1,7 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import { useAuth } from '../auth/AuthContext'
+import ThemeToggle from './ThemeToggle'
 
 type NavItem = { label: string; to: string; icon: string }
 
@@ -60,13 +61,16 @@ export default function DashboardLayout({ area, nav, children }: Props) {
         <div className="p-space-lg border-t border-surface-variant">
           <p className="font-body-sm text-body-sm text-on-surface font-medium">{user?.name}</p>
           <p className="font-body-sm text-body-sm text-outline mb-space-sm">{user?.email}</p>
-          <button
-            type="button"
-            onClick={handleSignOut}
-            className="font-label-md text-label-md text-on-surface-variant underline underline-offset-4 decoration-outline-variant hover:text-primary-container"
-          >
-            Sign out
-          </button>
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="font-label-md text-label-md text-on-surface-variant underline underline-offset-4 decoration-outline-variant hover:text-primary-container"
+            >
+              Sign out
+            </button>
+            <ThemeToggle />
+          </div>
         </div>
       </aside>
 

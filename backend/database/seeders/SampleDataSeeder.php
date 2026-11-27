@@ -56,23 +56,30 @@ class SampleDataSeeder extends Seeder
 
         $macbook = $this->makeListing($hanna, 'electronics-laptops', '2021 MacBook Pro 16" M1 Max', 210000,
             ListingCondition::LikeNew, 'Addis Ababa', 'Kazanchis', ListingStatus::Approved,
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuDktbHUTjIqpqtwApU80liXknk1_mQwv9jwA_lr5A1LVXy9b76I-qidoGhUtNZFGtZ0Olm6ewi97mnn66u-ogDgzbuFTFRnbG6ri6xwd05yEpiSQvWYb3mRNQ7-145jGhj5_CNwYPvBRj4URK8u82A7KkaVPnMHXZhUKkUDsEMcnLLSrP3GHGvwXQl9CexS7coGEx-hUqhH8DDRSRtxukGfnfaXq8H0WJVF50Bb_0vW',
+            'sample-listings/macbook-pro.jpg',
             '32GB memory, 1TB storage. Battery health 91 percent. Comes with the original charger.');
 
         $this->makeListing($meron, 'furniture-living-room', 'Eames Lounge Chair & Ottoman', 380000,
             ListingCondition::Excellent, 'Bahir Dar', null, ListingStatus::Approved,
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuBXMc6hSL2WYu7TcJxXlSR_OvgVtVFv-ES9XIrFV_N75N0zVz9dZzeubaHtRPBiWtcuRCubtAFqRuZ5pK6RJNQ3aiQexdIEqBn_pxt76hfxa1ZkBvpaS_Ize6ZN6JQeaL0LDuPhl05p0nyNDTuDcPG-9qbuxmDOnnshI5RJLYFzeLvmg8lsv_PJXCEbzZZDC8eidC0K1DCcDVlZJw9CFh5YsMWstJVZsP4kamoTO49F',
+            'sample-listings/eames-lounge-chair.jpg',
             'Walnut and black leather lounge chair with matching ottoman. Leather is soft with no tears.');
 
         $this->makeListing($abel, 'vehicles-cars', '2019 Land Cruiser Prado TX-L', 12800000,
             ListingCondition::Good, 'Dire Dawa', null, ListingStatus::Approved,
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuAMOBQEykbMYA-KGv8Q39yHmVw_PH5nGvnPDWnR86GSkvrriskFPFLYiGC1VSV-k6RY47G4DuHo73Bwdv9sC2VOV5pSFvg1sWLup2nEvkt3yqOdYHYXgOugqPZD15lSbOMkmCeEB-mvXTT__dJdmbH_-8tlPTXo1PTbK9J0QVuU7FDJE6a8i7MOM5DCGvqEwdu3H1QWXfGVm6MpjgvQ6Bmq0rNpkuPgZgbQYbcpwbq7',
+            'sample-listings/land-cruiser-prado.jpg',
             'Pearl white, 42,000 km, automatic. Full service history. One owner.');
 
         $this->makeListing($meron, 'fashion-traditional-wear', 'Habesha Kemis Tibeb Silk Robe', 28500,
             ListingCondition::Excellent, 'Bishoftu', null, ListingStatus::Approved,
-            'https://lh3.googleusercontent.com/aida-public/AB6AXuAkW08ZkghngOR_WwonJzf3w5l89OFemev_i1otErdA33rt2E8XzGyld-RgAHFehZNaFeU6lqbs6k47KbMW5YF9qt5l_z2EesmMENW-PgwrbBoRfOk4c3ZN5csLP3C3X2gxA2SBdMLrYL-cbfCqFwumHamgTrUxVaBFMqmmhPFAaqOCwDoHuvXs5oUYL-_UZzGG3sY1wgGR8Me8GbLIC6Zl_M07kIhMceWWcpNabdXP',
+            'sample-listings/habesha-kemis.jpg',
             'Handwoven Habesha Kemis with gold Tibeb borders. Worn twice for weddings.');
+
+        // A seller with several of the same item, so the cart quantity can be tried.
+        // It is published a little earlier than the six above, so the homepage stays the same.
+        $officeChairs = $this->makeListing($hanna, 'furniture-office', 'Black office chair', 3500,
+            ListingCondition::Good, 'Addis Ababa', 'Merkato', ListingStatus::Approved, null,
+            'Four matching office chairs from a closed office. Height adjusts, wheels roll well. Price is per chair.');
+        $officeChairs->update(['quantity' => 4]);
 
         // Listings in other states, so the worker queue and seller dashboard have something to show.
         $this->makeListing($yonas, 'electronics-phones', 'iPhone 13, 128GB', 52000,

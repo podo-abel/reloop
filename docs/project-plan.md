@@ -1,57 +1,94 @@
-# AMG intern project: used-items marketplace for Ethiopia
+# Reloop: used-items marketplace for Ethiopia (AMG intern project)
 
-A website like eBay, but for **used items in Ethiopia**. Built with Laravel.
+A website like eBay, but for **used items in Ethiopia**. Laravel API with a React frontend.
 This file holds every decision made so far, so we don't redo the planning while building.
 
-- Status: **planning only, no code written yet**
+- Status: **building**. Week 1 is done (see [progress-week-1.md](progress-week-1.md)). Database design: [database.md](database.md).
 - Repo: https://github.com/podo-abel/AMG (private)
 - Team: just the user, working alone (the advisor wants each intern to work separately)
+- Last updated: 2026-11-27
 
 ---
 
 ## 1. Decided
 
-### Users and login
+### Users and sign-in
 - **Guests** (not signed in) can browse and search everything.
-- People must **sign up or log in only when they want to buy, sell or chat**.
-- **One login page for everyone.** After login, the system checks the person's **role** and sends them to their own place.
+- People must **sign up or sign in only when they want to buy, sell or chat**.
+- **One sign-in page for everyone.** People sign in with their **email or phone number**. After sign-in, the system checks the person's **role** and sends them to their own place.
+- Sign-up asks for both email and phone number. A profile photo is optional.
 
-### The 4 actors (roles)
+### The 3 roles
 
-| Role | Where they land after login | What they can do |
+| Role | Where they land after sign-in | What they can do |
 |---|---|---|
-| **Member** (buyer and seller) | Home page / member area | Post items, edit their own listings, buy, chat with sellers, save favorites, rate sellers |
-| **Moderator** | Moderator dashboard | Sees new listings **before** they go public. **Approves** or **rejects** them, giving a reason. Handles reports about listings. |
-| **Maintenance** | Maintenance dashboard | Keeps the *system* healthy: error logs, backups, cache, "under maintenance" mode. Can't touch users or listings. |
-| **Admin** | Admin dashboard | **Sees everything**, controls traffic and sees statistics, creates and manages staff accounts, manages categories, bans users. **Can't approve listings**: that's only the moderator's job. |
+| **Customer** | Home page | Buy **and** sell (there is no separate seller account), chat, save favorites, rate sellers, report listings |
+| **Worker** | Worker dashboard | The product moderator. Sees new listings **before** they go public and **approves**, **rejects** or **requests changes**, always with a reason. Handles reports. |
+| **Admin** | Admin dashboard | Sees everything: statistics and the activity log. Creates and manages staff accounts, manages categories, suspends users. Also does the **maintenance** work (see below). **Doesn't approve listings**: that's the worker's job. |
+
+The first idea had a 4th role, "maintenance". **Decided (2026-11-25): its work moves to the admin role**, so there is no separate maintenance account. On a **System** page, the admin can:
+- see error logs
+- turn "under maintenance" mode on and off (visitors see a "back soon" page, staff can still work)
+- clear the cache
+- make and download a database backup
 
 ### Staff accounts
-- Staff accounts (moderator, maintenance, admin) are **for work only**: they **can't buy, sell or post** items.
-- If a staff person wants to sell something personally, they make a separate normal member account.
-- **Only the admin creates moderator and maintenance accounts** and assigns their role. Staff can't sign up themselves.
+- Staff accounts (worker, admin) are **for work only**: they **can't buy, sell or post** items. If a staff person wants to sell something personally, they make a separate customer account.
+- This is checked **on the server** (Laravel), not only in the React app. Right now only the React app blocks staff from the cart. The server check is added when "add to cart" and "post a listing" are built.
+- **Only the admin creates staff accounts** and gives them a starting password. Staff can't sign up themselves.
 - The **first admin** is created by the developer when the system is set up.
-- First time a staff member logs in, they must **change the temporary password** the admin gave them.
-- Each dashboard is **locked by role** (Laravel middleware). Typing a dashboard address by hand without the right role is blocked.
+- **Decided:** the first time a staff member signs in, they **must change the starting password** before they can do anything else.
+- Each dashboard is **locked by role** (Laravel middleware). Calling a staff address without the right role is refused.
+- A **suspended** account can't sign in.
 
 ### Listing flow
-`Seller posts item → Pending → Moderator checks → Approved (public) or Rejected (seller sees the reason)`
+```
+draft -> pending_review -> approved (public)
+                        -> rejected (seller sees the reason)
+                        -> changes_requested (seller fixes it and sends it again)
+approved -> sold
+any -> removed (by an admin)
+```
+- If a seller **edits an approved listing**, it goes **back to pending_review** and a worker must check it again. This stops anyone from swapping in a different item after approval.
+- **Listings don't expire** for now. Expiry is a future plan.
 
-### Editing a listing
-- If a seller **edits an approved listing**, it goes **back to pending** and the moderator must check it again. This stops anyone from swapping in a different item after approval.
+### Checked online only
+- Workers check the **photos, price and description online**. Reloop does **not** inspect items in person.
+- The website says this honestly ("checked online by our team") and tells buyers to see the item before paying. (Fixed on the homepage on 2026-11-25.)
 
-### Sign up
-- Members can sign up with **phone number and email** (both supported).
-
-### Languages
-- The whole site works in **Amharic and English**, with a language switch. Fonts must support the Ethiopic (Ge'ez) script.
+### Buying: two ways
+1. **Fixed price: cart and checkout.** The buyer adds items to the cart, then checks out. The cart is split by seller: one order per seller, and each order keeps the title and price from the time of ordering. Tables: `cart_items`, `orders`, `order_items`.
+2. **Negotiable: agree in the chat.** Decided on 2026-11-25:
+   - The seller ticks **"Negotiable"** when posting. The item page shows a "Negotiable" label.
+   - On a negotiable item, the buyer can open the chat with the seller about that item and they agree on a price there.
+   - The system can't read a deal from chat text, so **the seller presses "Mark as sold to this buyer"** in the chat.
+   - A small box asks for the **final price**. It's saved with the sale, so the admin statistics show real amounts. The price talk itself stays in the chat.
+   - The listing becomes **sold**: it leaves search and other people's carts.
+   - The buyer is saved with the sale, so later **only that buyer can rate the seller**.
+   - The seller can **undo** "sold" if the deal falls through.
+   - The seller must **not** edit the listing price to match a deal, because editing sends the listing back for review.
+- **No auctions** or bidding.
+- No payment gateway or delivery yet. Buyer and seller meet and pay in person.
 
 ### Chat
-- **Chat inside the website** (not phone numbers or Telegram), so users stay on the site. That also matters for making money in the long run, and the moderator can check chats if there's a scam report.
-- Chat will support **text and photos**. The details get decided when we reach that part.
+- **Chat inside the website** (not phone numbers or Telegram), so users stay on the site. That also matters for making money later, and a worker can check chats if there's a scam report.
+- Each conversation is about **one listing**, between one buyer and the seller.
+- Chat will support **text and photos**.
 - Build order: first a simple version (messages saved in the database, the page checks for new ones every few seconds). Later, if there's time, a live version (Laravel Reverb).
 
-### No auctions
-- **Fixed prices only** (with a "Negotiable? Yes/No" option). No auctions or bidding for now.
+### Languages
+- **Decided (2026-11-27):** the site works in **English, Amharic and Afaan Oromo**, with a language switch in the top bar. **English is the default.** The visitor picks another language, and the choice is remembered.
+- Afaan Oromo was added because it is the most widely spoken language in Ethiopia.
+- Built with **react-i18next** (approved by the user). Fixed text on the site and category names are translated. What sellers write is not translated.
+- Amharic needs a font with Ethiopic (Ge'ez) letters (Noto Sans Ethiopic). Afaan Oromo uses Latin letters (Qubee), so the normal font works.
+- The first Amharic and Afaan Oromo translations are drafts. A native speaker should check them before real users see them.
+- This moved earlier than first planned (week 3 or 4), so every new page is built in all 3 languages from the start.
+
+### Light and dark mode
+- **Built 2026-11-27.** A sun / moon button in the top bar (and in the dashboard side menu) switches between light and dark mode.
+- The first visit follows the computer's or phone's setting. After a click, the choice is saved in the browser.
+- The light colors are the approved Stitch design, unchanged. The dark colors come from the same Material color families, made with Google's color tool, so they match the design.
+- All colors live in one place (`frontend/src/index.css`), once for light and once for dark.
 
 ### Code style (user's rules)
 - Clean, readable code with **no emojis or symbols** (like 🚀 ✨ ✅) anywhere in the code. They make code look AI-written. Website animations are fine.
@@ -64,16 +101,17 @@ Ideas to mention as "future plans": featured or boosted listings, commission on 
 
 ---
 
-## 2. Posting an item: what the seller fills in (proposed, confirm before building)
+## 2. Posting an item: what the seller fills in
 
 **Required**
 | Field | Notes |
 |---|---|
-| Title | Short, e.g. "iPhone 12, 128GB" (max ~80 characters) |
-| Category | Picked from a list (Phones, Electronics, Furniture, Vehicles, Clothes, Home, Other...). The admin manages the list. |
-| Price (ETB) | Whole Birr, must be more than 0 |
-| Negotiable? | Yes / No |
-| Condition | Like new · Good · Fair · For parts / not working |
+| Title | Short, e.g. "iPhone 12, 128GB" (max about 80 characters) |
+| Category | Picked from the list (main category and subcategory, e.g. Electronics, Phones). The admin manages the list. |
+| Price (ETB) | Whole Birr, more than 0. The price is per item. |
+| Quantity | How many of this item the seller has. Default 1. |
+| Negotiable? | Yes / No. **Decided.** Needs a new `negotiable` column on `listings` (added when the posting form is built). |
+| Condition | New · Like new · Excellent · Good · Fair · For parts / not working |
 | Description | Free text: details, defects, why selling |
 | Photos | 1 to 8 photos; the first one is the cover picture |
 | Location | City + area / sub-city (e.g. Addis Ababa, Bole) |
@@ -81,25 +119,28 @@ Ideas to mention as "future plans": featured or boosted listings, commission on 
 **Optional (maybe later)**
 - Brand
 - Extra details per category (e.g. car: year and mileage; phone: storage size)
+- View count
 
 **Set by the system, not the seller**
 - Seller (who posted it)
-- Status: pending · approved · rejected · sold · expired
-- Rejection reason (written by the moderator)
-- Date posted, and the expiry date (e.g. 30 days after approval)
-- View count
-- "Mark as sold" button for the seller
+- Status (see the listing flow above)
+- Reason for a rejection or change request (written by the worker)
+- Date sent for review and date published
+- "Mark as sold" for the seller
 
 ---
 
-## 3. Still open (decide later)
-- [ ] **Architecture**: proposal written in section 6, waiting for the user's OK
-- [ ] Website **name**: the user will come up with it
-- [ ] **Colors and design**: the user's top priority. It must look **attractive and like a real product, not AI-generated**. Choose from real reference sites the user likes. Avoid green (Jiji uses green + orange). Earlier rough options: Buna / coffee, Market blue.
-- [ ] When a listing is **rejected**, can the seller fix it and send it again, or must they post a new one?
-- [ ] How long before a listing **expires**?
-- [ ] **Buying:** does the buyer only chat with the seller, or is there a "Buy" button inside the site?
+## 3. Still open
 - [ ] Ask the advisor: **deadline**, and whether a mobile app is planned later.
+- [ ] Chat photos: size limit and how many per message (decide when we build chat).
+
+**Answered** (kept here so they aren't asked again)
+- Name: **Reloop**.
+- Design: the Stitch homepage is **approved** (`design/`).
+- Architecture: **React + Laravel API** (see section 6).
+- Rejected listings: the worker can **request changes**, and the seller fixes and resends the same listing. A full rejection ends it.
+- Expiry: **no expiry** for now.
+- Buying: **cart and checkout** for fixed prices, **chat and "Mark as sold"** for negotiable items.
 
 ---
 
@@ -114,7 +155,7 @@ Looked at on 2026-11-20. eBay blocks the browser pane, so the user will look at 
 
 **Where Jiji is weak (our chance)**
 - Crowded and busy: many colors, cartoon icons, banners
-- No checking: anyone can post anything. **Our moderator approval is the difference**, so show a "Checked" badge on approved items.
+- No checking: anyone can post anything. **Our worker approval is the difference**, so approved items show a "Reviewed" badge.
 - Looks old and generic
 
 **Design rule from this:** Jiji is **green + orange**, so **don't use green** as our main color, or we'll look like a copy.
@@ -132,49 +173,62 @@ Looked at on 2026-11-20. eBay blocks the browser pane, so the user will look at 
 - "Similar items" at the bottom of an item page (eBay)
 
 **Do it better (our advantage)**
-- "Checked" badge on every moderator-approved item
+- "Reviewed" badge on every worker-approved item
 - Clean design: few colors, no cartoon icons
 - Amharic and English switch
 - Chat inside the site (safer than phone numbers)
 
 **Skip for now**
-- Auctions / bidding: **decided, no auctions for now.** Fixed prices with a "Negotiable" option only.
-- Payments inside the site: keep as a future plan
+- Auctions / bidding
+- Payments inside the site: future plan
 - Banners and ads: they make the site crowded
 
-**One-line pitch for the advisor:** We take what works from eBay and Jiji (search, simple cards, filters, seller ratings) and make it more trustworthy with moderator-checked listings and a cleaner design.
+**One-line pitch for the advisor:** We take what works from eBay and Jiji (search, simple cards, filters, seller ratings) and make it more trustworthy with listings checked by our team and a cleaner design.
 
-## 6. Architecture (proposed by Claude, waiting for the user's OK)
+## 6. Architecture (built)
 
-**Type:** one Laravel app (monolith). Laravel builds the pages with Blade. No React or Vue, so all learning time goes into Laravel. An API can be added later if a mobile app comes.
+**Type:** a Laravel REST API and a separate React app. In development, Vite forwards `/api` calls to Laravel, so the browser treats both as one site and the sign-in cookie just works. A mobile app could later use the same API.
 
 | Part | Tool | Why |
 |---|---|---|
-| Backend | Laravel 13 | The company's framework |
-| Pages | Blade templates | Built into Laravel |
-| Styling | Tailwind CSS | Comes with Laravel; easy to make a custom look |
-| Small interactions | Alpine.js | Dropdowns, language switch, photo preview |
-| Database | MySQL | Installed; what companies use |
-| Login / sign-up | Built by us with Laravel's auth tools | Need phone **or** email login; starter kits only do email |
-| Roles | `role` column on users + middleware | 4 fixed roles, no package needed |
-| Ownership rules | Laravel Policies | e.g. only the seller can edit their listing |
-| Photos | Laravel Storage + Intervention Image | Save, resize, watermark |
-| Two languages | Laravel localization (`lang/en`, `lang/am`) | Built in |
+| Backend | Laravel 13, PHP 8.3 | The company's framework |
+| Frontend | React 19 + TypeScript, React Router (Vite) | The approved design is easier to build as components |
+| Styling | Tailwind CSS 3 | Matches the Stitch design tokens |
+| Database | MySQL 8 | What companies use |
+| Sign-in | Laravel Sanctum, cookie sessions | The safe default for a browser app; email **or** phone sign-in built by us |
+| Roles | `role` column on users + middleware | 3 fixed roles, no package needed |
+| Ownership rules | Laravel Policies | e.g. only the seller can edit their listing (added with listing editing) |
+| Photos | Laravel Storage (resize and watermark later) | Built in |
+| Two languages | Translation files for Amharic and English | After the main features |
 | Chat | Simple polling first, Laravel Reverb later | Easy first version |
-| Tests | Pest | e.g. a member can't open the moderator dashboard |
+| Tests | PHPUnit (`php artisan test`) | Comes with Laravel |
 
-**Code organization (MVC)**
-- Models in `app/Models` (User, Listing, Category, Message, ...)
-- Controllers split by role: `Controllers/` (members and guests), `Controllers/Moderator/`, `Controllers/Admin/`, `Controllers/Maintenance/`
-- Views split the same way in `resources/views`
-- Routes grouped by role, each group locked by middleware (e.g. `/moderator/...` needs the moderator role)
+**Code organization**
+- Models in `backend/app/Models`
+- Controllers split by role: `Controllers/` (guests and customers), `Controllers/Worker/`, `Controllers/Admin/`
+- API routes grouped by role in `routes/api.php`, each group locked by middleware
+- React pages in `frontend/src/pages`, shared parts in `frontend/src/components`
 
-**Tables (first draft, to be designed properly):** users, categories, listings, listing_photos, conversations, messages, favorites, reviews, reports, moderation_logs
+**Tables:** users, categories, listings, listing_images, moderation_decisions, favorites, conversations, messages, cart_items, orders, order_items, reports, settings, activity_logs. Details in [database.md](database.md).
 
-**Pitch:** A standard Laravel MVC app with Blade, MySQL and Tailwind, with role-based middleware for 4 user types and a moderation workflow before listings go public.
+**Pitch:** A Laravel API with a React frontend and MySQL, role-based access for 3 user types, and a review step before any listing goes public.
 
 ## 7. Reloop design changes asked by the user (2026-11-25)
 - Header top-right: the **profile picture was replaced by a cart icon** (`design/homepage.html`). The original Stitch screenshot is kept as `design/homepage-original.png`.
 - The small green **dot above the headline** ("Good things deserve another life.") was removed.
 - The profile picture moves to **customer sign-up as an optional field** (the `users.avatar_path` column already exists).
-- **Decided: a real cart.** Buyers add several items, then check out. At checkout the cart is split by seller: one order per seller, and each order has order items (title and price copied at the time of ordering). Tables: `cart_items`, `orders`, `order_items`.
+- The homepage wording now says listings are **checked online**, not inspected in person.
+- All sample photos are stored in the project, not loaded from Stitch's servers.
+- The **"Curated Categories" section was removed** from the homepage (2026-11-27), because the Categories menu in the top bar does the same job. On phones, categories are on the Explore page.
+
+## 8. Built early (2026-11-27)
+- **Heart and cart on product cards.** A heart on the photo saves the item for later. A small cart icon next to the location adds one to the cart each click, up to how many the seller has. It turns green when the item is in the cart, and shows a check when all units are in the cart.
+- **Quantity (decided 2026-11-27).** Sellers can have more than one of the same item (`listings.quantity`, default 1). The card shows "4 available" when there is more than one. The cart page has - and + buttons and shows "3 x 3,500 ETB". The posting form will ask for the quantity, and "Mark as sold" from the chat will ask how many.
+- **Saved page** (`/saved`, heart icon in the top bar), **number on the cart icon**, and a **Remove** button on the cart page.
+- Visitors who click the heart or cart are sent to sign in, then back. Staff see no buttons, and Laravel refuses them too (`role:customer` on the cart and favorites routes). A customer's own listings show no buttons, and Laravel refuses adding them to the cart.
+- Sold or removed listings drop out of carts and saved lists automatically.
+
+## 9. Build order from here
+1. **Week 2:** product details page, posting a listing (with the new `negotiable` field and photo upload), seller "My listings", worker approve / reject / request changes. (Favorites were built early, see below.)
+2. **Week 3:** chat (simple version), "Mark as sold to this buyer" with final price and undo, add to cart and checkout, server check that staff can't buy or sell, staff must change their starting password.
+3. **Week 4:** reports, seller ratings, the remaining admin pages (categories, products, orders, statistics, and the System page for maintenance).

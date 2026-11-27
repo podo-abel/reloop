@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\Worker;
 use Illuminate\Support\Facades\Route;
@@ -24,7 +25,17 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::get('/user', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
-    Route::get('/cart', [CartController::class, 'index']);
+    // Buying and saving. Staff accounts are for work only, so only customers can do this.
+    Route::middleware('role:customer')->group(function () {
+        Route::get('/cart', [CartController::class, 'index']);
+        Route::post('/cart/{listing}', [CartController::class, 'store']);
+        Route::patch('/cart/{listing}', [CartController::class, 'update']);
+        Route::delete('/cart/{listing}', [CartController::class, 'destroy']);
+
+        Route::get('/favorites', [FavoriteController::class, 'index']);
+        Route::post('/favorites/{listing}', [FavoriteController::class, 'store']);
+        Route::delete('/favorites/{listing}', [FavoriteController::class, 'destroy']);
+    });
 
     // Product moderators only.
     Route::middleware('role:worker')->prefix('worker')->group(function () {

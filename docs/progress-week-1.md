@@ -83,8 +83,8 @@ Database design: see [database.md](database.md).
 
 ## Open questions and risks
 
-1. **Inspection wording.** The approved homepage says items get "physical in-person inspection" and shows "Verified Authentic" style badges. Workers only review photos and details online. The product cards now say "Reviewed" (true), but the hero text, the category note and the "Provenance Standard" banner still use the original wording. The "Learn About Authentication" button was left out because there is no page for it. **Needs a decision.**
-2. **Sample photos.** Four of the six homepage photos load from Stitch's image servers and could stop working. They should be replaced with our own photos.
+1. **Inspection wording (fixed 2026-11-25).** The approved homepage said items get "physical in-person inspection". Workers only review photos and details online, so the user decided the site should say that. The hero, category note, "Fresh Finds" line, the banner (now "How RELOOP Checks Listings") and the footer now say listings are checked online, and the banner tells buyers to see the item before paying.
+2. **Sample photos (fixed 2026-11-25).** All six sample photos are now stored in the project (`backend/database/seeders/sample-images/`) and no longer load from Stitch's servers.
 3. **Error details.** The local server runs with `APP_DEBUG=true`, which puts technical details in error responses. The website now hides them and shows a plain message. On a real server `APP_DEBUG` must be `false`.
 4. **Internet speed.** Installing packages was slow. Not a blocker, but it costs time.
 

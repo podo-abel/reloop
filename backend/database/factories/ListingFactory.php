@@ -22,6 +22,7 @@ class ListingFactory extends Factory
             'title' => fake()->words(3, true),
             'description' => fake()->paragraph(),
             'price' => fake()->numberBetween(500, 200000),
+            'quantity' => 1,
             'condition' => fake()->randomElement(ListingCondition::cases()),
             'city' => fake()->randomElement(['Addis Ababa', 'Hawassa', 'Bahir Dar', 'Dire Dawa']),
             'status' => ListingStatus::Draft,

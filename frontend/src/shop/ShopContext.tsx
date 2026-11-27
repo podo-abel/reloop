@@ -1,0 +1,99 @@
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
+import { useAuth } from '../auth/AuthContext'
+import { api } from '../lib/api'
+import type { CartLine, Listing } from '../types'
+
+type ShopState = {
+  // How many of each listing are in the cart, by listing id.
+  cartQuantities: Record<number, number>
+  cartCount: number
+  savedIds: number[]
+  addToCart: (listingId: number) => Promise<void>
+  setCartQuantity: (listingId: number, quantity: number) => Promise<void>
+  removeFromCart: (listingId: number) => Promise<void>
+  toggleSaved: (listingId: number) => Promise<void>
+}
+
+const ShopContext = createContext<ShopState | null>(null)
+
+// Remembers what is in the cart and what is saved, so every product card,
+// the header and the cart page show the same thing.
+export function ShopProvider({ children }: { children: ReactNode }) {
+  const { user } = useAuth()
+  const [cartQuantities, setCartQuantities] = useState<Record<number, number>>({})
+  const [savedIds, setSavedIds] = useState<number[]>([])
+
+  // Load them when a customer signs in. Visitors and staff have none.
+  useEffect(() => {
+    if (user?.role !== 'customer') {
+      setCartQuantities({})
+      setSavedIds([])
+      return
+    }
+
+    api.get('/cart').then((response) => {
+      const groups: { items: CartLine[] }[] = response.data.data.groups
+      const lines = groups.flatMap((group) => group.items)
+
+      setCartQuantities(Object.fromEntries(lines.map((line) => [line.listing.id, line.quantity])))
+    })
+
+    api.get('/favorites').then((response) => {
+      setSavedIds(response.data.data.map((listing: Listing) => listing.id))
+    })
+  }, [user])
+
+  const addToCart = useCallback(async (listingId: number) => {
+    await api.post(`/cart/${listingId}`)
+    setCartQuantities((current) => ({ ...current, [listingId]: (current[listingId] ?? 0) + 1 }))
+  }, [])
+
+  const setCartQuantity = useCallback(async (listingId: number, quantity: number) => {
+    await api.patch(`/cart/${listingId}`, { quantity })
+    setCartQuantities((current) => ({ ...current, [listingId]: quantity }))
+  }, [])
+
+  const removeFromCart = useCallback(async (listingId: number) => {
+    await api.delete(`/cart/${listingId}`)
+    setCartQuantities((current) => {
+      const rest = { ...current }
+      delete rest[listingId]
+      return rest
+    })
+  }, [])
+
+  const toggleSaved = useCallback(
+    async (listingId: number) => {
+      if (savedIds.includes(listingId)) {
+        await api.delete(`/favorites/${listingId}`)
+        setSavedIds((ids) => ids.filter((id) => id !== listingId))
+      } else {
+        await api.post(`/favorites/${listingId}`)
+        setSavedIds((ids) => [...ids, listingId])
+      }
+    },
+    [savedIds],
+  )
+
+  // The number on the cart icon counts every unit, so 3 chairs count as 3.
+  const cartCount = Object.values(cartQuantities).reduce((sum, quantity) => sum + quantity, 0)
+
+  return (
+    <ShopContext.Provider
+      value={{ cartQuantities, cartCount, savedIds, addToCart, setCartQuantity, removeFromCart, toggleSaved }}
+    >
+      {children}
+    </ShopContext.Provider>
+  )
+}
+
+export function useShop(): ShopState {
+  const context = useContext(ShopContext)
+
+  if (!context) {
+    throw new Error('useShop must be used inside ShopProvider')
+  }
+
+  return context
+}

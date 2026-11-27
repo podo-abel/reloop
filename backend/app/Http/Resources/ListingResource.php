@@ -14,6 +14,7 @@ class ListingResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'price' => $this->price,
+            'quantity' => $this->quantity,
             'condition' => $this->condition->value,
             'condition_label' => $this->condition->label(),
             'city' => $this->city,
@@ -21,6 +22,7 @@ class ListingResource extends JsonResource
             'status' => $this->status->value,
             'published_at' => $this->published_at?->toIso8601String(),
             'submitted_at' => $this->submitted_at?->toIso8601String(),
+            'seller_id' => $this->seller_id,
 
             'category' => new CategoryResource($this->whenLoaded('category')),
             'cover_image_url' => $this->whenLoaded('coverImage', fn () => $this->coverImage?->url),
