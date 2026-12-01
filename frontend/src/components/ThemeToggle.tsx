@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 // Sun and moon button that switches between light and dark mode.
 // The first visit follows the computer's setting (see index.html).
 // After a click, the choice is saved in the browser and used next time.
 export default function ThemeToggle() {
+  const { t } = useTranslation()
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'))
 
   function toggleTheme() {
@@ -20,7 +22,7 @@ export default function ThemeToggle() {
     setIsDark(nextIsDark)
   }
 
-  const label = isDark ? 'Switch to light mode' : 'Switch to dark mode'
+  const label = isDark ? t('nav.lightMode') : t('nav.darkMode')
 
   return (
     <button

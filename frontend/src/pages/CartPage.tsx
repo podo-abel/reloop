@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { api, errorMessage } from '../lib/api'
 import { formatPrice } from '../lib/format'
@@ -19,6 +20,7 @@ type Cart = {
 
 // The cart is split by seller, because checkout makes one order per seller.
 export default function CartPage() {
+  const { t, i18n } = useTranslation()
   const { setCartQuantity, removeFromCart } = useShop()
   const [cart, setCart] = useState<Cart | null>(null)
   const [error, setError] = useState('')
@@ -31,9 +33,10 @@ export default function CartPage() {
       .catch((failure) => setError(errorMessage(failure)))
   }
 
+  // Category names inside the cart are translated by Laravel, so load again on a language change.
   useEffect(() => {
     loadCart()
-  }, [])
+  }, [i18n.language])
 
   // Change or remove a line, then load the cart again so the totals are right.
   async function changeLine(listingId: number, action: () => Promise<void>) {
@@ -54,28 +57,28 @@ export default function CartPage() {
     <section className="w-full px-margin md:px-margin-desktop py-space-xl">
       <div className="max-w-[1000px] mx-auto">
         <span className="font-label-caps text-label-caps text-outline uppercase tracking-widest block mb-space-xs">
-          Your cart
+          {t('cart.eyebrow')}
         </span>
         <h1 className="font-headline-lg text-headline-lg text-on-surface font-light tracking-tight mb-space-lg">
-          Cart
+          {t('cart.title')}
         </h1>
 
         {error && <p className="font-body-md text-body-md text-error mb-space-md">{error}</p>}
-        {!cart && !error && <p className="font-body-md text-body-md text-on-surface-variant">Loading...</p>}
+        {!cart && !error && <p className="font-body-md text-body-md text-on-surface-variant">{t('common.loading')}</p>}
 
         {cart && cart.item_count === 0 && (
           <div className="bg-surface-container-low rounded-lg p-space-xl text-center">
             <h2 className="font-headline-sm text-headline-sm text-on-surface font-medium mb-space-xs">
-              Your cart is empty
+              {t('cart.emptyTitle')}
             </h2>
             <p className="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
-              Find something you like and it will wait for you here.
+              {t('cart.emptyText')}
             </p>
             <Link
               to="/explore"
               className="inline-flex bg-primary-container text-on-primary font-label-md text-label-md px-space-lg py-3 rounded hover:bg-primary transition-colors"
             >
-              Explore listings
+              {t('common.exploreListings')}
             </Link>
           </div>
         )}
@@ -89,10 +92,10 @@ export default function CartPage() {
               >
                 <div className="px-space-md py-space-sm border-b border-surface-variant flex justify-between">
                   <span className="font-label-caps text-label-caps text-outline uppercase tracking-wider">
-                    Sold by {group.seller.name}
+                    {t('cart.soldBy', { name: group.seller.name })}
                   </span>
                   <span className="font-label-md text-label-md text-on-surface">
-                    Subtotal {formatPrice(group.subtotal)} ETB
+                    {t('cart.subtotal', { amount: formatPrice(group.subtotal) })}
                   </span>
                 </div>
 
@@ -115,7 +118,7 @@ export default function CartPage() {
                       <div className="flex-1">
                         <p className="font-body-md text-body-md text-on-surface">{listing.title}</p>
                         <p className="font-body-sm text-body-sm text-on-surface-variant">
-                          {listing.condition_label} · {listing.city}
+                          {t(`conditions.${listing.condition}`)} · {listing.city}
                         </p>
 
                         {/* Only items with several units can change amount. */}
@@ -126,7 +129,7 @@ export default function CartPage() {
                                 type="button"
                                 onClick={() => changeLine(listing.id, () => setCartQuantity(listing.id, quantity - 1))}
                                 disabled={busy || quantity <= 1}
-                                aria-label="One less"
+                                aria-label={t('cart.oneLess')}
                                 className="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface disabled:opacity-40"
                               >
                                 <span className="material-symbols-outlined text-[18px]">remove</span>
@@ -138,14 +141,14 @@ export default function CartPage() {
                                 type="button"
                                 onClick={() => changeLine(listing.id, () => setCartQuantity(listing.id, quantity + 1))}
                                 disabled={busy || quantity >= listing.quantity}
-                                aria-label="One more"
+                                aria-label={t('cart.oneMore')}
                                 className="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface disabled:opacity-40"
                               >
                                 <span className="material-symbols-outlined text-[18px]">add</span>
                               </button>
                             </div>
                             <span className="font-body-sm text-body-sm text-outline">
-                              {listing.quantity} available
+                              {t('cart.available', { count: listing.quantity })}
                             </span>
                           </div>
                         )}
@@ -154,11 +157,11 @@ export default function CartPage() {
                       <div className="text-right">
                         <p className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                           {formatPrice(listing.price * quantity)}{' '}
-                          <span className="font-label-md text-label-md font-normal">ETB</span>
+                          <span className="font-label-md text-label-md font-normal">{t('common.currency')}</span>
                         </p>
                         {quantity > 1 && (
                           <p className="font-body-sm text-body-sm text-outline">
-                            {quantity} x {formatPrice(listing.price)} ETB
+                            {t('cart.each', { count: quantity, price: formatPrice(listing.price) })}
                           </p>
                         )}
                         <button
@@ -167,7 +170,7 @@ export default function CartPage() {
                           disabled={busy}
                           className="font-label-md text-label-md text-on-surface-variant underline underline-offset-4 decoration-outline-variant hover:text-error disabled:opacity-60"
                         >
-                          Remove
+                          {t('cart.remove')}
                         </button>
                       </div>
                     </div>
@@ -179,14 +182,14 @@ export default function CartPage() {
             <div className="flex items-center justify-between bg-surface-container-low rounded-lg p-space-lg">
               <div>
                 <span className="font-label-caps text-label-caps text-outline uppercase block">
-                  Total for {cart.item_count} {cart.item_count === 1 ? 'item' : 'items'}
+                  {t('cart.total', { count: cart.item_count })}
                 </span>
                 <span className="font-headline-md text-headline-md text-on-surface font-light">
-                  {formatPrice(cart.total)} ETB
+                  {formatPrice(cart.total)} {t('common.currency')}
                 </span>
               </div>
               <p className="font-body-sm text-body-sm text-on-surface-variant max-w-xs text-right">
-                Checkout is not built yet. It is planned with order management.
+                {t('cart.checkoutSoon')}
               </p>
             </div>
           </div>

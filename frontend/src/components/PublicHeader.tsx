@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { FormEvent } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth, homeForRole } from '../auth/AuthContext'
 import { api } from '../lib/api'
 import type { Category } from '../types'
 import ThemeToggle from './ThemeToggle'
+import LanguageSwitcher from './LanguageSwitcher'
 import { useShop } from '../shop/ShopContext'
 
 // The top bar from the approved homepage. Markup and classes match design/homepage.html.
 export default function PublicHeader() {
+  const { t, i18n } = useTranslation()
   const { user, signOut } = useAuth()
   const { cartCount } = useShop()
   const navigate = useNavigate()
@@ -19,9 +22,10 @@ export default function PublicHeader() {
   const [showCategories, setShowCategories] = useState(false)
   const categoriesMenu = useRef<HTMLDivElement>(null)
 
+  // Load again when the language changes, because category names are translated by Laravel.
   useEffect(() => {
     api.get('/categories').then((response) => setCategories(response.data.data))
-  }, [])
+  }, [i18n.language])
 
   // Close the categories menu when the visitor goes to another page.
   useEffect(() => {
@@ -93,7 +97,7 @@ export default function PublicHeader() {
                   : 'transition-colors text-on-surface-variant hover:text-on-surface font-medium'
               }
             >
-              Explore
+              {t('nav.explore')}
             </NavLink>
 
             {/* With a mouse, the menu opens on hover and closes when the mouse leaves.
@@ -110,7 +114,7 @@ export default function PublicHeader() {
                 aria-expanded={showCategories}
                 className="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors"
               >
-                <span>Categories</span>
+                <span>{t('nav.categories')}</span>
                 <span className="material-symbols-outlined text-[16px]">expand_more</span>
               </button>
 
@@ -143,7 +147,7 @@ export default function PublicHeader() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               className="w-full bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none"
-              placeholder="Search archive..."
+              placeholder={t('nav.searchPlaceholder')}
               type="text"
             />
           </div>
@@ -152,12 +156,13 @@ export default function PublicHeader() {
         <div className="flex items-center gap-space-md">
           <Link
             to="/explore"
-            aria-label="Search"
+            aria-label={t('nav.search')}
             className="lg:hidden flex items-center justify-center text-on-surface-variant hover:text-on-surface"
           >
             <span className="material-symbols-outlined text-[22px]">search</span>
           </Link>
 
+          <LanguageSwitcher />
           <ThemeToggle />
 
           {user ? (
@@ -167,7 +172,7 @@ export default function PublicHeader() {
                   to={homeForRole(user.role)}
                   className="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors px-space-xs"
                 >
-                  Dashboard
+                  {t('nav.dashboard')}
                 </Link>
               )}
               <button
@@ -175,7 +180,7 @@ export default function PublicHeader() {
                 onClick={handleSignOut}
                 className="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors px-space-xs"
               >
-                Sign out ({user.name.split(' ')[0]})
+                {t('nav.signOut', { name: user.name.split(' ')[0] })}
               </button>
             </>
           ) : (
@@ -183,7 +188,7 @@ export default function PublicHeader() {
               to="/sign-in"
               className="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors px-space-xs"
             >
-              Sign in
+              {t('nav.signIn')}
             </Link>
           )}
 
@@ -194,13 +199,13 @@ export default function PublicHeader() {
                 to="/sell"
                 className="bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-space-sm rounded transition-colors hover:bg-primary"
               >
-                Sell an Item
+                {t('nav.sell')}
               </Link>
 
               <Link
                 to="/saved"
-                aria-label="Saved items"
-                title="Saved items"
+                aria-label={t('nav.saved')}
+                title={t('nav.saved')}
                 className="pl-space-xs flex items-center text-on-surface-variant hover:text-on-surface transition-colors"
               >
                 <span className="material-symbols-outlined text-[22px]">favorite</span>
@@ -208,8 +213,8 @@ export default function PublicHeader() {
 
               <Link
                 to="/cart"
-                aria-label={`Cart, ${cartCount} items`}
-                title="Cart"
+                aria-label={t('nav.cartCount', { count: cartCount })}
+                title={t('nav.cart')}
                 className="relative flex items-center text-on-surface-variant hover:text-on-surface transition-colors"
               >
                 <span className="material-symbols-outlined text-[22px]">shopping_cart</span>

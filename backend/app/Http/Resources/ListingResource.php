@@ -15,6 +15,7 @@ class ListingResource extends JsonResource
             'description' => $this->description,
             'price' => $this->price,
             'quantity' => $this->quantity,
+            'negotiable' => $this->negotiable,
             'condition' => $this->condition->value,
             'condition_label' => $this->condition->label(),
             'city' => $this->city,

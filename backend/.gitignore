@@ -25,3 +25,6 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Google keys downloaded from Google Cloud. Never commit these.
+client_secret_*.json

@@ -6,6 +6,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ListingController;
+use App\Http\Controllers\MyListingController;
 use App\Http\Controllers\Worker;
 use Illuminate\Support\Facades\Route;
 
@@ -24,9 +25,10 @@ Route::middleware('throttle:6,1')->group(function () {
 Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::get('/user', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::patch('/user/phone', [AuthController::class, 'updatePhone']);
 
     // Buying and saving. Staff accounts are for work only, so only customers can do this.
-    Route::middleware('role:customer')->group(function () {
+    Route::middleware(['role:customer', 'phone'])->group(function () {
         Route::get('/cart', [CartController::class, 'index']);
         Route::post('/cart/{listing}', [CartController::class, 'store']);
         Route::patch('/cart/{listing}', [CartController::class, 'update']);
@@ -35,6 +37,9 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::get('/favorites', [FavoriteController::class, 'index']);
         Route::post('/favorites/{listing}', [FavoriteController::class, 'store']);
         Route::delete('/favorites/{listing}', [FavoriteController::class, 'destroy']);
+
+        // Selling. Limited to 10 new listings a minute, to stop spam.
+        Route::post('/my/listings', [MyListingController::class, 'store'])->middleware('throttle:10,1');
     });
 
     // Product moderators only.

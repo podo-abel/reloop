@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Enums\ActivityAction;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Account\UpdatePhoneRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\UserResource;
@@ -48,7 +49,7 @@ class AuthController extends Controller
             );
 
             throw ValidationException::withMessages([
-                'login' => 'The email, phone number or password is not correct.',
+                'login' => __('The email, phone number or password is not correct.'),
             ]);
         }
 
@@ -61,7 +62,7 @@ class AuthController extends Controller
             ActivityLog::record(ActivityAction::LoginBlocked, "{$user->name} tried to sign in while suspended", $user);
 
             throw ValidationException::withMessages([
-                'login' => 'This account has been suspended. Contact support for help.',
+                'login' => __('This account has been suspended. Contact support for help.'),
             ]);
         }
 
@@ -83,12 +84,21 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return response()->json(['message' => 'Signed out.']);
+        return response()->json(['message' => __('Signed out.')]);
     }
 
     // The React app calls this on page load to find out who is signed in.
     public function me(Request $request): UserResource
     {
         return new UserResource($request->user());
+    }
+
+    // Add or change the phone number. Needed after signing up with Google.
+    public function updatePhone(UpdatePhoneRequest $request): UserResource
+    {
+        $user = $request->user();
+        $user->update(['phone' => $request->validated('phone')]);
+
+        return new UserResource($user);
     }
 }

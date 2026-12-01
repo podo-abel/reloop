@@ -1,0 +1,19 @@
+{
+    "The email, phone number or password is not correct.": "ኢሜይሉ፣ ስልክ ቁጥሩ ወይም የይለፍ ቃሉ ትክክል አይደለም።",
+    "This account has been suspended. Contact support for help.": "ይህ መለያ ታግዷል። ለእርዳታ የድጋፍ ቡድኑን ያነጋግሩ።",
+    "This account has been suspended.": "ይህ መለያ ታግዷል።",
+    "Signed out.": "ወጥተዋል።",
+    "You do not have access to this page.": "ይህን ገጽ የማየት ፈቃድ የለዎትም።",
+    "Enter an Ethiopian phone number, for example 0911234567.": "የኢትዮጵያ ስልክ ቁጥር ያስገቡ፤ ለምሳሌ 0911234567።",
+    "You need to accept the terms to create an account.": "መለያ ለመፍጠር ደንቦቹን መቀበል አለብዎት።",
+    "You cannot add your own listing to your cart.": "የራስዎን ዕቃ ወደ ጋሪዎ መጨመር አይችሉም።",
+    "There is only 1 of this item, and it is already in your cart.": "ከዚህ ዕቃ አንድ ብቻ ነው ያለው፤ እሱም አስቀድሞ በጋሪዎ ውስጥ አለ።",
+    "The seller has only :count of this item.": "ሻጩ ከዚህ ዕቃ ያለው :count ብቻ ነው።",
+    "New": "አዲስ",
+    "Like new": "እንደ አዲስ",
+    "Excellent": "በጣም ጥሩ",
+    "Good": "ጥሩ",
+    "Fair": "መካከለኛ",
+    "For parts": "ለመለዋወጫ",
+    "Add your phone number first.": "መጀመሪያ ስልክ ቁጥርዎን ያክሉ።"
+}

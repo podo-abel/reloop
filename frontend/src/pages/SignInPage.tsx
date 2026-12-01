@@ -1,13 +1,16 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { FormEvent } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import AuthShell from '../components/AuthShell'
 import FormField from '../components/FormField'
+import GoogleButton from '../components/GoogleButton'
 import { useAuth, homeForRole } from '../auth/AuthContext'
 import { errorMessage, fieldErrors } from '../lib/api'
 import type { User } from '../types'
 
 export default function SignInPage() {
+  const { t } = useTranslation()
   const { user, signIn } = useAuth()
   const location = useLocation()
 
@@ -18,7 +21,13 @@ export default function SignInPage() {
   const [password, setPassword] = useState('')
   const [remember, setRemember] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [message, setMessage] = useState('')
+  const [searchParams] = useSearchParams()
+
+  // Laravel sends people back with ?google=failed, staff or suspended when Google sign-in did not work.
+  const googleProblem = searchParams.get('google')
+  const [message, setMessage] = useState(
+    googleProblem && ['failed', 'staff', 'suspended'].includes(googleProblem) ? t(`google.${googleProblem}`) : '',
+  )
   const [submitting, setSubmitting] = useState(false)
 
   function nextPage(signedIn: User): string {
@@ -59,17 +68,19 @@ export default function SignInPage() {
 
   return (
     <AuthShell
-      eyebrow="Welcome back"
-      title="Sign in"
-      intro={from ? 'Sign in to continue where you left off.' : 'Use your email or phone number.'}
+      eyebrow={t('signIn.eyebrow')}
+      title={t('signIn.title')}
+      intro={from ? t('signIn.introFrom') : t('signIn.intro')}
     >
+      <GoogleButton />
+
       <form onSubmit={handleSubmit} className="flex flex-col gap-space-md" noValidate>
         <FormField
           id="login"
-          label="Email or phone number"
+          label={t('signIn.login')}
           type="text"
           autoComplete="username"
-          placeholder="hanna@example.com or 0911234567"
+          placeholder={t('signIn.loginPlaceholder')}
           value={login}
           onChange={(event) => setLogin(event.target.value)}
           error={errors.login}
@@ -78,7 +89,7 @@ export default function SignInPage() {
 
         <FormField
           id="password"
-          label="Password"
+          label={t('signIn.password')}
           type="password"
           autoComplete="current-password"
           value={password}
@@ -94,7 +105,7 @@ export default function SignInPage() {
             onChange={(event) => setRemember(event.target.checked)}
             className="w-4 h-4 accent-primary-container"
           />
-          Remember me
+          {t('signIn.remember')}
         </label>
 
         {message && <p className="font-body-sm text-body-sm text-error">{message}</p>}
@@ -104,18 +115,18 @@ export default function SignInPage() {
           disabled={submitting}
           className="bg-primary-container text-on-primary font-label-md text-label-md px-space-lg py-4 rounded transition-colors hover:bg-primary disabled:opacity-60"
         >
-          {submitting ? 'Signing in...' : 'Sign in'}
+          {submitting ? t('signIn.submitting') : t('signIn.submit')}
         </button>
       </form>
 
       <p className="mt-space-lg font-body-sm text-body-sm text-on-surface-variant">
-        New to Reloop?{' '}
+        {t('signIn.newHere')}{' '}
         <Link
           to="/sign-up"
           state={{ from }}
           className="text-on-surface underline underline-offset-4 decoration-outline-variant hover:text-primary-container"
         >
-          Create an account
+          {t('signIn.createAccount')}
         </Link>
       </p>
     </AuthShell>

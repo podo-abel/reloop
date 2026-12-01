@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
 import { api } from '../lib/api'
@@ -8,6 +9,7 @@ import type { Listing } from '../types'
 // Layout and classes stay the same as the design. The categories section was
 // removed on 2026-11-27 because the Categories menu in the top bar does the same job.
 export default function HomePage() {
+  const { t, i18n } = useTranslation()
   const [listings, setListings] = useState<Listing[]>([])
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
@@ -18,7 +20,7 @@ export default function HomePage() {
       .then((response) => setListings(response.data.data))
       .catch(() => setFailed(true))
       .finally(() => setLoading(false))
-  }, [])
+  }, [i18n.language])
 
   return (
     <div className="flex flex-col w-full">
@@ -27,11 +29,10 @@ export default function HomePage() {
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-center">
           <div className="lg:col-span-6 flex flex-col justify-center pr-0 lg:pr-space-lg">
             <h1 className="font-display-hero text-[44px] lg:text-display-hero text-on-surface font-light tracking-tight leading-[1.08] mb-space-md">
-              Good things deserve another life.
+              {t('home.heroTitle')}
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant font-light max-w-xl mb-space-xl leading-relaxed">
-              Discover pre-loved finds. Give unused things a new home. Ethiopia’s trusted marketplace for
-              second-hand finds, where every listing is checked before it goes live.
+              {t('home.heroText')}
             </p>
           </div>
 
@@ -40,7 +41,7 @@ export default function HomePage() {
               <img
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 src="/images/hero-interior.png"
-                alt="A warm, sunlit Addis Ababa apartment with a classic mid-century lounge chair and wooden table"
+                alt={t('home.heroImageAlt')}
               />
             </div>
           </div>
@@ -53,14 +54,13 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-space-xl">
             <div className="space-y-space-xs">
               <span className="font-label-caps text-label-caps text-outline uppercase tracking-widest block">
-                Ethiopia National Registry
+                {t('home.registry')}
               </span>
               <h2 className="font-headline-lg text-headline-lg text-on-surface font-light tracking-tight">
-                Fresh Finds
+                {t('home.freshFinds')}
               </h2>
               <p className="font-body-md text-body-md text-on-surface-variant max-w-lg">
-                Recently checked and listed across Ethiopia — Addis Ababa, Hawassa, Bahir Dar, Dire Dawa, and
-                beyond.
+                {t('home.freshFindsText')}
               </p>
             </div>
             <div className="mt-space-md md:mt-0">
@@ -69,7 +69,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-space-xs font-label-md text-label-md text-on-surface hover:text-primary transition-colors group"
               >
                 <span className="underline underline-offset-4 decoration-outline-variant group-hover:decoration-primary">
-                  View all archive
+                  {t('home.viewAll')}
                 </span>
                 <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">
                   arrow_forward
@@ -78,16 +78,16 @@ export default function HomePage() {
             </div>
           </div>
 
-          {loading && <p className="font-body-md text-body-md text-on-surface-variant">Loading fresh finds...</p>}
+          {loading && <p className="font-body-md text-body-md text-on-surface-variant">{t('home.loading')}</p>}
 
           {failed && (
             <p className="font-body-md text-body-md text-error">
-              We could not load the listings right now. Refresh the page to try again.
+              {t('home.loadFailed')}
             </p>
           )}
 
           {!loading && !failed && listings.length === 0 && (
-            <p className="font-body-md text-body-md text-on-surface-variant">No listings have been published yet.</p>
+            <p className="font-body-md text-body-md text-on-surface-variant">{t('home.empty')}</p>
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-desktop">
@@ -101,11 +101,11 @@ export default function HomePage() {
               <div className="flex items-center gap-space-xs mb-space-xs">
                 <span className="material-symbols-outlined text-primary text-[20px]">verified_user</span>
                 <span className="font-label-caps text-label-caps text-primary tracking-widest uppercase font-semibold">
-                  How RELOOP Checks Listings
+                  {t('home.checkTitle')}
                 </span>
               </div>
               <h3 className="font-headline-sm text-headline-sm text-on-surface font-medium mb-1">
-                Every listing is checked online by our team before it goes live.
+                {t('home.checkText')}
               </h3>
              
             </div>

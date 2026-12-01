@@ -1,12 +1,15 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { FormEvent } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import AuthShell from '../components/AuthShell'
 import FormField from '../components/FormField'
+import GoogleButton from '../components/GoogleButton'
 import { useAuth, homeForRole } from '../auth/AuthContext'
 import { errorMessage, fieldErrors } from '../lib/api'
 
 export default function SignUpPage() {
+  const { t } = useTranslation()
   const { user, signUp } = useAuth()
   const location = useLocation()
   const from = (location.state as { from?: string } | null)?.from
@@ -55,14 +58,16 @@ export default function SignUpPage() {
 
   return (
     <AuthShell
-      eyebrow="Join Reloop"
-      title="Create an account"
-      intro="One account lets you buy and sell. Browsing is always free, no account needed."
+      eyebrow={t('signUp.eyebrow')}
+      title={t('signUp.title')}
+      intro={t('signUp.intro')}
     >
+      <GoogleButton />
+
       <form onSubmit={handleSubmit} className="flex flex-col gap-space-md" noValidate>
         <FormField
           id="name"
-          label="Full name"
+          label={t('signUp.name')}
           autoComplete="name"
           value={form.name}
           onChange={(event) => update('name', event.target.value)}
@@ -71,7 +76,7 @@ export default function SignUpPage() {
 
         <FormField
           id="email"
-          label="Email"
+          label={t('signUp.email')}
           type="email"
           autoComplete="email"
           value={form.email}
@@ -81,7 +86,7 @@ export default function SignUpPage() {
 
         <FormField
           id="phone"
-          label="Phone number"
+          label={t('signUp.phone')}
           type="tel"
           autoComplete="tel"
           placeholder="0911234567"
@@ -93,7 +98,7 @@ export default function SignUpPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
           <FormField
             id="password"
-            label="Password"
+            label={t('signUp.password')}
             type="password"
             autoComplete="new-password"
             value={form.password}
@@ -103,7 +108,7 @@ export default function SignUpPage() {
 
           <FormField
             id="password_confirmation"
-            label="Confirm password"
+            label={t('signUp.confirmPassword')}
             type="password"
             autoComplete="new-password"
             value={form.password_confirmation}
@@ -112,7 +117,7 @@ export default function SignUpPage() {
         </div>
 
         <p className="font-body-sm text-body-sm text-outline -mt-space-sm">
-          At least 8 characters, with letters and numbers.
+          {t('signUp.passwordHint')}
         </p>
 
         <div>
@@ -123,7 +128,7 @@ export default function SignUpPage() {
               onChange={(event) => update('terms', event.target.checked)}
               className="w-4 h-4 mt-0.5 accent-primary-container"
             />
-            I accept the Reloop terms of use and privacy policy.
+            {t('signUp.terms')}
           </label>
           {errors.terms && <p className="mt-space-xs font-body-sm text-body-sm text-error">{errors.terms}</p>}
         </div>
@@ -135,18 +140,18 @@ export default function SignUpPage() {
           disabled={submitting}
           className="bg-primary-container text-on-primary font-label-md text-label-md px-space-lg py-4 rounded transition-colors hover:bg-primary disabled:opacity-60"
         >
-          {submitting ? 'Creating account...' : 'Create account'}
+          {submitting ? t('signUp.submitting') : t('signUp.submit')}
         </button>
       </form>
 
       <p className="mt-space-lg font-body-sm text-body-sm text-on-surface-variant">
-        Already have an account?{' '}
+        {t('signUp.haveAccount')}{' '}
         <Link
           to="/sign-in"
           state={{ from }}
           className="text-on-surface underline underline-offset-4 decoration-outline-variant hover:text-primary-container"
         >
-          Sign in
+          {t('signUp.signIn')}
         </Link>
       </p>
     </AuthShell>

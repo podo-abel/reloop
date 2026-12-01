@@ -5,9 +5,11 @@ import RequireAuth from './auth/RequireAuth'
 import PublicLayout from './components/PublicLayout'
 import HomePage from './pages/HomePage'
 import ExplorePage from './pages/ExplorePage'
+import ListingPage from './pages/ListingPage'
 import SignInPage from './pages/SignInPage'
 import SignUpPage from './pages/SignUpPage'
 import CartPage from './pages/CartPage'
+import CompleteProfilePage from './pages/CompleteProfilePage'
 import SavedPage from './pages/SavedPage'
 import SellPage from './pages/SellPage'
 import WorkerOverviewPage from './pages/WorkerOverviewPage'
@@ -26,6 +28,7 @@ export default function App() {
             <Route element={<PublicLayout />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/explore" element={<ExplorePage />} />
+              <Route path="/listings/:id" element={<ListingPage />} />
 
               {/* Customers only. Visitors are sent to sign in first. */}
               <Route
@@ -58,6 +61,14 @@ export default function App() {
 
             <Route path="/sign-in" element={<SignInPage />} />
             <Route path="/sign-up" element={<SignUpPage />} />
+            <Route
+              path="/complete-profile"
+              element={
+                <RequireAuth roles={['customer']}>
+                  <CompleteProfilePage />
+                </RequireAuth>
+              }
+            />
 
             {/* Staff dashboards. Laravel checks the role again on every request. */}
             <Route

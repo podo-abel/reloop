@@ -18,7 +18,7 @@ class EnsureUserIsActive
         if ($user && ! $user->isActive()) {
             Auth::guard('web')->logout();
 
-            abort(403, 'This account has been suspended.');
+            abort(403, __('This account has been suspended.'));
         }
 
         return $next($request);

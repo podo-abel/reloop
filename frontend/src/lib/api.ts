@@ -1,4 +1,5 @@
 import axios from 'axios'
+import i18n from '../i18n'
 
 // All requests go to /api on the same address. Vite forwards them to Laravel.
 export const api = axios.create({
@@ -6,6 +7,13 @@ export const api = axios.create({
   withCredentials: true,
   withXSRFToken: true,
   headers: { Accept: 'application/json' },
+})
+
+// Tell Laravel which language the visitor chose, so error messages
+// and category names come back in that language.
+api.interceptors.request.use((config) => {
+  config.headers['Accept-Language'] = i18n.language
+  return config
 })
 
 // Laravel needs this cookie before any sign-in or sign-up request.
@@ -29,21 +37,21 @@ export function fieldErrors(error: unknown): Record<string, string> {
 export function errorMessage(error: unknown): string {
   if (axios.isAxiosError(error)) {
     if (error.response?.status === 429) {
-      return 'Too many tries. Wait a minute and try again.'
+      return i18n.t('errors.tooMany')
     }
 
     if (!error.response) {
-      return 'Cannot reach the server. Check that the backend is running.'
+      return i18n.t('errors.noServer')
     }
 
     // Server errors can contain technical details (like database messages).
     // Visitors should never see those, so we show a plain message instead.
     if (error.response.status >= 500) {
-      return 'Something went wrong on our side. Please try again in a moment.'
+      return i18n.t('errors.server')
     }
 
-    return error.response.data?.message ?? 'Something went wrong. Try again.'
+    return error.response.data?.message ?? i18n.t('errors.generic')
   }
 
-  return 'Something went wrong. Try again.'
+  return i18n.t('errors.generic')
 }

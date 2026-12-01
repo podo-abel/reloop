@@ -29,8 +29,8 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'phone.regex' => 'Enter an Ethiopian phone number, for example 0911234567.',
-            'terms.accepted' => 'You need to accept the terms to create an account.',
+            'phone.regex' => __('Enter an Ethiopian phone number, for example 0911234567.'),
+            'terms.accepted' => __('You need to accept the terms to create an account.'),
         ];
     }
 }

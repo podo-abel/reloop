@@ -14,6 +14,7 @@ enum ActivityAction: string
     case UserSuspended = 'user.suspended';
     case UserReactivated = 'user.reactivated';
 
+    case ListingSubmitted = 'listing.submitted';
     case ListingApproved = 'listing.approved';
     case ListingRejected = 'listing.rejected';
     case ListingChangesRequested = 'listing.changes_requested';
@@ -35,6 +36,7 @@ enum ActivityAction: string
             self::UserCreated => 'User created',
             self::UserSuspended => 'User suspended',
             self::UserReactivated => 'User reactivated',
+            self::ListingSubmitted => 'Sent for review',
             self::ListingApproved => 'Listing approved',
             self::ListingRejected => 'Listing rejected',
             self::ListingChangesRequested => 'Changes requested',

@@ -1,17 +1,15 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import LanguageSwitcher from './LanguageSwitcher'
 
 // Footer from the approved homepage. Pages that do not exist yet are plain text, not dead links.
 export default function PublicFooter() {
-  const marketplaceLinks = [
-    { label: 'Fashion & Couture', slug: 'fashion' },
-    { label: 'Design & Furniture', slug: 'furniture' },
-    { label: 'Curated Electronics', slug: 'electronics' },
-    { label: 'Collectibles & Vehicles', slug: 'vehicles' },
-    { label: 'Architectural Property', slug: 'property' },
-  ]
+  const { t } = useTranslation()
 
-  const companyItems = ['About RELOOP', 'Monograph & Editorial', 'How We Check Listings', 'Press & Inquiries']
-  const supportItems = ['Consignment Guidelines', 'Buyer & Seller Safety', 'Contact Addis HQ', 'VIP Concierge']
+  // Each slug is also the name of its text in the translation files.
+  const marketplaceLinks = ['fashion', 'furniture', 'electronics', 'vehicles', 'property']
+  const companyItems = ['about', 'editorial', 'howWeCheck', 'press']
+  const supportItems = ['guidelines', 'safety', 'contact', 'concierge']
 
   return (
     <footer className="w-full bg-surface-container-low border-t border-surface-variant mt-space-xl">
@@ -23,29 +21,28 @@ export default function PublicFooter() {
                 RELOOP
               </span>
               <p className="font-body-md text-body-md text-on-surface-variant max-w-sm">
-                Good things deserve another life. Curating archival fashion, design artifacts, and other second-hand
-                finds across Ethiopia.
+                {t('footer.tagline')}
               </p>
             </div>
             <div className="pt-space-md">
               <span className="font-label-caps text-label-caps text-outline uppercase tracking-wider block">
-                National Hubs
+                {t('footer.hubs')}
               </span>
               <span className="font-body-sm text-body-sm text-on-surface-variant">
-                Addis Ababa • Hawassa • Dire Dawa • Bahir Dar
+                {t('footer.hubCities')}
               </span>
             </div>
           </div>
 
           <div>
             <h4 className="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-md">
-              Marketplace
+              {t('footer.marketplace')}
             </h4>
             <ul className="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
-              {marketplaceLinks.map((link) => (
-                <li key={link.slug}>
-                  <Link className="hover:text-on-surface transition-colors" to={`/explore?category=${link.slug}`}>
-                    {link.label}
+              {marketplaceLinks.map((slug) => (
+                <li key={slug}>
+                  <Link className="hover:text-on-surface transition-colors" to={`/explore?category=${slug}`}>
+                    {t(`footer.${slug}`)}
                   </Link>
                 </li>
               ))}
@@ -54,22 +51,22 @@ export default function PublicFooter() {
 
           <div>
             <h4 className="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-md">
-              Company
+              {t('footer.company')}
             </h4>
             <ul className="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
               {companyItems.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>{t(`footer.${item}`)}</li>
               ))}
             </ul>
           </div>
 
           <div>
             <h4 className="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-md">
-              Support
+              {t('footer.support')}
             </h4>
             <ul className="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
               {supportItems.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>{t(`footer.${item}`)}</li>
               ))}
             </ul>
           </div>
@@ -79,15 +76,12 @@ export default function PublicFooter() {
           <div className="flex items-center gap-space-lg font-body-sm text-body-sm text-on-surface-variant">
             <div className="flex items-center gap-space-xs">
               <span className="material-symbols-outlined text-[16px] text-outline">payments</span>
-              <span className="font-label-md text-label-md text-on-surface">ETB (Ethiopian Birr)</span>
+              <span className="font-label-md text-label-md text-on-surface">{t('footer.currency')}</span>
             </div>
-            <div className="flex items-center gap-space-xs">
-              <span className="material-symbols-outlined text-[16px] text-outline">language</span>
-              <span className="font-label-md text-label-md text-on-surface">English (EN) / አማርኛ</span>
-            </div>
+            <LanguageSwitcher />
           </div>
           <div className="font-body-sm text-body-sm text-outline">
-            © 2025 RELOOP Luxury Consignment PLC. All rights reserved.
+            {t('footer.copyright')}
           </div>
         </div>
       </div>

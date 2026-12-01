@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
+import LanguageSwitcher from './LanguageSwitcher'
 
 type Props = {
   eyebrow: string
@@ -13,12 +14,15 @@ export default function AuthShell({ eyebrow, title, intro, children }: Props) {
   return (
     <div className="min-h-screen bg-background grid grid-cols-1 lg:grid-cols-2">
       <div className="flex flex-col px-margin md:px-margin-desktop py-space-lg">
-        <Link
-          to="/"
-          className="tracking-widest uppercase font-headline-sm text-headline-sm text-on-surface font-semibold"
-        >
-          RELOOP
-        </Link>
+        <div className="flex items-center justify-between">
+          <Link
+            to="/"
+            className="tracking-widest uppercase font-headline-sm text-headline-sm text-on-surface font-semibold"
+          >
+            RELOOP
+          </Link>
+          <LanguageSwitcher />
+        </div>
 
         <div className="flex-1 flex items-center">
           <div className="w-full max-w-md py-space-xl">

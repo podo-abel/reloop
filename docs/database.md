@@ -15,7 +15,7 @@ php artisan migrate:fresh --seed
 
 | Table | What it stores |
 |---|---|
-| `users` | Everyone who signs in: customers, workers, admins |
+| `users` | Everyone who signs in: customers, workers, admins. `google_id` is set for people who use "Continue with Google". `password` and `phone` can be empty for them until they add a phone number. |
 | `categories` | Main categories and subcategories (Electronics → Phones) |
 | `listings` | Products for sale |
 | `listing_images` | Photos of a listing. Position 0 is the cover. |

@@ -18,6 +18,7 @@ type AuthState = {
   signIn: (login: string, password: string, remember: boolean) => Promise<User>
   signUp: (data: SignUpData) => Promise<User>
   signOut: () => Promise<void>
+  savePhone: (phone: string) => Promise<void>
 }
 
 const AuthContext = createContext<AuthState | null>(null)
@@ -58,8 +59,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
   }, [])
 
+  // Used after signing up with Google, which does not give us a phone number.
+  const savePhone = useCallback(async (phone: string) => {
+    const response = await api.patch('/user/phone', { phone })
+    setUser(response.data.data)
+  }, [])
+
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, savePhone }}>
       {children}
     </AuthContext.Provider>
   )

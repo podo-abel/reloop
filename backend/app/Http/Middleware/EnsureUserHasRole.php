@@ -17,7 +17,7 @@ class EnsureUserHasRole
         $allowed = array_map(fn (string $role) => UserRole::from($role), $roles);
 
         if (! $user || ! $user->hasRole(...$allowed)) {
-            abort(403, 'You do not have access to this page.');
+            abort(403, __('You do not have access to this page.'));
         }
 
         return $next($request);

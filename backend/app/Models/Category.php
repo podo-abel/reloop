@@ -8,10 +8,20 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['parent_id', 'name', 'slug', 'icon', 'position'])]
+#[Fillable(['parent_id', 'name', 'name_am', 'name_om', 'slug', 'icon', 'position'])]
 class Category extends Model
 {
     use HasFactory;
+
+    // The name in the visitor's language, or the English name if there is no translation.
+    public function translatedName(): string
+    {
+        return match (app()->getLocale()) {
+            'am' => $this->name_am ?? $this->name,
+            'om' => $this->name_om ?? $this->name,
+            default => $this->name,
+        };
+    }
 
     public function parent(): BelongsTo
     {

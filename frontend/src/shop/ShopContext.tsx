@@ -24,9 +24,10 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const [cartQuantities, setCartQuantities] = useState<Record<number, number>>({})
   const [savedIds, setSavedIds] = useState<number[]>([])
 
-  // Load them when a customer signs in. Visitors and staff have none.
+  // Load them when a customer signs in. Visitors, staff and people
+  // who still need to add a phone number have none.
   useEffect(() => {
-    if (user?.role !== 'customer') {
+    if (user?.role !== 'customer' || !user.phone) {
       setCartQuantities({})
       setSavedIds([])
       return

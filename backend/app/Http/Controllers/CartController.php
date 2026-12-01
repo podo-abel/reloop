@@ -52,7 +52,7 @@ class CartController extends Controller
         abort_unless($listing->status === ListingStatus::Approved, 404);
 
         if ($listing->seller_id === $request->user()->id) {
-            abort(422, 'You cannot add your own listing to your cart.');
+            abort(422, __('You cannot add your own listing to your cart.'));
         }
 
         $item = $request->user()->cartItems()->firstOrNew(['listing_id' => $listing->id], ['quantity' => 0]);
@@ -92,7 +92,7 @@ class CartController extends Controller
     private function onlyAvailableMessage(Listing $listing): string
     {
         return $listing->quantity === 1
-            ? 'There is only 1 of this item, and it is already in your cart.'
-            : "The seller has only {$listing->quantity} of this item.";
+            ? __('There is only 1 of this item, and it is already in your cart.')
+            : __('The seller has only :count of this item.', ['count' => $listing->quantity]);
     }
 }

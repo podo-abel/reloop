@@ -14,12 +14,12 @@ enum ListingCondition: string
     public function label(): string
     {
         return match ($this) {
-            self::New => 'New',
-            self::LikeNew => 'Like new',
-            self::Excellent => 'Excellent',
-            self::Good => 'Good',
-            self::Fair => 'Fair',
-            self::ForParts => 'For parts',
+            self::New => __('New'),
+            self::LikeNew => __('Like new'),
+            self::Excellent => __('Excellent'),
+            self::Good => __('Good'),
+            self::Fair => __('Fair'),
+            self::ForParts => __('For parts'),
         };
     }
 }

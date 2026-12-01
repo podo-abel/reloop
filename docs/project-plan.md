@@ -83,6 +83,11 @@ any -> removed (by an admin)
 - Amharic needs a font with Ethiopic (Ge'ez) letters (Noto Sans Ethiopic). Afaan Oromo uses Latin letters (Qubee), so the normal font works.
 - The first Amharic and Afaan Oromo translations are drafts. A native speaker should check them before real users see them.
 - This moved earlier than first planned (week 3 or 4), so every new page is built in all 3 languages from the start.
+- **Built 2026-12-01 (public side):** a language dropdown with a globe icon in the top bar, the footer and the sign-in pages. All public pages are translated (top bar, footer, homepage, Explore, product cards, sign in and up, cart, Saved, Sell, error pages).
+  - React texts live in `frontend/src/i18n/en.json`, `am.json` and `om.json`. A new page adds its texts to all three files.
+  - Every request sends `Accept-Language`, and Laravel's `SetLocale` middleware answers in that language: form errors (`backend/lang/am`, `backend/lang/om`), messages from our code (`backend/lang/am.json`, `om.json`) and category names (`categories.name_am`, `name_om`).
+  - City names in the Explore filter are translated. In Afaan Oromo, Addis Ababa is shown as **Finfinnee**.
+  - **Not translated yet:** the worker and admin dashboards, and the sentences already saved in the activity log.
 
 ### Light and dark mode
 - **Built 2026-11-27.** A sun / moon button in the top bar (and in the dashboard side menu) switches between light and dark mode.
@@ -229,6 +234,17 @@ Looked at on 2026-11-20. eBay blocks the browser pane, so the user will look at 
 - Sold or removed listings drop out of carts and saved lists automatically.
 
 ## 9. Build order from here
+
+**Week 2 progress (2026-12-01):**
+- Done: **Sell an item** form (`/sell`). 1 to 8 photos with a cover and "make cover", title, subcategory, condition, description, price, quantity, negotiable, city and area. Save as draft or send for review. Photos are made smaller in the browser (longest side 1600px, JPEG) before upload, which also removes GPS details. API: `POST /api/my/listings` (customers only).
+- Done: **Product details page** (`/listings/:id`). Photo gallery, breadcrumb, price with "negotiable" or "fixed price", condition, quantity, location, listed date, seller summary (no email or phone), heart and add to cart. Cards on Explore, Home and Saved open it.
+- Done: **Continue with Google** (decided and built 2026-12-01). Laravel Socialite, keys in `.env` only.
+  - Customers only. Staff keep email and password. Suspended accounts are refused. Every Google sign-in is in the activity log.
+  - Same email as an existing account: the accounts are linked automatically (Google has confirmed the email).
+  - Google gives no phone number, so new Google users add one on `/complete-profile`. Until then they can browse, but not buy, sell or save (`phone` middleware).
+  - Google routes are web routes at `/api/auth/google/redirect` and `/callback`, so the session works when Google sends the browser back.
+  - Google app is in "Testing" mode: only test users added in Google Cloud Console can use it. Before launch it must be published and get a production redirect address.
+- Next: seller "My listings" (with editing), then the worker review screen.
 1. **Week 2:** product details page, posting a listing (with the new `negotiable` field and photo upload), seller "My listings", worker approve / reject / request changes. (Favorites were built early, see below.)
 2. **Week 3:** chat (simple version), "Mark as sold to this buyer" with final price and undo, add to cart and checkout, server check that staff can't buy or sell, staff must change their starting password.
 3. **Week 4:** reports, seller ratings, the remaining admin pages (categories, products, orders, statistics, and the System page for maintenance).

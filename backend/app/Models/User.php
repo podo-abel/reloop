@@ -17,7 +17,7 @@ use Laravel\Sanctum\HasApiTokens;
 // Role and status are left out of Fillable on purpose.
 // They are set in code by admins, never straight from a sign-up form.
 #[Fillable(['name', 'email', 'phone', 'password', 'city'])]
-#[Hidden(['password', 'remember_token'])]
+#[Hidden(['password', 'remember_token', 'google_id'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -42,6 +42,12 @@ class User extends Authenticatable
     public function hasRole(UserRole ...$roles): bool
     {
         return in_array($this->role, $roles, true);
+    }
+
+    // People who signed up with Google have no phone number until they add one.
+    public function hasPhone(): bool
+    {
+        return $this->phone !== null;
     }
 
     public function isActive(): bool

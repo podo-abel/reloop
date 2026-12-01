@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { InputHTMLAttributes } from 'react'
 
 type Props = InputHTMLAttributes<HTMLInputElement> & {
@@ -9,6 +10,8 @@ type Props = InputHTMLAttributes<HTMLInputElement> & {
 // Text input styled like the design system: label in small caps above, hairline border,
 // green border on focus, no glow.
 export default function FormField({ label, error, id, type, ...inputProps }: Props) {
+  const { t } = useTranslation()
+
   // Password fields get an eye button, so people can check what they typed.
   const isPassword = type === 'password'
   const [showPassword, setShowPassword] = useState(false)
@@ -33,8 +36,8 @@ export default function FormField({ label, error, id, type, ...inputProps }: Pro
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            aria-label={showPassword ? 'Hide password' : 'Show password'}
-            title={showPassword ? 'Hide password' : 'Show password'}
+            aria-label={showPassword ? t('password.hide') : t('password.show')}
+            title={showPassword ? t('password.hide') : t('password.show')}
             className="absolute inset-y-0 right-0 w-12 flex items-center justify-center text-outline hover:text-on-surface transition-colors"
           >
             <span className="material-symbols-outlined text-[20px]">

@@ -15,15 +15,22 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 // Status and dates are not fillable. They only change through the
 // submit and moderation steps, so a seller cannot publish their own listing.
-#[Fillable(['category_id', 'title', 'description', 'price', 'quantity', 'condition', 'city', 'area'])]
+#[Fillable(['category_id', 'title', 'description', 'price', 'quantity', 'negotiable', 'condition', 'city', 'area'])]
 class Listing extends Model
 {
     use HasFactory;
+
+    // The cities a seller can choose. The Explore filter uses the same list.
+    public const CITIES = ['Addis Ababa', 'Hawassa', 'Bahir Dar', 'Dire Dawa', 'Bishoftu', 'Adama', 'Mekelle', 'Gondar'];
+
+    // A listing can have up to 8 photos. The first one is the cover.
+    public const MAX_PHOTOS = 8;
 
     protected function casts(): array
     {
         return [
             'price' => 'integer',
+            'negotiable' => 'boolean',
             'condition' => ListingCondition::class,
             'status' => ListingStatus::class,
             'submitted_at' => 'datetime',

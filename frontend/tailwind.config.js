@@ -53,6 +53,9 @@ const colorNames = [
   'tertiary-fixed-dim',
 ]
 
+// Manrope for Latin letters (English and Afaan Oromo). Amharic letters fall back to Noto Sans Ethiopic.
+const fontStack = ['Manrope', '"Noto Sans Ethiopic"', 'sans-serif']
+
 /** @type {import('tailwindcss').Config} */
 export default {
   // Dark mode turns on when the html tag has the "dark" class.
@@ -79,17 +82,18 @@ export default {
         'space-xl': '3.5rem',
       },
       fontFamily: {
-        'headline-lg-mobile': ['Manrope'],
-        'body-lg': ['Manrope'],
-        'display-hero-mobile': ['Manrope'],
-        'headline-sm': ['Manrope'],
-        'label-caps': ['Manrope'],
-        'label-md': ['Manrope'],
-        'body-md': ['Manrope'],
-        'headline-md': ['Manrope'],
-        'headline-lg': ['Manrope'],
-        'display-hero': ['Manrope'],
-        'body-sm': ['Manrope'],
+        sans: fontStack,
+        'headline-lg-mobile': fontStack,
+        'body-lg': fontStack,
+        'display-hero-mobile': fontStack,
+        'headline-sm': fontStack,
+        'label-caps': fontStack,
+        'label-md': fontStack,
+        'body-md': fontStack,
+        'headline-md': fontStack,
+        'headline-lg': fontStack,
+        'display-hero': fontStack,
+        'body-sm': fontStack,
       },
       fontSize: {
         'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.015em', fontWeight: '400' }],

@@ -4,7 +4,8 @@ export type User = {
   id: number
   name: string
   email: string
-  phone: string
+  // Empty for people who signed up with Google and have not added it yet.
+  phone: string | null
   role: Role
   status: 'active' | 'suspended'
   city: string | null
@@ -19,6 +20,7 @@ export type Category = {
   icon: string | null
   parent_id: number | null
   listing_count?: number
+  parent?: Category
   children?: Category[]
 }
 
@@ -29,6 +31,8 @@ export type Listing = {
   price: number
   // How many the seller has left. Most used items have 1.
   quantity: number
+  // When true, the buyer and seller can agree on a different price in the chat.
+  negotiable: boolean
   condition: string
   condition_label: string
   city: string
