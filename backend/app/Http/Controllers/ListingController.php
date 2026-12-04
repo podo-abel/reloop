@@ -6,6 +6,7 @@ use App\Enums\ListingCondition;
 use App\Http\Resources\ListingResource;
 use App\Models\Category;
 use App\Models\Listing;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Validation\Rule;
@@ -29,12 +30,7 @@ class ListingController extends Controller
         $query = Listing::published()->with(['category', 'coverImage']);
 
         if (! empty($filters['q'])) {
-            $search = '%'.$filters['q'].'%';
-
-            $query->where(function ($inner) use ($search) {
-                $inner->where('title', 'like', $search)
-                    ->orWhere('description', 'like', $search);
-            });
+            $this->applySearch($query, $filters['q']);
         }
 
         if (! empty($filters['category'])) {
@@ -67,6 +63,37 @@ class ListingController extends Controller
         return ListingResource::collection(
             $query->paginate($filters['per_page'] ?? 12)->withQueryString()
         );
+    }
+
+    // Every word must appear somewhere in the listing, so "leica camera"
+    // finds the Leica in Cameras even though the title has no "camera".
+    private function applySearch(Builder $query, string $text): void
+    {
+        $words = preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY);
+
+        foreach ($words as $word) {
+            // "chairs" should still find "chair", so drop a plural "s".
+            if (mb_strlen($word) > 3 && str_ends_with(mb_strtolower($word), 's')) {
+                $word = mb_substr($word, 0, -1);
+            }
+
+            $search = '%'.$word.'%';
+
+            $matchesCategoryName = function ($category) use ($search) {
+                $category->where('name', 'like', $search)
+                    ->orWhere('name_am', 'like', $search)
+                    ->orWhere('name_om', 'like', $search);
+            };
+
+            $query->where(function ($inner) use ($search, $matchesCategoryName) {
+                $inner->where('title', 'like', $search)
+                    ->orWhere('description', 'like', $search)
+                    ->orWhere('city', 'like', $search)
+                    ->orWhere('area', 'like', $search)
+                    ->orWhereHas('category', $matchesCategoryName)
+                    ->orWhereHas('category.parent', $matchesCategoryName);
+            });
+        }
     }
 
     // One public listing. Listings that are not approved return "not found".

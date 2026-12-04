@@ -211,7 +211,12 @@
     "draftSavedText": "Buyers cannot see it yet. You can finish it and send it for review later.",
     "submittedTitle": "Sent for review",
     "submittedText": "Our team will check \"{{title}}\" online. Once it is approved, buyers can see it.",
-    "postAnother": "Post another item"
+    "postAnother": "Post another item",
+    "editTitle": "Edit your item",
+    "editIntro": "Change the details or photos, then save.",
+    "saveChanges": "Save changes",
+    "saveAndReview": "Save and send for review",
+    "liveWarning": "This item is live. Saving changes will hide it from buyers until our team checks it again."
   },
   "notFound": {
     "code": "Error 404",
@@ -259,5 +264,54 @@
     "title": "Add your phone number",
     "intro": "Buyers and sellers on Reloop call each other, so we need your phone number before you buy, sell or save items.",
     "submit": "Save and continue"
+  },
+  "myListings": {
+    "eyebrow": "Your shop",
+    "title": "My listings",
+    "back": "Back to My listings",
+    "tabs": {
+      "all": "All",
+      "live": "Live",
+      "waiting": "Waiting",
+      "attention": "Needs attention",
+      "drafts": "Drafts",
+      "sold": "Sold"
+    },
+    "status": {
+      "draft": "Draft",
+      "pending_review": "Waiting for review",
+      "approved": "Live",
+      "changes_requested": "Changes requested",
+      "rejected": "Rejected",
+      "sold": "Sold",
+      "taken_down": "Taken down",
+      "removed": "Removed"
+    },
+    "hint": {
+      "waiting": "Sent on {{date}}. Our team will check it soon.",
+      "live": "Live since {{date}}.",
+      "draft": "Only you can see this. Send it for review when it is ready.",
+      "takenDown": "Hidden from buyers. Send it for review to put it back."
+    },
+    "rejectedBecause": "Rejected because",
+    "changesNeeded": "Changes needed",
+    "view": "View",
+    "edit": "Edit",
+    "sendForReview": "Send for review",
+    "takeDown": "Take down",
+    "delete": "Delete",
+    "confirmTakeDown": "Take down \"{{title}}\"? Buyers will not see it until you send it for review again.",
+    "confirmDelete": "Delete the draft \"{{title}}\"? This cannot be undone.",
+    "done": {
+      "send-for-review": "Sent for review. Our team will check it soon.",
+      "take-down": "Taken down. Buyers can no longer see it.",
+      "delete": "Draft deleted."
+    },
+    "saved": "Your changes were saved.",
+    "sentForReview": "Your changes were saved and sent for review.",
+    "cannotEdit": "This item cannot be edited right now.",
+    "emptyAll": "You have not posted anything yet.",
+    "emptyTab": "Nothing here.",
+    "postFirst": "Post your first item"
   }
 }

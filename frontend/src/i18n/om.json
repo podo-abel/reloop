@@ -211,7 +211,12 @@
     "draftSavedText": "Bittoonni ammaaf arguu hin danda'an. Booda xumurtee gamaaggamaaf erguu dandeessa.",
     "submittedTitle": "Gamaaggamaaf ergameera",
     "submittedText": "Gareen keenya \"{{title}}\" toora interneetiin ni mirkaneessa. Erga mirkanaa'ee booda bittoonni arguu danda'u.",
-    "postAnother": "Meeshaa biraa maxxansi"
+    "postAnother": "Meeshaa biraa maxxansi",
+    "editTitle": "Meeshaa kee sirreessi",
+    "editIntro": "Odeeffannoo ykn suuraalee jijjiiri, booda olkaa'i.",
+    "saveChanges": "Jijjiirama olkaa'i",
+    "saveAndReview": "Olkaa'i gamaaggamaaf ergi",
+    "liveWarning": "Meeshaan kun bittootaaf mul'ataa jira. Jijjiirama yoo olkaa'te, hanga gareen keenya irra deebi'ee mirkaneessutti bittoota jalaa dhokata."
   },
   "notFound": {
     "code": "Dogoggora 404",
@@ -259,5 +264,54 @@
     "title": "Lakkoofsa bilbilaa kee dabali",
     "intro": "Reloop irratti bittoonni fi gurgurtoonni wal bilbilu, kanaaf osoo meeshaa hin bitin, hin gurgurin ykn hin olkaa'in dura lakkoofsa bilbilaa kee barbaanna.",
     "submit": "Olkaa'i itti fufi"
+  },
+  "myListings": {
+    "eyebrow": "Suuqii kee",
+    "title": "Meeshaalee koo",
+    "back": "Gara Meeshaalee koo deebi'i",
+    "tabs": {
+      "all": "Hunda",
+      "live": "Kan mul'atan",
+      "waiting": "Eegaa jiru",
+      "attention": "Xiyyeeffannaa barbaadan",
+      "drafts": "Wixineewwan",
+      "sold": "Kan gurguraman"
+    },
+    "status": {
+      "draft": "Wixinee",
+      "pending_review": "Gamaaggama eegaa jira",
+      "approved": "Mul'ataa jira",
+      "changes_requested": "Jijjiiramni gaafatameera",
+      "rejected": "Didameera",
+      "sold": "Gurgurameera",
+      "taken_down": "Dhokateera",
+      "removed": "Haqameera"
+    },
+    "hint": {
+      "waiting": "{{date}} ergameera. Gareen keenya dhiheenyatti ni mirkaneessa.",
+      "live": "{{date}} irraa kaasee mul'ataa jira.",
+      "draft": "Kana kan argu ati qofa. Yeroo qophaa'u gamaaggamaaf ergi.",
+      "takenDown": "Bittoota jalaa dhokateera. Deebisuuf gamaaggamaaf ergi."
+    },
+    "rejectedBecause": "Sababni itti didame",
+    "changesNeeded": "Jijjiirama barbaachisu",
+    "view": "Ilaali",
+    "edit": "Sirreessi",
+    "sendForReview": "Gamaaggamaaf ergi",
+    "takeDown": "Dhoksi",
+    "delete": "Haqi",
+    "confirmTakeDown": "\"{{title}}\" dhoksuu barbaaddaa? Hanga irra deebitee gamaaggamaaf ergitutti bittoonni hin argan.",
+    "confirmDelete": "Wixinee \"{{title}}\" haquu barbaaddaa? Kun deebi'uu hin danda'u.",
+    "done": {
+      "send-for-review": "Gamaaggamaaf ergameera. Gareen keenya dhiheenyatti ni mirkaneessa.",
+      "take-down": "Dhokateera. Bittoonni amma hin argan.",
+      "delete": "Wixineen haqameera."
+    },
+    "saved": "Jijjiiramni kee olkaa'ameera.",
+    "sentForReview": "Jijjiiramni kee olkaa'amee gamaaggamaaf ergameera.",
+    "cannotEdit": "Meeshaan kun amma sirreeffamuu hin danda'u.",
+    "emptyAll": "Hanga ammaatti homaa hin maxxansine.",
+    "emptyTab": "Asitti homaa hin jiru.",
+    "postFirst": "Meeshaa kee isa jalqabaa maxxansi"
   }
 }

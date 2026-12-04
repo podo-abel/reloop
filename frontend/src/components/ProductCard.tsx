@@ -65,13 +65,6 @@ export default function ProductCard({ listing }: { listing: Listing }) {
             )}
           </Link>
 
-          {/* Every public listing has been reviewed by a Reloop worker before going live. */}
-          <div className="absolute top-space-md left-space-md bg-surface-container-lowest/95 backdrop-blur-sm px-space-sm py-1 rounded shadow-sm">
-            <span className="font-label-caps text-label-caps text-primary-container tracking-wider uppercase font-semibold">
-              {t('card.reviewed')}
-            </span>
-          </div>
-
           {canShop && (
             <button
               type="button"

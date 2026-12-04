@@ -27,7 +27,17 @@ class ListingResource extends JsonResource
 
             'category' => new CategoryResource($this->whenLoaded('category')),
             'cover_image_url' => $this->whenLoaded('coverImage', fn () => $this->coverImage?->url),
-            'images' => $this->whenLoaded('images', fn () => $this->images->pluck('url')),
+            'images' => $this->whenLoaded('images', fn () => $this->images->map(fn ($image) => [
+                'id' => $image->id,
+                'url' => $image->url,
+            ])),
+
+            // The worker's last decision. The seller sees the reason on "My listings".
+            'review' => $this->whenLoaded('latestDecision', fn () => $this->latestDecision ? [
+                'decision' => $this->latestDecision->decision->value,
+                'reason' => $this->latestDecision->reason,
+                'decided_at' => $this->latestDecision->created_at?->toIso8601String(),
+            ] : null),
 
             // Only public seller details. No email or phone number here.
             'seller' => $this->whenLoaded('seller', fn () => [

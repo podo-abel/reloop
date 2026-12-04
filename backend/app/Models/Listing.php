@@ -69,6 +69,12 @@ class Listing extends Model
         return $this->hasMany(ModerationDecision::class)->latest();
     }
 
+    // The worker's most recent decision. Its reason is shown to the seller.
+    public function latestDecision(): HasOne
+    {
+        return $this->hasOne(ModerationDecision::class)->latestOfMany();
+    }
+
     public function favoritedBy(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'favorites')->withTimestamps();

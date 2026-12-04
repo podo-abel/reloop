@@ -135,7 +135,7 @@ export default function ListingPage() {
             <div className="aspect-[4/3] bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center">
               {photos.length > 0 ? (
                 <img
-                  src={photos[shownPhoto]}
+                  src={photos[shownPhoto].url}
                   alt={t('listing.photoOf', { title: listing.title, current: shownPhoto + 1, total: photos.length })}
                   className="w-full h-full object-cover"
                 />
@@ -148,7 +148,7 @@ export default function ListingPage() {
               <div className="grid grid-cols-4 sm:grid-cols-6 gap-space-sm mt-space-sm">
                 {photos.map((photo, index) => (
                   <button
-                    key={photo}
+                    key={photo.id}
                     type="button"
                     onClick={() => setShownPhoto(index)}
                     aria-label={t('listing.showPhoto', { number: index + 1 })}
@@ -157,7 +157,7 @@ export default function ListingPage() {
                       index === shownPhoto ? 'border-primary-container' : 'border-transparent hover:border-outline-variant'
                     }`}
                   >
-                    <img src={photo} alt="" className="w-full h-full object-cover" />
+                    <img src={photo.url} alt="" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>

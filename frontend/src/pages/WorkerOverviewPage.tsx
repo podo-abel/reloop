@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import DashboardLayout from '../components/DashboardLayout'
 import PageHeader from '../components/PageHeader'
 import StatCard from '../components/StatCard'
+import { workerNav } from '../components/workerNav'
 import { api, errorMessage } from '../lib/api'
 import { formatDate, formatPrice } from '../lib/format'
 import type { Listing } from '../types'
@@ -11,11 +13,14 @@ type Overview = {
   queue: Listing[]
 }
 
-const workerNav = [{ label: 'Overview', to: '/worker', icon: 'space_dashboard' }]
-
 export default function WorkerOverviewPage() {
   const [overview, setOverview] = useState<Overview | null>(null)
   const [error, setError] = useState('')
+  const navigate = useNavigate()
+
+  // The review page sends a short message back here after a decision.
+  const location = useLocation()
+  const [notice, setNotice] = useState<string>(location.state?.notice ?? '')
 
   useEffect(() => {
     api
@@ -28,9 +33,18 @@ export default function WorkerOverviewPage() {
     <DashboardLayout area="Product moderation" nav={workerNav}>
       <PageHeader
         eyebrow="Worker dashboard"
-        title="Overview"
+        title="Review queue"
         intro="Listings waiting for review. You check the photos and details sellers submit online."
       />
+
+      {notice && (
+        <div className="flex items-center justify-between gap-space-md bg-surface-container-low rounded px-space-md py-space-sm mb-space-lg">
+          <p className="font-body-md text-body-md text-on-surface">{notice}</p>
+          <button type="button" onClick={() => setNotice('')} aria-label="Dismiss" className="text-outline hover:text-on-surface">
+            <span className="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+      )}
 
       {error && <p className="font-body-md text-body-md text-error">{error}</p>}
       {!overview && !error && <p className="font-body-md text-body-md text-on-surface-variant">Loading...</p>}
@@ -62,11 +76,16 @@ export default function WorkerOverviewPage() {
                     <th className="px-space-md py-space-sm font-semibold">Category</th>
                     <th className="px-space-md py-space-sm font-semibold text-right">Price</th>
                     <th className="px-space-md py-space-sm font-semibold">Submitted</th>
+                    <th className="px-space-md py-space-sm" />
                   </tr>
                 </thead>
                 <tbody className="font-body-sm text-body-sm text-on-surface">
                   {overview.queue.map((listing) => (
-                    <tr key={listing.id} className="border-b border-surface-variant last:border-b-0">
+                    <tr
+                      key={listing.id}
+                      onClick={() => navigate(`/worker/listings/${listing.id}`)}
+                      className="border-b border-surface-variant last:border-b-0 cursor-pointer hover:bg-surface-container-low transition-colors"
+                    >
                       <td className="px-space-md py-space-sm">
                         <div className="flex items-center gap-space-sm">
                           <div className="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center overflow-hidden shrink-0">
@@ -84,6 +103,14 @@ export default function WorkerOverviewPage() {
                       <td className="px-space-md py-space-sm text-right">{formatPrice(listing.price)} ETB</td>
                       <td className="px-space-md py-space-sm text-on-surface-variant">
                         {formatDate(listing.submitted_at)}
+                      </td>
+                      <td className="px-space-md py-space-sm text-right">
+                        <Link
+                          to={`/worker/listings/${listing.id}`}
+                          className="font-label-md text-label-md text-primary-container underline underline-offset-4"
+                        >
+                          Review
+                        </Link>
                       </td>
                     </tr>
                   ))}

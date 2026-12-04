@@ -6,6 +6,7 @@ import PublicLayout from './components/PublicLayout'
 import HomePage from './pages/HomePage'
 import ExplorePage from './pages/ExplorePage'
 import ListingPage from './pages/ListingPage'
+import MyListingsPage from './pages/MyListingsPage'
 import SignInPage from './pages/SignInPage'
 import SignUpPage from './pages/SignUpPage'
 import CartPage from './pages/CartPage'
@@ -13,6 +14,7 @@ import CompleteProfilePage from './pages/CompleteProfilePage'
 import SavedPage from './pages/SavedPage'
 import SellPage from './pages/SellPage'
 import WorkerOverviewPage from './pages/WorkerOverviewPage'
+import WorkerReviewPage from './pages/WorkerReviewPage'
 import AdminOverviewPage from './pages/AdminOverviewPage'
 import AdminUsersPage from './pages/AdminUsersPage'
 import AdminActivityPage from './pages/AdminActivityPage'
@@ -55,6 +57,23 @@ export default function App() {
                   </RequireAuth>
                 }
               />
+              <Route
+                path="/my-listings"
+                element={
+                  <RequireAuth roles={['customer']}>
+                    <MyListingsPage />
+                  </RequireAuth>
+                }
+              />
+              {/* The same form as "Sell an item", filled in with the listing's details. */}
+              <Route
+                path="/my-listings/:id/edit"
+                element={
+                  <RequireAuth roles={['customer']}>
+                    <SellPage />
+                  </RequireAuth>
+                }
+              />
 
               <Route path="*" element={<NotFoundPage />} />
             </Route>
@@ -76,6 +95,14 @@ export default function App() {
               element={
                 <RequireAuth roles={['worker']}>
                   <WorkerOverviewPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/worker/listings/:id"
+              element={
+                <RequireAuth roles={['worker']}>
+                  <WorkerReviewPage />
                 </RequireAuth>
               }
             />

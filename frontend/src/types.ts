@@ -43,7 +43,9 @@ export type Listing = {
   seller_id: number
   category?: Category
   cover_image_url?: string | null
-  images?: string[]
+  images?: { id: number; url: string }[]
+  // The worker's last decision. Only on the seller's own listings.
+  review?: { decision: string; reason: string | null; decided_at: string | null } | null
   seller?: { id: number; name: string; city: string | null; member_since: string | null }
 }
 

@@ -41,6 +41,57 @@ class ListingApiTest extends TestCase
             ->assertJsonPath('data.0.title', 'Leica camera');
     }
 
+    public function test_search_finds_listings_by_category_name(): void
+    {
+        $vehicles = Category::factory()->create(['name' => 'Vehicles']);
+        $cars = Category::factory()->create(['name' => 'Cars', 'parent_id' => $vehicles->id]);
+        $furniture = Category::factory()->create(['name' => 'Furniture']);
+
+        Listing::factory()->approved()->create(['title' => 'Land Cruiser Prado', 'category_id' => $cars->id]);
+        Listing::factory()->approved()->create(['title' => 'Wooden table', 'category_id' => $furniture->id]);
+
+        $this->getJson('/api/listings?q=car')
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.title', 'Land Cruiser Prado');
+
+        // The parent category name works too.
+        $this->getJson('/api/listings?q=vehicle')
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.title', 'Land Cruiser Prado');
+    }
+
+    public function test_search_matches_every_word_across_fields(): void
+    {
+        $cameras = Category::factory()->create(['name' => 'Cameras']);
+        $office = Category::factory()->create(['name' => 'Office']);
+
+        Listing::factory()->approved()->create([
+            'title' => 'Vintage Leica M3', 'category_id' => $cameras->id, 'city' => 'Hawassa',
+        ]);
+        Listing::factory()->approved()->create([
+            'title' => 'Black office chair', 'category_id' => $office->id, 'city' => 'Addis Ababa',
+        ]);
+
+        // Words can come from the title and the category.
+        $this->getJson('/api/listings?q=leica camera')
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.title', 'Vintage Leica M3');
+
+        // The city is searched too.
+        $this->getJson('/api/listings?q=addis')
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.title', 'Black office chair');
+
+        // A plural word still finds the singular.
+        $this->getJson('/api/listings?q=chairs')
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.title', 'Black office chair');
+
+        // Every word has to match, so this finds nothing.
+        $this->getJson('/api/listings?q=leica chair')
+            ->assertJsonCount(0, 'data');
+    }
+
     public function test_main_category_includes_its_subcategories(): void
     {
         $electronics = Category::factory()->create(['slug' => 'electronics']);

@@ -202,6 +202,18 @@ export default function PublicHeader() {
                 {t('nav.sell')}
               </Link>
 
+              {/* Only signed-in customers have listings of their own. */}
+              {user && (
+                <Link
+                  to="/my-listings"
+                  aria-label={t('myListings.title')}
+                  title={t('myListings.title')}
+                  className="pl-space-xs flex items-center text-on-surface-variant hover:text-on-surface transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[22px]">inventory_2</span>
+                </Link>
+              )}
+
               <Link
                 to="/saved"
                 aria-label={t('nav.saved')}

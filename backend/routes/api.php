@@ -39,12 +39,21 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::delete('/favorites/{listing}', [FavoriteController::class, 'destroy']);
 
         // Selling. Limited to 10 new listings a minute, to stop spam.
+        Route::get('/my/listings', [MyListingController::class, 'index']);
         Route::post('/my/listings', [MyListingController::class, 'store'])->middleware('throttle:10,1');
+        Route::get('/my/listings/{listing}', [MyListingController::class, 'show']);
+        Route::put('/my/listings/{listing}', [MyListingController::class, 'update']);
+        Route::delete('/my/listings/{listing}', [MyListingController::class, 'destroy']);
+        Route::post('/my/listings/{listing}/send-for-review', [MyListingController::class, 'sendForReview']);
+        Route::post('/my/listings/{listing}/take-down', [MyListingController::class, 'takeDown']);
     });
 
     // Product moderators only.
     Route::middleware('role:worker')->prefix('worker')->group(function () {
         Route::get('/overview', Worker\OverviewController::class);
+
+        Route::get('/listings/{listing}', [Worker\ReviewController::class, 'show']);
+        Route::post('/listings/{listing}/decision', [Worker\ReviewController::class, 'decide']);
     });
 
     // Admins only.

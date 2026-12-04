@@ -244,7 +244,14 @@ Looked at on 2026-11-20. eBay blocks the browser pane, so the user will look at 
   - Google gives no phone number, so new Google users add one on `/complete-profile`. Until then they can browse, but not buy, sell or save (`phone` middleware).
   - Google routes are web routes at `/api/auth/google/redirect` and `/callback`, so the session works when Google sends the browser back.
   - Google app is in "Testing" mode: only test users added in Google Cloud Console can use it. Before launch it must be published and get a production redirect address.
-- Next: seller "My listings" (with editing), then the worker review screen.
+- Done: **My listings** (`/my-listings`, box icon in the top bar). Tabs: All, Live, Waiting, Needs attention, Drafts, Sold. Shows the worker's reason for "rejected" and "changes requested".
+  - **Edit** uses the Sell form (`/my-listings/:id/edit`). Photos can be removed, reordered and added. Editing a live item shows a warning and always sends it back for review.
+  - **Decided 2026-12-01:** sellers can **delete drafts only**. A live item can be **taken down** (new status `taken_down`): hidden from buyers, kept in history, and can be sent for review again. Only admins use `removed`.
+  - Ownership is checked by `ListingPolicy` (view, update, sendForReview, delete, takeDown).
+- Done (2026-12-03): **Worker review screen** (`/worker/listings/:id`). Clicking a row in the review queue opens it. The worker sees every photo, the title, category, price, negotiable or fixed, condition, quantity, location, description, seller name and the last decision (if it was sent back before). Buttons: **Approve**, **Request changes** and **Reject**. The last two need a reason, which the seller sees on "My listings".
+  - API: `GET /api/worker/listings/{id}` and `POST /api/worker/listings/{id}/decision`. Only listings in `pending_review` can be decided, so two workers can't decide the same one twice. Each decision is saved in `moderation_decisions` and the activity log.
+  - Approving sets `published_at`, so the listing goes live straight away.
+- Done (2026-12-03): **Smarter search.** Each word is matched on its own across title, description, city, area and category names (with the parent category), and a plural "s" is ignored.
 1. **Week 2:** product details page, posting a listing (with the new `negotiable` field and photo upload), seller "My listings", worker approve / reject / request changes. (Favorites were built early, see below.)
 2. **Week 3:** chat (simple version), "Mark as sold to this buyer" with final price and undo, add to cart and checkout, server check that staff can't buy or sell, staff must change their starting password.
 3. **Week 4:** reports, seller ratings, the remaining admin pages (categories, products, orders, statistics, and the System page for maintenance).

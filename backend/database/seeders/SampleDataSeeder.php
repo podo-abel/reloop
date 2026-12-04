@@ -67,12 +67,12 @@ class SampleDataSeeder extends Seeder
         $this->makeListing($abel, 'vehicles-cars', '2019 Land Cruiser Prado TX-L', 12800000,
             ListingCondition::Good, 'Dire Dawa', null, ListingStatus::Approved,
             'sample-listings/land-cruiser-prado.jpg',
-            'Pearl white, 42,000 km, automatic. Full service history. One owner.');
+            'Toyota Land Cruiser in pearl white, 42,000 km, automatic. Full service history. One owner.');
 
         $this->makeListing($meron, 'fashion-traditional-wear', 'Habesha Kemis Tibeb Silk Robe', 28500,
             ListingCondition::Excellent, 'Bishoftu', null, ListingStatus::Approved,
             'sample-listings/habesha-kemis.jpg',
-            'Handwoven Habesha Kemis with gold Tibeb borders. Worn twice for weddings.');
+            'Handwoven Habesha Kemis dress with gold Tibeb borders. Worn twice for weddings.');
 
         // A seller with several of the same item, so the cart quantity can be tried.
         // It is published a little earlier than the six above, so the homepage stays the same.

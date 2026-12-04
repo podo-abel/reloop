@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ChangeEvent, ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import FormField from '../components/FormField'
 import { api, errorMessage, fieldErrors } from '../lib/api'
@@ -9,16 +9,24 @@ import { cities, conditions, maxPhotos } from '../lib/options'
 import { shrinkPhoto } from '../lib/photos'
 import type { Category, Listing } from '../types'
 
-// A chosen photo, with a small preview address for showing it before upload.
-type Photo = { file: File; preview: string }
+// A photo on the form. New photos have a file. Photos the listing already has
+// (when editing) have an id instead. "preview" is the address used to show it.
+type Photo = { id?: number; file?: File; preview: string }
+
+// The listing statuses a seller can edit, same as ListingStatus::canBeEditedBySeller() in Laravel.
+const editableStatuses = ['draft', 'approved', 'changes_requested', 'rejected', 'taken_down']
 
 const inputClass =
   'w-full bg-surface-container-lowest border rounded px-space-md py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container'
 
 // The "Sell an item" form. The seller can save a draft or send it straight to review.
+// At /my-listings/:id/edit the same form edits an existing listing.
 export default function SellPage() {
   const { t, i18n } = useTranslation()
   const { user } = useAuth()
+  const navigate = useNavigate()
+  const { id } = useParams()
+  const editing = id !== undefined
 
   const emptyForm = {
     title: '',
@@ -41,10 +49,41 @@ export default function SellPage() {
   const [pageError, setPageError] = useState('')
   const [created, setCreated] = useState<Listing | null>(null)
 
+  // The listing being edited, as it was when the page opened.
+  const [original, setOriginal] = useState<Listing | null>(null)
+
   // Category names come translated from Laravel.
   useEffect(() => {
     api.get('/categories').then((response) => setCategories(response.data.data))
   }, [i18n.language])
+
+  // When editing, fill the form with the listing's current details.
+  useEffect(() => {
+    if (!editing) {
+      return
+    }
+
+    api
+      .get(`/my/listings/${id}`)
+      .then((response) => {
+        const listing: Listing = response.data.data
+
+        setOriginal(listing)
+        setForm({
+          title: listing.title,
+          category_id: String(listing.category?.id ?? ''),
+          condition: listing.condition,
+          description: listing.description,
+          price: String(listing.price),
+          quantity: String(listing.quantity),
+          negotiable: listing.negotiable,
+          city: listing.city,
+          area: listing.area ?? '',
+        })
+        setPhotos((listing.images ?? []).map((image) => ({ id: image.id, preview: image.url })))
+      })
+      .catch((failure) => setPageError(errorMessage(failure)))
+  }, [editing, id])
 
   // Changing a field also hides its old error message.
   function update(field: keyof typeof emptyForm, value: string | boolean) {
@@ -71,7 +110,11 @@ export default function SellPage() {
   }
 
   function removePhoto(index: number) {
-    URL.revokeObjectURL(photos[index].preview)
+    // Only new photos have a temporary preview address to free.
+    if (photos[index].file) {
+      URL.revokeObjectURL(photos[index].preview)
+    }
+
     setPhotos(photos.filter((_, i) => i !== index))
   }
 
@@ -91,10 +134,23 @@ export default function SellPage() {
     Object.entries(form).forEach(([field, value]) => {
       data.append(field, typeof value === 'boolean' ? (value ? '1' : '0') : value)
     })
-    photos.forEach((photo) => data.append('photos[]', photo.file))
     data.append('submit', sendForReview ? '1' : '0')
 
+    // Each photo gets its place number, so Laravel keeps the order even when
+    // old photos (sent as ids) and new photos (sent as files) are mixed.
+    photos.forEach((photo, index) => {
+      data.append(`photos[${index}]`, photo.file ?? String(photo.id))
+    })
+
     try {
+      if (editing) {
+        // Browsers can only send files with POST, so Laravel is told "this is really a PUT".
+        data.append('_method', 'PUT')
+        await api.post(`/my/listings/${id}`, data)
+        navigate('/my-listings', { state: { message: sendForReview ? t('myListings.sentForReview') : t('myListings.saved') } })
+        return
+      }
+
       const response = await api.post('/my/listings', data)
       photos.forEach((photo) => URL.revokeObjectURL(photo.preview))
       setCreated(response.data.data)
@@ -145,10 +201,10 @@ export default function SellPage() {
               {t('sell.postAnother')}
             </button>
             <Link
-              to="/explore"
+              to="/my-listings"
               className="border border-outline-variant text-on-surface font-label-md text-label-md px-space-lg py-3 rounded hover:border-on-surface transition-colors"
             >
-              {t('sell.browse')}
+              {t('myListings.title')}
             </Link>
           </div>
         </div>
@@ -156,16 +212,59 @@ export default function SellPage() {
     )
   }
 
+  // Still loading the listing to edit, or it could not be loaded.
+  if (editing && !original) {
+    return (
+      <section className="w-full px-margin md:px-margin-desktop py-space-xl">
+        <p className={`max-w-3xl mx-auto font-body-md text-body-md ${pageError ? 'text-error' : 'text-on-surface-variant'}`}>
+          {pageError || t('common.loading')}
+        </p>
+      </section>
+    )
+  }
+
+  // For example a listing that is waiting for review, or already sold.
+  if (original && !editableStatuses.includes(original.status)) {
+    return (
+      <section className="w-full px-margin md:px-margin-desktop py-space-xl">
+        <div className="max-w-xl mx-auto text-center py-space-xl">
+          <h1 className="font-headline-md text-headline-md text-on-surface font-light mb-space-sm">{t('myListings.cannotEdit')}</h1>
+          <Link to="/my-listings" className="font-label-md text-label-md text-on-surface underline underline-offset-4">
+            {t('myListings.back')}
+          </Link>
+        </div>
+      </section>
+    )
+  }
+
+  const isLive = original?.status === 'approved'
+
   return (
     <section className="w-full px-margin md:px-margin-desktop py-space-xl">
       <div className="max-w-3xl mx-auto">
+        {editing && (
+          <Link
+            to="/my-listings"
+            className="inline-flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface mb-space-md"
+          >
+            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+            {t('myListings.back')}
+          </Link>
+        )}
         <span className="font-label-caps text-label-caps text-outline uppercase tracking-widest block mb-space-xs">
-          {t('sell.eyebrow')}
+          {editing ? t('myListings.title') : t('sell.eyebrow')}
         </span>
         <h1 className="font-headline-lg text-headline-lg text-on-surface font-light tracking-tight mb-space-xs">
-          {t('sell.title')}
+          {editing ? t('sell.editTitle') : t('sell.title')}
         </h1>
-        <p className="font-body-md text-body-md text-on-surface-variant mb-space-xl">{t('sell.intro')}</p>
+        <p className="font-body-md text-body-md text-on-surface-variant mb-space-xl">
+          {editing ? t('sell.editIntro') : t('sell.intro')}
+        </p>
+
+        {/* The worker's reason, so the seller knows what to fix. */}
+        {original?.review?.reason && ['rejected', 'changes_requested'].includes(original.status) && (
+          <ReviewNote status={original.status} reason={original.review.reason} />
+        )}
 
         <form onSubmit={(event) => event.preventDefault()} noValidate className="space-y-space-xl">
           <FormSection title={t('sell.photosTitle')}>
@@ -367,22 +466,32 @@ export default function SellPage() {
             </p>
           )}
 
+          {/* Editing a live item hides it until a worker checks it again, so we say so first. */}
+          {isLive && (
+            <p className="flex gap-space-sm font-body-sm text-body-sm text-on-surface bg-surface-container-low rounded p-space-md">
+              <span className="material-symbols-outlined text-[20px] text-secondary">info</span>
+              {t('sell.liveWarning')}
+            </p>
+          )}
+
           <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-space-md pt-space-md border-t border-surface-variant">
-            <button
-              type="button"
-              onClick={() => save(false)}
-              disabled={saving !== null || preparingPhotos}
-              className="border border-outline-variant text-on-surface font-label-md text-label-md px-space-lg py-3 rounded hover:border-on-surface transition-colors disabled:opacity-60"
-            >
-              {saving === 'draft' ? t('sell.saving') : t('sell.saveDraft')}
-            </button>
+            {!isLive && (
+              <button
+                type="button"
+                onClick={() => save(false)}
+                disabled={saving !== null || preparingPhotos}
+                className="border border-outline-variant text-on-surface font-label-md text-label-md px-space-lg py-3 rounded hover:border-on-surface transition-colors disabled:opacity-60"
+              >
+                {saving === 'draft' ? t('sell.saving') : original && original.status !== 'draft' ? t('sell.saveChanges') : t('sell.saveDraft')}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => save(true)}
               disabled={saving !== null || preparingPhotos}
               className="bg-primary-container text-on-primary font-label-md text-label-md px-space-lg py-3 rounded hover:bg-primary transition-colors disabled:opacity-60"
             >
-              {saving === 'review' ? t('sell.saving') : t('sell.sendForReview')}
+              {saving === 'review' ? t('sell.saving') : isLive ? t('sell.saveAndReview') : t('sell.sendForReview')}
             </button>
           </div>
         </form>
@@ -409,6 +518,21 @@ function LabeledField({ id, label, error, children }: { id: string; label: strin
       </label>
       {children}
       {error && <p className="font-body-sm text-body-sm text-error">{error}</p>}
+    </div>
+  )
+}
+
+// The worker's message for a rejected listing, or one that needs changes.
+export function ReviewNote({ status, reason }: { status: string; reason: string }) {
+  const { t } = useTranslation()
+  const rejected = status === 'rejected'
+
+  return (
+    <div className={`rounded p-space-md mb-space-lg border-l-4 ${rejected ? 'border-error bg-error/5' : 'border-secondary bg-surface-container-low'}`}>
+      <span className="font-label-caps text-label-caps text-on-surface-variant uppercase block mb-1">
+        {rejected ? t('myListings.rejectedBecause') : t('myListings.changesNeeded')}
+      </span>
+      <p className="font-body-md text-body-md text-on-surface whitespace-pre-line">{reason}</p>
     </div>
   )
 }
