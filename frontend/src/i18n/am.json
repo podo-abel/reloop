@@ -19,7 +19,10 @@
     "cartCount_other": "ጋሪ፣ {{count}} ዕቃዎች",
     "language": "ቋንቋ",
     "darkMode": "ወደ ጨለማ ገጽታ ቀይር",
-    "lightMode": "ወደ ብሩህ ገጽታ ቀይር"
+    "lightMode": "ወደ ብሩህ ገጽታ ቀይር",
+    "messages": "መልዕክቶች",
+    "messagesUnread_one": "መልዕክቶች፣ {{count}} ያልተነበበ",
+    "messagesUnread_other": "መልዕክቶች፣ {{count}} ያልተነበቡ"
   },
   "footer": {
     "tagline": "ጥሩ ነገሮች ሌላ ሕይወት ይገባቸዋል። በመላው ኢትዮጵያ ያገለገሉ አልባሳትን፣ የዲዛይን ዕቃዎችን እና ሌሎች ሁለተኛ እጅ ዕቃዎችን እናቀርባለን።",
@@ -250,7 +253,8 @@
     "memberSince": "ከ{{date}} ጀምሮ አባል",
     "description": "መግለጫ",
     "yourListing": "ይህ የእርስዎ ዕቃ ስለሆነ መግዛትም ማስቀመጥም አይችሉም።",
-    "chatSoon": "ከሻጩ ጋር መልዕክት መለዋወጥ በቀጣይ ዝማኔ ይመጣል።"
+    "chatWithSeller": "ሻጩን ያነጋግሩ",
+    "chatHint": "ሻጩን ጥያቄ ይጠይቁ ወይም የት እንደሚገናኙ ይስማሙ።"
   },
   "google": {
     "button": "በGoogle ይቀጥሉ",
@@ -313,5 +317,25 @@
     "emptyAll": "እስካሁን ምንም አልለጠፉም።",
     "emptyTab": "እዚህ ምንም የለም።",
     "postFirst": "የመጀመሪያ ዕቃዎን ይለጥፉ"
+  },
+  "chat": {
+    "eyebrow": "የእርስዎ ውይይቶች",
+    "title": "መልዕክቶች",
+    "emptyTitle": "እስካሁን መልዕክት የለም",
+    "emptyText": "ማንኛውንም ዕቃ ከፍተው \"ሻጩን ያነጋግሩ\" የሚለውን በመጫን ጥያቄ ይጠይቁ።",
+    "pickChat": "ለማንበብ ውይይት ይምረጡ።",
+    "back": "ሁሉም ውይይቶች",
+    "buying": "እየገዙ ነው",
+    "selling": "እየሸጡ ነው",
+    "you": "እርስዎ",
+    "noMessages": "እስካሁን መልዕክት የለም። ሰላም ይበሉና ስለ ዕቃው ይጠይቁ።",
+    "placeholder": "መልዕክት ይጻፉ...",
+    "send": "ላክ",
+    "sendHint": "ለመላክ Enter፣ ለአዲስ መስመር Shift + Enter ይጫኑ።",
+    "seen": "ታይቷል",
+    "sold": "ተሽጧል",
+    "unavailable": "ከእንግዲህ አይገኝም",
+    "notFound": "ይህ ውይይት አልተገኘም።",
+    "safety": "በሕዝብ ቦታ ተገናኙ፤ ከመክፈልዎ በፊት ዕቃውን ይዩ።"
   }
 }

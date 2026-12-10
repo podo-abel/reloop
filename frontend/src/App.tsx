@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage'
 import ExplorePage from './pages/ExplorePage'
 import ListingPage from './pages/ListingPage'
 import MyListingsPage from './pages/MyListingsPage'
+import MessagesPage from './pages/MessagesPage'
 import SignInPage from './pages/SignInPage'
 import SignUpPage from './pages/SignUpPage'
 import CartPage from './pages/CartPage'
@@ -71,6 +72,24 @@ export default function App() {
                 element={
                   <RequireAuth roles={['customer']}>
                     <SellPage />
+                  </RequireAuth>
+                }
+              />
+
+              {/* The chat list. With an id, that chat is open next to the list. */}
+              <Route
+                path="/messages"
+                element={
+                  <RequireAuth roles={['customer']}>
+                    <MessagesPage />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/messages/:id"
+                element={
+                  <RequireAuth roles={['customer']}>
+                    <MessagesPage />
                   </RequireAuth>
                 }
               />

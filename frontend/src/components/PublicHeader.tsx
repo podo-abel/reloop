@@ -13,7 +13,7 @@ import { useShop } from '../shop/ShopContext'
 export default function PublicHeader() {
   const { t, i18n } = useTranslation()
   const { user, signOut } = useAuth()
-  const { cartCount } = useShop()
+  const { cartCount, unreadMessages } = useShop()
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -211,6 +211,24 @@ export default function PublicHeader() {
                   className="pl-space-xs flex items-center text-on-surface-variant hover:text-on-surface transition-colors"
                 >
                   <span className="material-symbols-outlined text-[22px]">inventory_2</span>
+                </Link>
+              )}
+
+              {user && (
+                <Link
+                  to="/messages"
+                  aria-label={unreadMessages > 0 ? t('nav.messagesUnread', { count: unreadMessages }) : t('nav.messages')}
+                  title={t('nav.messages')}
+                  className="relative pl-space-xs flex items-center text-on-surface-variant hover:text-on-surface transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[22px]">chat</span>
+
+                  {/* How many messages are waiting. Hidden when there are none. */}
+                  {unreadMessages > 0 && (
+                    <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-primary-container text-on-primary text-[11px] font-semibold leading-none">
+                      {unreadMessages}
+                    </span>
+                  )}
                 </Link>
               )}
 

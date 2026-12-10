@@ -1,0 +1,261 @@
+import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import type { FormEvent, KeyboardEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { api, errorMessage, fieldErrors } from '../lib/api'
+import { formatMessageTime, formatPrice } from '../lib/format'
+import type { Conversation, Message } from '../types'
+
+// How often the open chat asks Laravel for new messages.
+const CHECK_EVERY_MS = 5000
+
+type Props = {
+  conversationId: number
+  // Called when messages are sent or arrive, so the chat list can update.
+  onActivity: () => void
+}
+
+// Adds new messages to the list. A message can come back twice (from sending
+// and from the regular check at the same moment), so ones we have are skipped.
+function addNewMessages(current: Message[], fresh: Message[]): Message[] {
+  const known = new Set(current.map((message) => message.id))
+
+  return [...current, ...fresh.filter((message) => !known.has(message.id))]
+}
+
+// One open chat: the item at the top, the messages, and the box to write in.
+export default function ChatThread({ conversationId, onActivity }: Props) {
+  const { t } = useTranslation()
+
+  const [conversation, setConversation] = useState<Conversation | null>(null)
+  const [messages, setMessages] = useState<Message[]>([])
+  const [readUpTo, setReadUpTo] = useState<number | null>(null)
+  const [text, setText] = useState('')
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const [notFound, setNotFound] = useState(false)
+
+  const lastMessageId = useRef(0)
+  const messageList = useRef<HTMLDivElement>(null)
+
+  // Load the chat, then check for new messages every few seconds while it is open.
+  useEffect(() => {
+    let stopped = false
+
+    api
+      .get(`/conversations/${conversationId}`)
+      .then((response) => !stopped && setConversation(response.data.data))
+      .catch((failure) => {
+        if (!stopped) {
+          setNotFound(true)
+          setError(errorMessage(failure))
+        }
+      })
+
+    async function checkForNewMessages() {
+      try {
+        const response = await api.get(`/conversations/${conversationId}/messages`, {
+          params: { after: lastMessageId.current || undefined },
+        })
+
+        if (stopped) {
+          return
+        }
+
+        const fresh: Message[] = response.data.data
+        setReadUpTo(response.data.meta.read_up_to)
+
+        if (fresh.length > 0) {
+          lastMessageId.current = Math.max(lastMessageId.current, ...fresh.map((message) => message.id))
+          setMessages((current) => addNewMessages(current, fresh))
+          onActivity()
+        }
+      } catch {
+        // No internet for a moment. The next check will try again.
+      }
+    }
+
+    checkForNewMessages()
+    const timer = window.setInterval(checkForNewMessages, CHECK_EVERY_MS)
+
+    return () => {
+      stopped = true
+      window.clearInterval(timer)
+    }
+  }, [conversationId, onActivity])
+
+  // Keep the newest message in view.
+  useEffect(() => {
+    if (messageList.current) {
+      messageList.current.scrollTop = messageList.current.scrollHeight
+    }
+  }, [messages.length])
+
+  async function handleSend(event?: FormEvent) {
+    event?.preventDefault()
+
+    const body = text.trim()
+
+    if (!body || sending) {
+      return
+    }
+
+    setSending(true)
+    setError('')
+
+    try {
+      const response = await api.post(`/conversations/${conversationId}/messages`, { body })
+      const sent: Message = response.data.data
+
+      lastMessageId.current = Math.max(lastMessageId.current, sent.id)
+      setMessages((current) => addNewMessages(current, [sent]))
+      setText('')
+      onActivity()
+    } catch (failure) {
+      setError(fieldErrors(failure).body ?? errorMessage(failure))
+    } finally {
+      setSending(false)
+    }
+  }
+
+  // Enter sends the message. Shift + Enter starts a new line.
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault()
+      handleSend()
+    }
+  }
+
+  if (notFound) {
+    return (
+      <div className="flex-1 flex items-center justify-center p-space-lg">
+        <p className="font-body-md text-body-md text-on-surface-variant">{t('chat.notFound')}</p>
+      </div>
+    )
+  }
+
+  if (!conversation) {
+    return (
+      <div className="flex-1 flex items-center justify-center p-space-lg">
+        <p className="font-body-md text-body-md text-on-surface-variant">{t('common.loading')}</p>
+      </div>
+    )
+  }
+
+  const { listing } = conversation
+  const isLive = listing.status === 'approved'
+
+  // "Seen" goes only under the newest message I sent that the other person has read.
+  const lastSeenId = messages
+    .filter((message) => message.is_mine && readUpTo !== null && message.id <= readUpTo)
+    .map((message) => message.id)
+    .pop()
+
+  return (
+    <div className="flex-1 flex flex-col min-h-0">
+      {/* The item this chat is about, and who it is with. */}
+      <div className="flex items-center gap-space-md p-space-md border-b border-surface-variant">
+        <Link
+          to="/messages"
+          aria-label={t('chat.back')}
+          className="md:hidden flex items-center text-on-surface-variant hover:text-on-surface"
+        >
+          <span className="material-symbols-outlined text-[22px]">arrow_back</span>
+        </Link>
+
+        <div className="w-12 h-12 shrink-0 rounded overflow-hidden bg-surface-container-low flex items-center justify-center">
+          {listing.cover_image_url ? (
+            <img src={listing.cover_image_url} alt="" className="w-full h-full object-cover" />
+          ) : (
+            <span className="material-symbols-outlined text-outline">image</span>
+          )}
+        </div>
+
+        <div className="min-w-0 flex-1">
+          {/* Sold or hidden items have no public page any more, so no link then. */}
+          {isLive ? (
+            <Link
+              to={`/listings/${listing.id}`}
+              className="font-body-md text-body-md text-on-surface font-medium hover:underline truncate block"
+            >
+              {listing.title}
+            </Link>
+          ) : (
+            <span className="font-body-md text-body-md text-on-surface font-medium truncate block">{listing.title}</span>
+          )}
+
+          <span className="font-body-sm text-body-sm text-on-surface-variant flex flex-wrap items-center gap-x-space-sm">
+            <span>
+              {formatPrice(listing.price)} {t('common.currency')}
+            </span>
+            <span>
+              {conversation.my_role === 'buyer' ? t('chat.buying') : t('chat.selling')}, {conversation.other_person.name}
+            </span>
+          </span>
+        </div>
+
+        {!isLive && (
+          <span className="shrink-0 font-label-caps text-label-caps uppercase tracking-wider px-space-sm py-1 rounded bg-surface-container-low text-on-surface-variant">
+            {listing.status === 'sold' ? t('chat.sold') : t('chat.unavailable')}
+          </span>
+        )}
+      </div>
+
+      {/* The messages, oldest at the top. */}
+      <div ref={messageList} className="flex-1 overflow-y-auto p-space-md space-y-space-sm">
+        {messages.length === 0 && (
+          <p className="font-body-sm text-body-sm text-on-surface-variant text-center py-space-lg">{t('chat.noMessages')}</p>
+        )}
+
+        {messages.map((message) => (
+          <div key={message.id} className={`flex flex-col ${message.is_mine ? 'items-end' : 'items-start'}`}>
+            <div
+              className={`max-w-[80%] rounded-lg px-space-md py-space-sm ${
+                message.is_mine ? 'bg-primary-container text-on-primary' : 'bg-surface-container-low text-on-surface'
+              }`}
+            >
+              {/* Keep the writer's own line breaks. */}
+              <p className="font-body-md text-body-md whitespace-pre-line break-words">{message.body}</p>
+              <span className="block text-[11px] mt-1 opacity-75 text-right">{formatMessageTime(message.created_at)}</span>
+            </div>
+
+            {message.id === lastSeenId && (
+              <span className="font-body-sm text-[11px] text-outline mt-1">{t('chat.seen')}</span>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <form onSubmit={handleSend} className="border-t border-surface-variant p-space-md">
+        <p className="font-body-sm text-[12px] text-outline mb-space-xs">{t('chat.safety')}</p>
+
+        <div className="flex items-end gap-space-sm">
+          <textarea
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            onKeyDown={handleKeyDown}
+            rows={2}
+            maxLength={2000}
+            placeholder={t('chat.placeholder')}
+            aria-label={t('chat.placeholder')}
+            className="flex-1 resize-none bg-surface-container-lowest border border-surface-variant rounded px-space-md py-space-sm font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container"
+          />
+          <button
+            type="submit"
+            disabled={sending || text.trim() === ''}
+            className="inline-flex items-center gap-space-xs bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-3 rounded hover:bg-primary transition-colors disabled:opacity-60 disabled:hover:bg-primary-container"
+          >
+            <span className="material-symbols-outlined text-[18px]">send</span>
+            {t('chat.send')}
+          </button>
+        </div>
+
+        {error ? (
+          <p className="font-body-sm text-body-sm text-error mt-space-xs">{error}</p>
+        ) : (
+          <p className="hidden md:block font-body-sm text-[12px] text-outline mt-space-xs">{t('chat.sendHint')}</p>
+        )}
+      </form>
+    </div>
+  )
+}

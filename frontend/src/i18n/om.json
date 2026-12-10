@@ -19,7 +19,10 @@
     "cartCount_other": "Gaarii, meeshaalee {{count}}",
     "language": "Afaan",
     "darkMode": "Gara haala dukkanaatti jijjiiri",
-    "lightMode": "Gara haala ifaatti jijjiiri"
+    "lightMode": "Gara haala ifaatti jijjiiri",
+    "messages": "Ergaawwan",
+    "messagesUnread_one": "Ergaawwan, {{count}} hin dubbifamne",
+    "messagesUnread_other": "Ergaawwan, {{count}} hin dubbifamne"
   },
   "footer": {
     "tagline": "Wantoonni gaariin jireenya biraa argachuu qabu. Uffata, meeshaalee dizaayinii fi meeshaalee itti fayyadaman biroo Itoophiyaa guutuu keessatti dhiheessina.",
@@ -250,7 +253,8 @@
     "memberSince": "Miseensa {{date}} irraa jalqabee",
     "description": "Ibsa",
     "yourListing": "Kun meeshaa kee waan ta'eef bituu ykn olkaa'uu hin dandeessu.",
-    "chatSoon": "Gurgurtaa waliin ergaa wal jijjiiruun fooyya'iinsa itti aanu keessatti ni dhufa."
+    "chatWithSeller": "Gurgurtaa haasofsiisi",
+    "chatHint": "Gurgurtaa gaaffii gaafadhu yookaan bakka itti wal argitan irratti walii galaa."
   },
   "google": {
     "button": "Google-n itti fufi",
@@ -313,5 +317,25 @@
     "emptyAll": "Hanga ammaatti homaa hin maxxansine.",
     "emptyTab": "Asitti homaa hin jiru.",
     "postFirst": "Meeshaa kee isa jalqabaa maxxansi"
+  },
+  "chat": {
+    "eyebrow": "Haasaa kee",
+    "title": "Ergaawwan",
+    "emptyTitle": "Hanga ammaatti ergaan hin jiru",
+    "emptyText": "Meeshaa kamiyyuu bani, \"Gurgurtaa haasofsiisi\" tuqiitii gaaffii gaafadhu.",
+    "pickChat": "Dubbisuuf haasaa tokko filadhu.",
+    "back": "Haasaa hunda",
+    "buying": "Bitaa jirta",
+    "selling": "Gurgurtaa jirta",
+    "you": "Ati",
+    "noMessages": "Hanga ammaatti ergaan hin jiru. Nagaa gaafadhuu waa'ee meeshaa gaafadhu.",
+    "placeholder": "Ergaa barreessi...",
+    "send": "Ergi",
+    "sendHint": "Erguuf Enter, sarara haaraaf Shift + Enter tuqi.",
+    "seen": "Argameera",
+    "sold": "Gurgurameera",
+    "unavailable": "Kana booda hin argamu",
+    "notFound": "Haasaan kun hin argamne.",
+    "safety": "Bakka uummataatti wal argaatii osoo hin kaffaliin dura meeshaa ilaali."
   }
 }

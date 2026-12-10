@@ -75,6 +75,24 @@ any -> removed (by an admin)
 - Each conversation is about **one listing**, between one buyer and the seller.
 - Chat will support **text and photos**.
 - Build order: first a simple version (messages saved in the database, the page checks for new ones every few seconds). Later, if there's time, a live version (Laravel Reverb).
+- **Decided 2026-12-10 (Week 3 chat plan):**
+  1. **Any live listing can have a chat**, fixed price or negotiable. Buyers of fixed-price items also have questions ("Is it still available?", "Where can we meet?").
+  2. **Text first, photos last.** The first version sends text only. Photo attachments are the final chat step, added after text messaging is built and tested. Photos need a small database change: a photo column on `messages`, and `body` becomes optional.
+  3. **Chats stay open after a listing is sold or taken down.** Both people can still read and send messages (for example to arrange the meeting). The chat shows a **"Sold"** or **"No longer available"** label.
+  4. **Staff don't take part in buyer-seller chats.** Workers and admins can't start or join a chat. Staff may only read a chat during a scam check, and only through the Week 4 reports process, which will control who can see it, document why, and record each look in the activity log.
+- **How it will work:**
+  - The product page gets a **"Chat with seller"** button. It opens the existing chat about that item, or starts one (one chat per buyer per item, already enforced by the database). Sellers can't chat with themselves.
+  - A **Messages page** (`/messages`, chat icon in the top bar). On a computer: the chat list on the left, the open chat on the right. On a phone: the list first, then the chat full screen. Each chat in the list shows the item photo and title, the other person's name, the last message and the unread count.
+  - An open chat checks for new messages **every 5 seconds**. The unread number on the top bar checks **every 30 seconds**.
+  - Opening a chat marks the other person's messages as read.
+  - API: `GET /api/conversations`, `POST /api/listings/{listing}/conversations`, `GET /api/conversations/{id}/messages?after=...`, `POST /api/conversations/{id}/messages`, `GET /api/conversations/unread-count`.
+  - A `ConversationPolicy` lets only the buyer and seller of a chat read or write in it. A form request checks each message (not empty, length limit).
+  - The chat header leaves room for **"Mark as sold to this buyer"**, the next Week 3 step.
+  - New texts go into all three language files (`en`, `am`, `om`).
+- **Built 2026-12-10 (text chat).** `ConversationController`, `MessageController`, `ConversationPolicy`, `StoreMessageRequest` (max 2000 characters, 30 messages a minute), and `tests/Feature/ChatTest.php` (13 tests). Frontend: `MessagesPage`, `ChatThread`, a chat icon with the unread number in the top bar, and the "Chat with seller" button on the product page.
+  - Added during the build: `GET /api/conversations/{id}` for the top of the chat window, and each message check also returns `read_up_to`, so the **"Seen"** label under the sender's last read message updates while the chat is open.
+  - The seller only sees a chat in their list once the buyer has sent a message.
+  - Not built yet: photos in chat (the final chat step), and the browser test by hand.
 
 ### Languages
 - **Decided (2026-11-27):** the site works in **English, Amharic and Afaan Oromo**, with a language switch in the top bar. **English is the default.** The visitor picks another language, and the choice is remembered.

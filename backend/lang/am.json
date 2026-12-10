@@ -15,5 +15,8 @@
     "Good": "ጥሩ",
     "Fair": "መካከለኛ",
     "For parts": "ለመለዋወጫ",
-    "Add your phone number first.": "መጀመሪያ ስልክ ቁጥርዎን ያክሉ።"
+    "Add your phone number first.": "መጀመሪያ ስልክ ቁጥርዎን ያክሉ።",
+    "You cannot start a chat about your own listing.": "ስለ ራስዎ ዕቃ ውይይት መጀመር አይችሉም።",
+    "Write a message first.": "መጀመሪያ መልዕክት ይጻፉ።",
+    "A message can be at most :max characters.": "መልዕክት ከ:max ፊደላት መብለጥ አይችልም።"
 }

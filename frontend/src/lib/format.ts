@@ -14,3 +14,15 @@ export function formatDate(value: string | null): string {
     year: 'numeric',
   })
 }
+
+// Today's messages show only the time ("14:05"). Older ones also show the date.
+export function formatMessageTime(value: string): string {
+  const date = new Date(value)
+  const time = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+
+  if (date.toDateString() === new Date().toDateString()) {
+    return time
+  }
+
+  return `${date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, ${time}`
+}

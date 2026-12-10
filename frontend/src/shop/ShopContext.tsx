@@ -9,6 +9,9 @@ type ShopState = {
   cartQuantities: Record<number, number>
   cartCount: number
   savedIds: number[]
+  // Chat messages the customer has not read yet, for the number on the chat icon.
+  unreadMessages: number
+  refreshUnread: () => void
   addToCart: (listingId: number) => Promise<void>
   setCartQuantity: (listingId: number, quantity: number) => Promise<void>
   removeFromCart: (listingId: number) => Promise<void>
@@ -23,6 +26,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth()
   const [cartQuantities, setCartQuantities] = useState<Record<number, number>>({})
   const [savedIds, setSavedIds] = useState<number[]>([])
+  const [unreadMessages, setUnreadMessages] = useState(0)
 
   // Load them when a customer signs in. Visitors, staff and people
   // who still need to add a phone number have none.
@@ -44,6 +48,27 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       setSavedIds(response.data.data.map((listing: Listing) => listing.id))
     })
   }, [user])
+
+  // A failed check is ignored. The next one runs in 30 seconds anyway.
+  const refreshUnread = useCallback(() => {
+    api
+      .get('/conversations/unread-count')
+      .then((response) => setUnreadMessages(response.data.data.count))
+      .catch(() => {})
+  }, [])
+
+  // Check for new chat messages every 30 seconds while a customer is signed in.
+  useEffect(() => {
+    if (user?.role !== 'customer' || !user.phone) {
+      setUnreadMessages(0)
+      return
+    }
+
+    refreshUnread()
+    const timer = window.setInterval(refreshUnread, 30000)
+
+    return () => window.clearInterval(timer)
+  }, [user, refreshUnread])
 
   const addToCart = useCallback(async (listingId: number) => {
     await api.post(`/cart/${listingId}`)
@@ -82,7 +107,17 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
   return (
     <ShopContext.Provider
-      value={{ cartQuantities, cartCount, savedIds, addToCart, setCartQuantity, removeFromCart, toggleSaved }}
+      value={{
+        cartQuantities,
+        cartCount,
+        savedIds,
+        unreadMessages,
+        refreshUnread,
+        addToCart,
+        setCartQuantity,
+        removeFromCart,
+        toggleSaved,
+      }}
     >
       {children}
     </ShopContext.Provider>

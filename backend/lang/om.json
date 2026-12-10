@@ -15,5 +15,8 @@
     "Good": "Gaarii",
     "Fair": "Giddu-galeessa",
     "For parts": "Meeshaa jijjiiraaf",
-    "Add your phone number first.": "Dura lakkoofsa bilbilaa kee dabali."
+    "Add your phone number first.": "Dura lakkoofsa bilbilaa kee dabali.",
+    "You cannot start a chat about your own listing.": "Waa'ee meeshaa kee ofii haasaa jalqabuu hin dandeessu.",
+    "Write a message first.": "Dura ergaa barreessi.",
+    "A message can be at most :max characters.": "Ergaan tokko qubee :max caalaa qabaachuu hin danda'u."
 }

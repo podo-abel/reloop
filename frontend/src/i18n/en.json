@@ -19,7 +19,10 @@
     "cartCount_other": "Cart, {{count}} items",
     "language": "Language",
     "darkMode": "Switch to dark mode",
-    "lightMode": "Switch to light mode"
+    "lightMode": "Switch to light mode",
+    "messages": "Messages",
+    "messagesUnread_one": "Messages, {{count}} unread",
+    "messagesUnread_other": "Messages, {{count}} unread"
   },
   "footer": {
     "tagline": "Good things deserve another life. Curating archival fashion, design artifacts, and other second-hand finds across Ethiopia.",
@@ -250,7 +253,8 @@
     "memberSince": "Member since {{date}}",
     "description": "Description",
     "yourListing": "This is your listing, so you cannot buy or save it.",
-    "chatSoon": "Messaging the seller is coming in a later update."
+    "chatWithSeller": "Chat with seller",
+    "chatHint": "Ask the seller a question or agree on where to meet."
   },
   "google": {
     "button": "Continue with Google",
@@ -313,5 +317,25 @@
     "emptyAll": "You have not posted anything yet.",
     "emptyTab": "Nothing here.",
     "postFirst": "Post your first item"
+  },
+  "chat": {
+    "eyebrow": "Your conversations",
+    "title": "Messages",
+    "emptyTitle": "No messages yet",
+    "emptyText": "Open any item and press \"Chat with seller\" to ask a question.",
+    "pickChat": "Choose a chat to read it.",
+    "back": "All chats",
+    "buying": "You are buying",
+    "selling": "You are selling",
+    "you": "You",
+    "noMessages": "No messages yet. Say hello and ask about the item.",
+    "placeholder": "Write a message...",
+    "send": "Send",
+    "sendHint": "Press Enter to send, Shift + Enter for a new line.",
+    "seen": "Seen",
+    "sold": "Sold",
+    "unavailable": "No longer available",
+    "notFound": "This chat could not be found.",
+    "safety": "Meet in a public place and see the item before you pay."
   }
 }

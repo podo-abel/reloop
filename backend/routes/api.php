@@ -4,8 +4,10 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ConversationController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ListingController;
+use App\Http\Controllers\MessageController;
 use App\Http\Controllers\MyListingController;
 use App\Http\Controllers\Worker;
 use Illuminate\Support\Facades\Route;
@@ -46,6 +48,16 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::delete('/my/listings/{listing}', [MyListingController::class, 'destroy']);
         Route::post('/my/listings/{listing}/send-for-review', [MyListingController::class, 'sendForReview']);
         Route::post('/my/listings/{listing}/take-down', [MyListingController::class, 'takeDown']);
+
+        // Chat between buyers and sellers. The ConversationPolicy keeps each chat private.
+        Route::get('/conversations', [ConversationController::class, 'index']);
+        Route::get('/conversations/unread-count', [ConversationController::class, 'unreadCount']);
+        Route::get('/conversations/{conversation}', [ConversationController::class, 'show']);
+        Route::post('/listings/{listing}/conversations', [ConversationController::class, 'store']);
+
+        // Limited to 30 messages a minute, to stop spam.
+        Route::get('/conversations/{conversation}/messages', [MessageController::class, 'index']);
+        Route::post('/conversations/{conversation}/messages', [MessageController::class, 'store'])->middleware('throttle:30,1');
     });
 
     // Product moderators only.

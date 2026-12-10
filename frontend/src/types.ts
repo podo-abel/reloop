@@ -72,3 +72,30 @@ export type ActivityEntry = {
   ip_address: string | null
   created_at: string
 }
+
+// A chat between a buyer and a seller about one listing.
+export type Conversation = {
+  id: number
+  my_role: 'buyer' | 'seller'
+  other_person: { id: number; name: string }
+  listing: {
+    id: number
+    title: string
+    price: number
+    negotiable: boolean
+    status: string
+    cover_image_url: string | null
+  }
+  last_message?: { body: string; is_mine: boolean; created_at: string } | null
+  unread_count: number
+  last_message_at: string | null
+}
+
+export type Message = {
+  id: number
+  body: string
+  is_mine: boolean
+  // When the other person opened it. Empty until then.
+  read_at: string | null
+  created_at: string
+}

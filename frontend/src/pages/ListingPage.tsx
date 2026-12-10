@@ -80,6 +80,12 @@ export default function ListingPage() {
   // Staff accounts are for work only, and nobody buys their own listing.
   const canShop = !user || (user.role === 'customer' && !isOwnListing)
 
+  // Opens the chat with the seller about this item. If there already is one, Laravel returns it.
+  async function openChat(listingId: number) {
+    const response = await api.post(`/listings/${listingId}/conversations`)
+    navigate(`/messages/${response.data.data.id}`)
+  }
+
   async function handleClick(action: (listingId: number) => Promise<void>) {
     if (!user) {
       navigate('/sign-in', { state: { from: location.pathname } })
@@ -224,6 +230,21 @@ export default function ListingPage() {
               </div>
             )}
 
+            {canShop && (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => handleClick(openChat)}
+                  disabled={busy}
+                  className="w-full inline-flex items-center justify-center gap-space-xs border border-outline-variant text-on-surface font-label-md text-label-md px-space-lg py-3 rounded hover:border-primary-container hover:text-primary-container transition-colors disabled:opacity-60"
+                >
+                  <span className="material-symbols-outlined text-[20px]">chat</span>
+                  {t('listing.chatWithSeller')}
+                </button>
+                <p className="font-body-sm text-body-sm text-outline mt-space-xs">{t('listing.chatHint')}</p>
+              </div>
+            )}
+
             {isOwnListing && (
               <p className="font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low rounded p-space-md">
                 {t('listing.yourListing')}
@@ -250,8 +271,6 @@ export default function ListingPage() {
               {/* Keep the seller's own line breaks. */}
               <p className="font-body-md text-body-md text-on-surface whitespace-pre-line">{listing.description}</p>
             </div>
-
-            <p className="font-body-sm text-body-sm text-outline">{t('listing.chatSoon')}</p>
           </div>
         </div>
       </div>
