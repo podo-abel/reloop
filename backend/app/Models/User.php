@@ -17,7 +17,7 @@ use Laravel\Sanctum\HasApiTokens;
 // Role and status are left out of Fillable on purpose.
 // They are set in code by admins, never straight from a sign-up form.
 #[Fillable(['name', 'email', 'phone', 'password', 'city'])]
-#[Hidden(['password', 'remember_token', 'google_id'])]
+#[Hidden(['password', 'remember_token', 'google_id', 'chapa_subaccount_id'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -50,6 +50,12 @@ class User extends Authenticatable
         return $this->phone !== null;
     }
 
+    // Sellers can take online payments once they have added where to receive the money.
+    public function acceptsOnlinePayment(): bool
+    {
+        return $this->chapa_subaccount_id !== null;
+    }
+
     public function isActive(): bool
     {
         return $this->status === UserStatus::Active;
@@ -79,6 +85,11 @@ class User extends Authenticatable
     public function ordersAsSeller(): HasMany
     {
         return $this->hasMany(Order::class, 'seller_id');
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'buyer_id');
     }
 
     // Decisions this user made as a worker.

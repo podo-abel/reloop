@@ -22,7 +22,8 @@
     "lightMode": "Gara haala ifaatti jijjiiri",
     "messages": "Ergaawwan",
     "messagesUnread_one": "Ergaawwan, {{count}} hin dubbifamne",
-    "messagesUnread_other": "Ergaawwan, {{count}} hin dubbifamne"
+    "messagesUnread_other": "Ergaawwan, {{count}} hin dubbifamne",
+    "orders": "Ajajawwan koo"
   },
   "footer": {
     "tagline": "Wantoonni gaariin jireenya biraa argachuu qabu. Uffata, meeshaalee dizaayinii fi meeshaalee itti fayyadaman biroo Itoophiyaa guutuu keessatti dhiheessina.",
@@ -164,7 +165,31 @@
     "remove": "Haqi",
     "total_one": "Waliigala meeshaa {{count}}",
     "total_other": "Waliigala meeshaalee {{count}}",
-    "checkoutSoon": "Kaffaltiin ammallee hin hojjetamne. Bulchiinsa ajajaa wajjin ni dhufa."
+    "paying": "Chapa banamaa jira...",
+    "payNote": "Gurgurtaan tokkoon tokkoon adda kaffalama, kanaaf yeroo tokkotti gurgurtaa tokkoof kaffali.",
+    "payOnline": "Qarshii {{amount}} toora interneetiin kaffali",
+    "payInPerson": "Ajaji, qaamaan kaffali",
+    "onlineNote": "telebirr, CBE Birr, M-Pesa ykn kaardiidhaan kaffali. Maallaqni kallattiin gurgurtaaf darba. Yookaan amma ajajiitii yeroo wal argitan kaffali.",
+    "inPersonOnly": "Gurgurtaan kun kaffaltii qaamaan qofa fudhata. Amma ajajiitii yeroo wal argitan kaffali.",
+    "confirmInPerson": "{{name}} irraa ajajuu barbaaddaa? Yeroo wal argitan kaffalta. Bakka haasaa keessatti walii galaa."
+  },
+  "checkout": {
+    "eyebrow": "Kaffaltii",
+    "checkingTitle": "Kaffaltii kee mirkaneessaa jirra",
+    "checkingText": "Sekondii muraasa fudhata. Maaloo fuula kana hin cufin.",
+    "slowTitle": "Kaffaltiin kee ammallee mirkanaa'aa jira",
+    "slowText": "Chapaan ammallee hin mirkaneessine. Yoo kaffalte, dhiyootti ni mul'ata. Yoo kaffaltii hin xumurre, meeshaaleen daqiiqaa 30 booda gurgurtaaf deebi'u.",
+    "checkAgain": "Irra deebi'ii mirkaneessi",
+    "paidTitle": "Kaffaltiin ga'eera",
+    "paidText": "ETB {{amount}} kaffalteetta. Galatoomi!",
+    "nextSteps": "Bakka itti fudhattan gurgurtaa waliin haasaa keessatti walii galaa. Ajajni kee \"Ajajawwan koo\" keessa jira.",
+    "keepShopping": "Daawwachuu itti fufi",
+    "failedTitle": "Kaffaltiin hin milkoofne",
+    "failedText": "Maallaqni tokkollee hin fudhatamne. Meeshaaleen ammallee gaarii kee keessa jiru; irra deebi'ii yaaluu dandeessa.",
+    "unknownTitle": "Kaffaltii kana argachuu hin dandeenye",
+    "unknownText": "Gaarii kee banii irra deebi'ii yaali.",
+    "backToCart": "Gara gaariitti deebi'i",
+    "seeOrders": "Ajajawwan koo ilaali"
   },
   "saved": {
     "eyebrow": "Tarree kee",
@@ -342,5 +367,43 @@
     "photo": "Suuraa",
     "openPhoto": "Suuraa bani",
     "photoFailed": "Suuraan kun dubbifamuu hin dandeenye. Suuraa JPG ykn PNG yaali."
+  },
+  "orders": {
+    "eyebrow": "Ajajawwan kee",
+    "title": "Ajajawwan koo",
+    "tabs": {
+      "buying": "Bitaa",
+      "selling": "Gurgurtaa"
+    },
+    "placed": "Ajajni {{number}} kennameera. Yeroo wal argitan gurgurtaaf kaffali, bakka haasaa keessatti walii galaa.",
+    "empty": {
+      "buying": "Hanga ammaatti homaa hin ajajne.",
+      "selling": "Hanga ammaatti namni si irraa ajaje hin jiru."
+    },
+    "boughtBy": "{{name}} bite",
+    "paidOnline": "Toora interneetiin kaffalame",
+    "payInPerson": "Qaamaan kaffalama",
+    "note": "Yaadannoo",
+    "total": "Waliigala",
+    "commission": "Kaffaltii Reloop (1%)",
+    "youReceive": "Kan siif galu"
+  },
+  "payout": {
+    "link": "Toora interneetiin kaffalami",
+    "eyebrow": "Suuqii kee",
+    "title": "Toora interneetiin kaffalami",
+    "intro": "Herrega baankii ykn waallettii moobaayilaa itti maallaqa fudhattu dabali. Achii booda bitattoonni toora interneetiin siif kaffaluu danda'u, maallaqni kallattiin siif darba. Reloop kaffaltii toora interneetii tokkoon tokkoo irraa 1% fudhata.",
+    "bank": "Baankii ykn waallettii",
+    "chooseBank": "Baankii ykn waallettii kee filadhu",
+    "accountNumber": "Lakkoofsa herregaa",
+    "accountNumberHint": "Lakkoofsa qofa. telebirr-iif lakkoofsa bilbilaa kee.",
+    "accountName": "Maqaa herrega irra jiru",
+    "save": "Olkaa'i",
+    "saving": "Olkaa'aa jira...",
+    "cancel": "Dhiisi",
+    "change": "Herrega jijjiiri",
+    "saved": "Olkaa'ameera. Bitattoonni amma toora interneetiin siif kaffaluu danda'u.",
+    "endingIn": "herrega {{digits}}n xumuramu",
+    "commission": "Bitattoonni toora interneetiin siif kaffaluu danda'u. Reloop kaffaltii tokkoon tokkoo irraa {{percent}}% fudhata, hafni kallattiin herrega kanatti darba."
   }
 }

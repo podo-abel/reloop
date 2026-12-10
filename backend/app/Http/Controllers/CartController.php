@@ -28,6 +28,7 @@ class CartController extends Controller
                 'seller' => [
                     'id' => $sellerItems->first()->listing->seller->id,
                     'name' => $sellerItems->first()->listing->seller->name,
+                    'accepts_online_payment' => $sellerItems->first()->listing->seller->acceptsOnlinePayment(),
                 ],
                 'items' => $sellerItems->map(fn ($item) => [
                     'listing' => new ListingResource($item->listing),

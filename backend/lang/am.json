@@ -18,5 +18,11 @@
     "Add your phone number first.": "መጀመሪያ ስልክ ቁጥርዎን ያክሉ።",
     "You cannot start a chat about your own listing.": "ስለ ራስዎ ዕቃ ውይይት መጀመር አይችሉም።",
     "Write a message first.": "መጀመሪያ መልዕክት ይጻፉ።",
-    "A message can be at most :max characters.": "መልዕክት ከ:max ፊደላት መብለጥ አይችልም።"
+    "A message can be at most :max characters.": "መልዕክት ከ:max ፊደላት መብለጥ አይችልም።",
+    "Your cart is empty.": "ጋሪዎ ባዶ ነው።",
+    "Only :count left of \":title\". Change the amount in your cart.": "ከ\":title\" የቀረው :count ብቻ ነው። በጋሪዎ ውስጥ ብዛቱን ይቀይሩ።",
+    "Online payment is not available right now. Please try again in a few minutes.": "የኦንላይን ክፍያ አሁን አይሰራም። እባክዎ ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ።",
+    "This seller does not take online payments yet. Choose to pay in person.": "ይህ ሻጭ እስካሁን የኦንላይን ክፍያ አይቀበልም። በአካል መክፈልን ይምረጡ።",
+    "Enter only the digits of the account number.": "የሂሳብ ቁጥሩን አሃዞች ብቻ ያስገቡ።",
+    "Chapa could not add this account. Check the bank and the account number.": "ቻፓ ይህን ሂሳብ ማከል አልቻለም። ባንኩንና የሂሳብ ቁጥሩን ያረጋግጡ።"
 }

@@ -68,7 +68,7 @@ any -> removed (by an admin)
    - The seller can **undo** "sold" if the deal falls through.
    - The seller must **not** edit the listing price to match a deal, because editing sends the listing back for review.
 - **No auctions** or bidding.
-- No payment gateway or delivery yet. Buyer and seller meet and pay in person.
+- **Changed 2026-12-10:** buyers can now pay online with **Chapa**, or still pay in person (see "Payments" below). No delivery yet.
 
 ### Chat
 - **Chat inside the website** (not phone numbers or Telegram), so users stay on the site. That also matters for making money later, and a worker can check chats if there's a scam report.
@@ -122,8 +122,22 @@ any -> removed (by an admin)
 - Must look **human-written**, not AI-generated
 - (Full rules are in `../CLAUDE.md`)
 
-### Money (later, not for the intern version)
-Ideas to mention as "future plans": featured or boosted listings, commission on payments (Chapa / Telebirr), monthly shop accounts, ads.
+### Money
+- **Decided 2026-12-10:** Reloop earns a **1% commission on every online payment**. Listings stay **free**.
+- **Decided 2026-12-10:** no fee per listing and no subscription for now. A fee before anyone knows Reloop would push sellers to Jiji, Facebook and Telegram, which are free, and it would charge sellers twice (to post and when it sells).
+- Future plans to mention in meetings (not built): an optional **Boost** (about 50 Birr, the item shows at the top for 7 days), a **Shop plan** subscription for businesses with many items, and ads.
+
+### Payments (Chapa)
+- **Decided 2026-12-10:** online payments use **Chapa** (telebirr, CBE Birr, M-Pesa and cards on Chapa's own page). "Pay in person" stays as a second choice.
+- **Decided 2026-12-10:** the money goes **straight to the seller**, through a Chapa **subaccount** with a **split payment**. Chapa keeps Reloop's 1% and sends the rest to the seller's bank. Reloop never holds the seller's money.
+- Because Chapa splits a payment to one seller only, **checkout is one seller at a time**. The cart is already grouped by seller, and each group has its own buttons.
+- Sellers add their bank or wallet on **Get paid online** (`/payout`, a button on My listings). Laravel creates the Chapa subaccount and keeps only the subaccount id, the bank name, the name on the account and the **last 4 digits**. Sellers without it can only be paid in person.
+- **Online:** the items are held for the buyer while they pay. Laravel asks Chapa directly whether it was paid, and never trusts the browser. Unpaid checkouts give their items back after 30 minutes (`payments:expire`, every 5 minutes from the scheduler).
+- **In person:** the order is saved and those items leave the cart, but nothing is held, because the buyer may not show up. The seller marks it sold after the meeting.
+- **My orders** (`/orders`) has Buying and Selling tabs. Sellers see Reloop's 1% and what they receive.
+- The test key goes in `backend/.env` as `CHAPA_SECRET_KEY` (never committed). The commission is `CHAPA_COMMISSION_PERCENT` (default 1).
+- **Built 2026-12-10.** The first version (one payment for the whole cart) was started in another Claude session. It was changed to the decisions above. 133 tests pass. Tested in the browser: per-seller cart buttons, pay in person, My orders, payout page.
+- **Not working yet:** Chapa refuses the test key (HTTP 401, "Invalid API Key or the business can't accept payments at the moment"). The key starts with `CHAPA_TEST_`, but Chapa's docs only show `CHASECK_TEST-`. Next: check the key and the account status in the Chapa dashboard, or ask Chapa support (Telegram: t.me/chapist_dev). Still to confirm once the key works: that split payment works in test mode, whether telebirr can receive payouts, and who pays Chapa's own fee.
 
 ---
 

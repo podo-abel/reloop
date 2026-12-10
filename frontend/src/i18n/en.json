@@ -22,7 +22,8 @@
     "lightMode": "Switch to light mode",
     "messages": "Messages",
     "messagesUnread_one": "Messages, {{count}} unread",
-    "messagesUnread_other": "Messages, {{count}} unread"
+    "messagesUnread_other": "Messages, {{count}} unread",
+    "orders": "My orders"
   },
   "footer": {
     "tagline": "Good things deserve another life. Curating archival fashion, design artifacts, and other second-hand finds across Ethiopia.",
@@ -164,7 +165,31 @@
     "remove": "Remove",
     "total_one": "Total for {{count}} item",
     "total_other": "Total for {{count}} items",
-    "checkoutSoon": "Checkout is not built yet. It is planned with order management."
+    "paying": "Opening Chapa...",
+    "payNote": "Each seller is paid separately, so you check out one seller at a time.",
+    "payOnline": "Pay {{amount}} ETB online",
+    "payInPerson": "Order, pay in person",
+    "onlineNote": "Pay with telebirr, CBE Birr, M-Pesa or a card. The money goes straight to the seller. Or order now and pay when you meet.",
+    "inPersonOnly": "This seller takes payment in person only. Order now and pay when you meet.",
+    "confirmInPerson": "Place an order with {{name}}? You pay when you meet. Use the chat to agree on a place."
+  },
+  "checkout": {
+    "eyebrow": "Checkout",
+    "checkingTitle": "Checking your payment",
+    "checkingText": "This takes a few seconds. Please keep this page open.",
+    "slowTitle": "Your payment is still being confirmed",
+    "slowText": "Chapa has not confirmed it yet. If you paid, it will show up soon. If you did not finish paying, your items go back on sale after 30 minutes.",
+    "checkAgain": "Check again",
+    "paidTitle": "Payment received",
+    "paidText": "You paid {{amount}} ETB. Thank you!",
+    "nextSteps": "Chat with the seller to agree on pickup. Your order is under My orders.",
+    "keepShopping": "Keep exploring",
+    "failedTitle": "The payment did not go through",
+    "failedText": "No money was taken. Your items are still in your cart, so you can try again.",
+    "unknownTitle": "We could not find this payment",
+    "unknownText": "Open your cart and try again.",
+    "backToCart": "Back to cart",
+    "seeOrders": "See my orders"
   },
   "saved": {
     "eyebrow": "Your list",
@@ -342,5 +367,43 @@
     "photo": "Photo",
     "openPhoto": "Open the photo",
     "photoFailed": "This photo could not be read. Try a JPG or PNG photo."
+  },
+  "orders": {
+    "eyebrow": "Your orders",
+    "title": "My orders",
+    "tabs": {
+      "buying": "Buying",
+      "selling": "Selling"
+    },
+    "placed": "Order {{number}} is placed. Pay the seller when you meet, and use the chat to agree on a place.",
+    "empty": {
+      "buying": "You have not ordered anything yet.",
+      "selling": "Nobody has ordered from you yet."
+    },
+    "boughtBy": "Bought by {{name}}",
+    "paidOnline": "Paid online",
+    "payInPerson": "Pay in person",
+    "note": "Note",
+    "total": "Total",
+    "commission": "Reloop fee (1%)",
+    "youReceive": "You receive"
+  },
+  "payout": {
+    "link": "Get paid online",
+    "eyebrow": "Your shop",
+    "title": "Get paid online",
+    "intro": "Add the bank account or mobile wallet where you want to receive money. Buyers can then pay you online, and the money goes straight to you. Reloop keeps 1% of each online payment.",
+    "bank": "Bank or wallet",
+    "chooseBank": "Choose your bank or wallet",
+    "accountNumber": "Account number",
+    "accountNumberHint": "Digits only. For telebirr, your phone number.",
+    "accountName": "Name on the account",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "change": "Change account",
+    "saved": "Saved. Buyers can now pay you online.",
+    "endingIn": "account ending in {{digits}}",
+    "commission": "Buyers can pay you online. Reloop keeps {{percent}}% of each payment, and the rest goes straight to this account."
   }
 }

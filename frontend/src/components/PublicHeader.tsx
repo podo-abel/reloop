@@ -216,6 +216,17 @@ export default function PublicHeader() {
 
               {user && (
                 <Link
+                  to="/orders"
+                  aria-label={t('nav.orders')}
+                  title={t('nav.orders')}
+                  className="pl-space-xs flex items-center text-on-surface-variant hover:text-on-surface transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[22px]">receipt_long</span>
+                </Link>
+              )}
+
+              {user && (
+                <Link
                   to="/messages"
                   aria-label={unreadMessages > 0 ? t('nav.messagesUnread', { count: unreadMessages }) : t('nav.messages')}
                   title={t('nav.messages')}

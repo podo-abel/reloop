@@ -11,6 +11,9 @@ import MessagesPage from './pages/MessagesPage'
 import SignInPage from './pages/SignInPage'
 import SignUpPage from './pages/SignUpPage'
 import CartPage from './pages/CartPage'
+import CheckoutReturnPage from './pages/CheckoutReturnPage'
+import OrdersPage from './pages/OrdersPage'
+import PayoutPage from './pages/PayoutPage'
 import CompleteProfilePage from './pages/CompleteProfilePage'
 import SavedPage from './pages/SavedPage'
 import SellPage from './pages/SellPage'
@@ -39,6 +42,32 @@ export default function App() {
                 element={
                   <RequireAuth roles={['customer']}>
                     <CartPage />
+                  </RequireAuth>
+                }
+              />
+              {/* Chapa sends the buyer here after paying, with ?tx_ref=... */}
+              <Route
+                path="/checkout/return"
+                element={
+                  <RequireAuth roles={['customer']}>
+                    <CheckoutReturnPage />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/orders"
+                element={
+                  <RequireAuth roles={['customer']}>
+                    <OrdersPage />
+                  </RequireAuth>
+                }
+              />
+              {/* Where a seller receives online payments. */}
+              <Route
+                path="/payout"
+                element={
+                  <RequireAuth roles={['customer']}>
+                    <PayoutPage />
                   </RequireAuth>
                 }
               />

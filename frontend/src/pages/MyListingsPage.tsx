@@ -104,13 +104,22 @@ export default function MyListingsPage() {
               {t('myListings.title')}
             </h1>
           </div>
-          <Link
-            to="/sell"
-            className="inline-flex items-center gap-space-xs bg-primary-container text-on-primary font-label-md text-label-md px-space-lg py-3 rounded hover:bg-primary transition-colors"
-          >
-            <span className="material-symbols-outlined text-[18px]">add</span>
-            {t('nav.sell')}
-          </Link>
+          <div className="flex flex-wrap gap-space-sm">
+            <Link
+              to="/payout"
+              className="inline-flex items-center gap-space-xs border border-outline-variant text-on-surface font-label-md text-label-md px-space-lg py-3 rounded hover:border-on-surface transition-colors"
+            >
+              <span className="material-symbols-outlined text-[18px]">account_balance</span>
+              {t('payout.link')}
+            </Link>
+            <Link
+              to="/sell"
+              className="inline-flex items-center gap-space-xs bg-primary-container text-on-primary font-label-md text-label-md px-space-lg py-3 rounded hover:bg-primary transition-colors"
+            >
+              <span className="material-symbols-outlined text-[18px]">add</span>
+              {t('nav.sell')}
+            </Link>
+          </div>
         </div>
 
         {message && (

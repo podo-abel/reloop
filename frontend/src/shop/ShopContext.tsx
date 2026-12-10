@@ -12,6 +12,7 @@ type ShopState = {
   // Chat messages the customer has not read yet, for the number on the chat icon.
   unreadMessages: number
   refreshUnread: () => void
+  refreshCart: () => void
   addToCart: (listingId: number) => Promise<void>
   setCartQuantity: (listingId: number, quantity: number) => Promise<void>
   removeFromCart: (listingId: number) => Promise<void>
@@ -28,6 +29,19 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const [savedIds, setSavedIds] = useState<number[]>([])
   const [unreadMessages, setUnreadMessages] = useState(0)
 
+  // Load the cart again, for example after a payment took items out of it.
+  const refreshCart = useCallback(() => {
+    api
+      .get('/cart')
+      .then((response) => {
+        const groups: { items: CartLine[] }[] = response.data.data.groups
+        const lines = groups.flatMap((group) => group.items)
+
+        setCartQuantities(Object.fromEntries(lines.map((line) => [line.listing.id, line.quantity])))
+      })
+      .catch(() => {})
+  }, [])
+
   // Load them when a customer signs in. Visitors, staff and people
   // who still need to add a phone number have none.
   useEffect(() => {
@@ -37,17 +51,12 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       return
     }
 
-    api.get('/cart').then((response) => {
-      const groups: { items: CartLine[] }[] = response.data.data.groups
-      const lines = groups.flatMap((group) => group.items)
-
-      setCartQuantities(Object.fromEntries(lines.map((line) => [line.listing.id, line.quantity])))
-    })
+    refreshCart()
 
     api.get('/favorites').then((response) => {
       setSavedIds(response.data.data.map((listing: Listing) => listing.id))
     })
-  }, [user])
+  }, [user, refreshCart])
 
   // A failed check is ignored. The next one runs in 30 seconds anyway.
   const refreshUnread = useCallback(() => {
@@ -113,6 +122,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
         savedIds,
         unreadMessages,
         refreshUnread,
+        refreshCart,
         addToCart,
         setCartQuantity,
         removeFromCart,

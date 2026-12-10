@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { api, errorMessage } from '../lib/api'
 import { formatPrice } from '../lib/format'
 import { useShop } from '../shop/ShopContext'
 import type { CartLine } from '../types'
 
 type CartGroup = {
-  seller: { id: number; name: string }
+  // Sellers who added payout details can be paid online. Others only in person.
+  seller: { id: number; name: string; accepts_online_payment: boolean }
   items: CartLine[]
   subtotal: number
 }
@@ -21,10 +22,13 @@ type Cart = {
 // The cart is split by seller, because checkout makes one order per seller.
 export default function CartPage() {
   const { t, i18n } = useTranslation()
-  const { setCartQuantity, removeFromCart } = useShop()
+  const { setCartQuantity, removeFromCart, refreshCart } = useShop()
+  const navigate = useNavigate()
   const [cart, setCart] = useState<Cart | null>(null)
   const [error, setError] = useState('')
   const [busyId, setBusyId] = useState<number | null>(null)
+  // The seller whose checkout is being sent, so only their buttons wait.
+  const [checkoutSellerId, setCheckoutSellerId] = useState<number | null>(null)
 
   function loadCart() {
     return api
@@ -50,6 +54,33 @@ export default function CartPage() {
       setError(errorMessage(failure))
     } finally {
       setBusyId(null)
+    }
+  }
+
+  // Checkout is one seller at a time, because each payment goes straight to one seller.
+  // Online, the buyer pays on Chapa's page and Chapa sends them back to /checkout/return.
+  async function checkout(group: CartGroup, method: 'online' | 'in_person') {
+    if (method === 'in_person' && !window.confirm(t('cart.confirmInPerson', { name: group.seller.name }))) {
+      return
+    }
+
+    setCheckoutSellerId(group.seller.id)
+    setError('')
+
+    try {
+      const response = await api.post('/checkout', { seller_id: group.seller.id, payment_method: method })
+
+      if (method === 'online') {
+        window.location.assign(response.data.data.checkout_url)
+        return
+      }
+
+      refreshCart()
+      navigate('/orders', { state: { placed: response.data.data.order_number } })
+    } catch (failure) {
+      setError(errorMessage(failure))
+      setCheckoutSellerId(null)
+      await loadCart()
     }
   }
 
@@ -176,6 +207,39 @@ export default function CartPage() {
                     </div>
                   )
                 })}
+
+                {/* Checkout for this seller only. */}
+                <div className="px-space-md py-space-md bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+                  <p className="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
+                    {group.seller.accepts_online_payment ? t('cart.onlineNote') : t('cart.inPersonOnly')}
+                  </p>
+
+                  <div className="flex flex-wrap gap-space-sm">
+                    <button
+                      type="button"
+                      onClick={() => checkout(group, 'in_person')}
+                      disabled={checkoutSellerId !== null || busyId !== null}
+                      className="inline-flex items-center gap-2 border border-outline-variant text-on-surface font-label-md text-label-md px-space-md py-3 rounded hover:border-on-surface transition-colors disabled:opacity-60"
+                    >
+                      <span className="material-symbols-outlined text-[18px]">handshake</span>
+                      {t('cart.payInPerson')}
+                    </button>
+
+                    {group.seller.accepts_online_payment && (
+                      <button
+                        type="button"
+                        onClick={() => checkout(group, 'online')}
+                        disabled={checkoutSellerId !== null || busyId !== null}
+                        className="inline-flex items-center gap-2 bg-primary-container text-on-primary font-label-md text-label-md px-space-lg py-3 rounded hover:bg-primary transition-colors disabled:opacity-60"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">lock</span>
+                        {checkoutSellerId === group.seller.id
+                          ? t('cart.paying')
+                          : t('cart.payOnline', { amount: formatPrice(group.subtotal) })}
+                      </button>
+                    )}
+                  </div>
+                </div>
               </div>
             ))}
 
@@ -189,7 +253,7 @@ export default function CartPage() {
                 </span>
               </div>
               <p className="font-body-sm text-body-sm text-on-surface-variant max-w-xs text-right">
-                {t('cart.checkoutSoon')}
+                {t('cart.payNote')}
               </p>
             </div>
           </div>

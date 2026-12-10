@@ -101,3 +101,31 @@ export type Message = {
   read_at: string | null
   created_at: string
 }
+
+// One seller's part of a checkout. Online orders were paid through Chapa,
+// the others are paid in person when the buyer meets the seller.
+export type Order = {
+  id: number
+  order_number: string
+  status: string
+  total: number
+  buyer_note: string | null
+  created_at: string
+  payment_method: 'online' | 'in_person'
+  payment_status: 'pending' | 'paid' | 'failed' | null
+  paid_at: string | null
+  // Reloop's share and what the seller gets. The commission is 0 for in-person orders.
+  commission: number
+  seller_receives: number
+  buyer: { id: number; name: string }
+  seller: { id: number; name: string }
+  items: { listing_id: number; title: string; price: number; quantity: number }[]
+}
+
+// Where a seller receives online payments. Empty until they add it.
+export type Payout = {
+  bank_name: string | null
+  account_name: string
+  account_last4: string
+  commission_percent: number
+} | null

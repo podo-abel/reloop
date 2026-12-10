@@ -111,7 +111,9 @@ any → removed (by an admin)
 
 **Order status** (`orders.status`): `pending` → `confirmed` → `processing` → `completed`, or `cancelled`.
 
-There is no payment gateway or delivery service yet. The tables are ready to add those later.
+**Online payments (added 2026-12-10).** `payments` holds one Chapa payment for one seller's order: `tx_ref` (our reference at Chapa), `amount`, `commission` (Reloop's 1%, in Birr), `status` (pending, paid, failed), `checkout_url`, `chapa_reference`, `payment_method` and `paid_at`. `orders.payment_id` links an order to its payment. An order without a payment is paid in person.
+
+`users` has four payout columns for sellers: `chapa_subaccount_id`, `payout_bank_name`, `payout_account_name` and `payout_account_last4`. The full account number is only kept by Chapa. There is no delivery service yet.
 
 ---
 

@@ -4,11 +4,15 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ConversationController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\MyListingController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PayoutController;
 use App\Http\Controllers\Worker;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +27,11 @@ Route::middleware('throttle:6,1')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
 });
 
+// Chapa tells us a payment finished. Public, because Chapa has no account here.
+// It only names the payment; the controller asks Chapa for the real result.
+Route::match(['get', 'post'], '/payments/chapa/callback', [PaymentController::class, 'callback'])
+    ->middleware('throttle:60,1');
+
 // Everything below needs a signed-in, active account.
 Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::get('/user', [AuthController::class, 'me']);
@@ -35,6 +44,17 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::post('/cart/{listing}', [CartController::class, 'store']);
         Route::patch('/cart/{listing}', [CartController::class, 'update']);
         Route::delete('/cart/{listing}', [CartController::class, 'destroy']);
+
+        // Checkout, one seller at a time: pay online with Chapa or in person.
+        // Limited, because every online try holds the items for a while.
+        Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:6,1');
+        Route::get('/payments/{payment:tx_ref}', [PaymentController::class, 'show']);
+        Route::get('/orders', [OrderController::class, 'index']);
+
+        // Where a seller receives online payments.
+        Route::get('/payout', [PayoutController::class, 'show']);
+        Route::get('/payout/banks', [PayoutController::class, 'banks']);
+        Route::put('/payout', [PayoutController::class, 'update'])->middleware('throttle:6,1');
 
         Route::get('/favorites', [FavoriteController::class, 'index']);
         Route::post('/favorites/{listing}', [FavoriteController::class, 'store']);
