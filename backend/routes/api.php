@@ -58,6 +58,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         // Limited to 30 messages a minute, to stop spam.
         Route::get('/conversations/{conversation}/messages', [MessageController::class, 'index']);
         Route::post('/conversations/{conversation}/messages', [MessageController::class, 'store'])->middleware('throttle:30,1');
+        Route::get('/conversations/{conversation}/messages/{message}/photo', [MessageController::class, 'photo']);
     });
 
     // Product moderators only.

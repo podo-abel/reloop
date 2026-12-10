@@ -336,6 +336,11 @@
     "sold": "Sold",
     "unavailable": "No longer available",
     "notFound": "This chat could not be found.",
-    "safety": "Meet in a public place and see the item before you pay."
+    "safety": "Meet in a public place and see the item before you pay.",
+    "addPhoto": "Add a photo",
+    "removePhoto": "Remove photo",
+    "photo": "Photo",
+    "openPhoto": "Open the photo",
+    "photoFailed": "This photo could not be read. Try a JPG or PNG photo."
   }
 }

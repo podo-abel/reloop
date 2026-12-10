@@ -336,6 +336,11 @@
     "sold": "Gurgurameera",
     "unavailable": "Kana booda hin argamu",
     "notFound": "Haasaan kun hin argamne.",
-    "safety": "Bakka uummataatti wal argaatii osoo hin kaffaliin dura meeshaa ilaali."
+    "safety": "Bakka uummataatti wal argaatii osoo hin kaffaliin dura meeshaa ilaali.",
+    "addPhoto": "Suuraa dabali",
+    "removePhoto": "Suuraa haqi",
+    "photo": "Suuraa",
+    "openPhoto": "Suuraa bani",
+    "photoFailed": "Suuraan kun dubbifamuu hin dandeenye. Suuraa JPG ykn PNG yaali."
   }
 }

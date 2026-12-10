@@ -7,6 +7,8 @@ use App\Models\Conversation;
 use App\Models\Listing;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ChatTest extends TestCase
@@ -19,6 +21,14 @@ class ChatTest extends TestCase
         return $this->actingAs($buyer)
             ->postJson("/api/listings/{$listing->id}/conversations")
             ->json('data.id');
+    }
+
+    // A 1 x 1 pixel PNG. Real image bytes, so the "image" rule accepts it.
+    private function photo(string $name = 'photo.png'): UploadedFile
+    {
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=');
+
+        return UploadedFile::fake()->createWithContent($name, $png);
     }
 
     public function test_buyer_can_start_a_chat_about_a_live_listing(): void
@@ -217,5 +227,114 @@ class ChatTest extends TestCase
         $this->actingAs($buyer)->getJson("/api/conversations/{$chatId}")
             ->assertJsonMissingPath('data.other_person.email')
             ->assertJsonMissingPath('data.other_person.phone');
+    }
+
+    public function test_buyer_can_send_a_photo_and_both_people_can_see_it(): void
+    {
+        Storage::fake('local');
+
+        $buyer = User::factory()->create();
+        $listing = Listing::factory()->approved()->create();
+        $chatId = $this->startChat($buyer, $listing);
+
+        $photoUrl = $this->actingAs($buyer)
+            ->post("/api/conversations/{$chatId}/messages", [
+                'photo' => $this->photo('scratch.png'),
+            ], ['Accept' => 'application/json'])
+            ->assertCreated()
+            ->assertJsonPath('data.body', null)
+            ->json('data.photo_url');
+
+        $this->assertNotNull($photoUrl);
+
+        // Saved in the private folder, not in public storage.
+        Storage::disk('local')->assertExists(Conversation::first()->messages()->first()->photo_path);
+
+        $this->actingAs($buyer)->get($photoUrl)->assertOk();
+        $this->actingAs($listing->seller)->get($photoUrl)->assertOk();
+
+        // The chat list says the last message was a photo.
+        $this->actingAs($listing->seller)->getJson('/api/conversations')
+            ->assertJsonPath('data.0.last_message.has_photo', true);
+    }
+
+    public function test_a_photo_can_have_text_with_it(): void
+    {
+        Storage::fake('local');
+
+        $buyer = User::factory()->create();
+        $listing = Listing::factory()->approved()->create();
+        $chatId = $this->startChat($buyer, $listing);
+
+        $this->actingAs($buyer)
+            ->post("/api/conversations/{$chatId}/messages", [
+                'body' => 'Is this scratch on yours too?',
+                'photo' => $this->photo('scratch.png'),
+            ], ['Accept' => 'application/json'])
+            ->assertCreated()
+            ->assertJsonPath('data.body', 'Is this scratch on yours too?')
+            ->assertJsonPath('data.photo_url', fn ($url) => $url !== null);
+    }
+
+    public function test_strangers_cannot_see_a_chat_photo(): void
+    {
+        Storage::fake('local');
+
+        $buyer = User::factory()->create();
+        $stranger = User::factory()->create();
+        $listing = Listing::factory()->approved()->create();
+        $chatId = $this->startChat($buyer, $listing);
+
+        $photoUrl = $this->actingAs($buyer)
+            ->post("/api/conversations/{$chatId}/messages", [
+                'photo' => $this->photo('private.png'),
+            ], ['Accept' => 'application/json'])
+            ->json('data.photo_url');
+
+        $this->actingAs($stranger)->getJson($photoUrl)->assertForbidden();
+
+        // Visitors are refused too.
+        auth()->forgetGuards();
+        $this->getJson($photoUrl)->assertUnauthorized();
+    }
+
+    public function test_a_photo_cannot_be_reached_through_another_chat(): void
+    {
+        Storage::fake('local');
+
+        $buyer = User::factory()->create();
+        $chatId = $this->startChat($buyer, Listing::factory()->approved()->create());
+        $otherChatId = $this->startChat($buyer, Listing::factory()->approved()->create());
+
+        $messageId = $this->actingAs($buyer)
+            ->post("/api/conversations/{$chatId}/messages", [
+                'photo' => $this->photo('photo.png'),
+            ], ['Accept' => 'application/json'])
+            ->json('data.id');
+
+        $this->actingAs($buyer)->getJson("/api/conversations/{$otherChatId}/messages/{$messageId}/photo")->assertNotFound();
+    }
+
+    public function test_wrong_files_and_photos_over_5_mb_are_refused(): void
+    {
+        Storage::fake('local');
+
+        $buyer = User::factory()->create();
+        $listing = Listing::factory()->approved()->create();
+        $chatId = $this->startChat($buyer, $listing);
+
+        $this->actingAs($buyer)
+            ->post("/api/conversations/{$chatId}/messages", [
+                'photo' => UploadedFile::fake()->create('notes.pdf', 100, 'application/pdf'),
+            ], ['Accept' => 'application/json'])
+            ->assertJsonValidationErrors('photo');
+
+        $this->actingAs($buyer)
+            ->post("/api/conversations/{$chatId}/messages", [
+                'photo' => $this->photo('huge.png')->size(5121),
+            ], ['Accept' => 'application/json'])
+            ->assertJsonValidationErrors('photo');
+
+        $this->assertSame(0, Conversation::first()->messages()->count());
     }
 }

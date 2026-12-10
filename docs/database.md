@@ -22,7 +22,7 @@ php artisan migrate:fresh --seed
 | `moderation_decisions` | Every approve / reject / request-changes decision, kept as history |
 | `favorites` | Listings a user saved |
 | `conversations` | A chat between a buyer and a seller about one listing |
-| `messages` | The messages inside a conversation |
+| `messages` | The messages inside a conversation. Each has text, one photo, or both (`photo_path`, added 2026-12-10, stored in the private folder) |
 | `cart_items` | Items in a buyer's cart, not ordered yet |
 | `orders` | One order per seller, created at checkout |
 | `order_items` | The listings inside an order, with title and price copied at order time |

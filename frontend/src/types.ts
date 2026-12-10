@@ -86,14 +86,16 @@ export type Conversation = {
     status: string
     cover_image_url: string | null
   }
-  last_message?: { body: string; is_mine: boolean; created_at: string } | null
+  last_message?: { body: string | null; has_photo: boolean; is_mine: boolean; created_at: string } | null
   unread_count: number
   last_message_at: string | null
 }
 
 export type Message = {
   id: number
-  body: string
+  // A message has text, a photo, or both.
+  body: string | null
+  photo_url: string | null
   is_mine: boolean
   // When the other person opened it. Empty until then.
   read_at: string | null

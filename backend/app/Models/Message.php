@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['conversation_id', 'sender_id', 'body', 'read_at'])]
+#[Fillable(['conversation_id', 'sender_id', 'body', 'photo_path', 'read_at'])]
 class Message extends Model
 {
     protected function casts(): array

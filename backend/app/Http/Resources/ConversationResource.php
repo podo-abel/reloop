@@ -36,6 +36,7 @@ class ConversationResource extends JsonResource
 
             'last_message' => $this->whenLoaded('latestMessage', fn () => $this->latestMessage ? [
                 'body' => $this->latestMessage->body,
+                'has_photo' => $this->latestMessage->photo_path !== null,
                 'is_mine' => $this->latestMessage->sender_id === $user->id,
                 'created_at' => $this->latestMessage->created_at?->toIso8601String(),
             ] : null),

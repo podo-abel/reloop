@@ -5,10 +5,13 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Chat\StoreMessageRequest;
 use App\Http\Resources\MessageResource;
 use App\Models\Conversation;
+use App\Models\Message;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 // The messages inside one chat.
 class MessageController extends Controller
@@ -47,14 +50,29 @@ class MessageController extends Controller
     {
         Gate::authorize('sendMessage', $conversation);
 
+        // The "local" disk is the private folder (storage/app/private). Nothing there has a public link.
+        $photoPath = $request->file('photo')?->store("chat-photos/{$conversation->id}", 'local');
+
         $message = $conversation->messages()->create([
             'sender_id' => $request->user()->id,
             'body' => $request->validated('body'),
+            'photo_path' => $photoPath,
         ]);
 
         // Moves the chat to the top of both people's lists.
         $conversation->update(['last_message_at' => $message->created_at]);
 
         return (new MessageResource($message))->response()->setStatusCode(201);
+    }
+
+    // Sends a chat photo, but only to the buyer or seller of that chat.
+    public function photo(Conversation $conversation, Message $message): StreamedResponse
+    {
+        Gate::authorize('view', $conversation);
+
+        // The message must belong to this chat, so a photo can't be reached through another chat.
+        abort_unless($message->conversation_id === $conversation->id && $message->photo_path, 404);
+
+        return Storage::disk('local')->response($message->photo_path);
     }
 }

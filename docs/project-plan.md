@@ -92,7 +92,10 @@ any -> removed (by an admin)
 - **Built 2026-12-10 (text chat).** `ConversationController`, `MessageController`, `ConversationPolicy`, `StoreMessageRequest` (max 2000 characters, 30 messages a minute), and `tests/Feature/ChatTest.php` (13 tests). Frontend: `MessagesPage`, `ChatThread`, a chat icon with the unread number in the top bar, and the "Chat with seller" button on the product page.
   - Added during the build: `GET /api/conversations/{id}` for the top of the chat window, and each message check also returns `read_up_to`, so the **"Seen"** label under the sender's last read message updates while the chat is open.
   - The seller only sees a chat in their list once the buyer has sent a message.
-  - Not built yet: photos in chat (the final chat step), and the browser test by hand.
+  - Tested in the browser (2026-12-10) with Meron and Hanna: the button, sending both ways, the unread number, "Seen" and the phone layout all work.
+- **Decided 2026-12-10 (chat photos):** photos are stored in the **private folder** (`storage/app/private/chat-photos/{chat id}`) and only shown through `GET /api/conversations/{id}/messages/{message}/photo`, which checks the user is the buyer or seller. **One photo per message**, with or without text. Limit **5 MB** (JPG, PNG or WebP).
+- **Built 2026-12-10 (chat photos).** A camera button next to the text box, a preview with a remove button, and the photo in the chat bubble (a click opens it full size). The browser makes the photo smaller first (the same `shrinkPhoto` as the Sell form), which also removes hidden details like GPS location. The chat list shows "Photo" when the last message has no text. 5 new tests. Tested in the browser: a stranger who is signed in gets 403, and a visitor gets 401.
+- Chat is finished for now. A live version (Laravel Reverb) can come later if there's time.
 
 ### Languages
 - **Decided (2026-11-27):** the site works in **English, Amharic and Afaan Oromo**, with a language switch in the top bar. **English is the default.** The visitor picks another language, and the choice is remembered.

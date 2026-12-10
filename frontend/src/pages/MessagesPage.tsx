@@ -143,7 +143,9 @@ function ChatListItem({ conversation }: { conversation: Conversation }) {
           <span
             className={`font-body-sm text-body-sm truncate ${hasUnread ? 'text-on-surface font-medium' : 'text-outline'}`}
           >
-            {lastMessage ? `${lastMessage.is_mine ? `${t('chat.you')}: ` : ''}${lastMessage.body}` : t('chat.noMessages')}
+            {lastMessage
+              ? `${lastMessage.is_mine ? `${t('chat.you')}: ` : ''}${lastMessage.body ?? t('chat.photo')}`
+              : t('chat.noMessages')}
           </span>
 
           {hasUnread && (

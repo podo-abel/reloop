@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { FormEvent, KeyboardEvent } from 'react'
+import type { ChangeEvent, FormEvent, KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { api, errorMessage, fieldErrors } from '../lib/api'
 import { formatMessageTime, formatPrice } from '../lib/format'
+import { shrinkPhoto } from '../lib/photos'
 import type { Conversation, Message } from '../types'
 
 // How often the open chat asks Laravel for new messages.
@@ -31,12 +32,15 @@ export default function ChatThread({ conversationId, onActivity }: Props) {
   const [messages, setMessages] = useState<Message[]>([])
   const [readUpTo, setReadUpTo] = useState<number | null>(null)
   const [text, setText] = useState('')
+  // The photo picked for the next message, with a temporary address for the preview.
+  const [photo, setPhoto] = useState<{ file: File; preview: string } | null>(null)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
   const [notFound, setNotFound] = useState(false)
 
   const lastMessageId = useRef(0)
   const messageList = useRef<HTMLDivElement>(null)
+  const photoInput = useRef<HTMLInputElement>(null)
 
   // Load the chat, then check for new messages every few seconds while it is open.
   useEffect(() => {
@@ -84,35 +88,81 @@ export default function ChatThread({ conversationId, onActivity }: Props) {
     }
   }, [conversationId, onActivity])
 
-  // Keep the newest message in view.
-  useEffect(() => {
+  // Keep the newest message in view. Photos call this again once they have loaded,
+  // because they make the list taller.
+  function scrollToNewest() {
     if (messageList.current) {
       messageList.current.scrollTop = messageList.current.scrollHeight
     }
-  }, [messages.length])
+  }
+
+  useEffect(scrollToNewest, [messages.length])
+
+  // Phone photos are made smaller first, so they upload fast and lose hidden details like GPS.
+  async function handlePhotoChosen(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+
+    if (!file) {
+      return
+    }
+
+    setError('')
+
+    try {
+      const smaller = await shrinkPhoto(file)
+      removePhoto()
+      setPhoto({ file: smaller, preview: URL.createObjectURL(smaller) })
+    } catch {
+      setError(t('chat.photoFailed'))
+    }
+  }
+
+  // Frees the preview's temporary address.
+  function removePhoto() {
+    if (photo) {
+      URL.revokeObjectURL(photo.preview)
+    }
+
+    setPhoto(null)
+  }
 
   async function handleSend(event?: FormEvent) {
     event?.preventDefault()
 
     const body = text.trim()
 
-    if (!body || sending) {
+    if ((!body && !photo) || sending) {
       return
     }
 
     setSending(true)
     setError('')
 
+    // A photo has to be sent as a form upload. Text alone is sent as plain JSON.
+    let data: FormData | { body: string } = { body }
+
+    if (photo) {
+      data = new FormData()
+      data.append('photo', photo.file)
+
+      if (body) {
+        data.append('body', body)
+      }
+    }
+
     try {
-      const response = await api.post(`/conversations/${conversationId}/messages`, { body })
+      const response = await api.post(`/conversations/${conversationId}/messages`, data)
       const sent: Message = response.data.data
 
       lastMessageId.current = Math.max(lastMessageId.current, sent.id)
       setMessages((current) => addNewMessages(current, [sent]))
       setText('')
+      removePhoto()
       onActivity()
     } catch (failure) {
-      setError(fieldErrors(failure).body ?? errorMessage(failure))
+      const errors = fieldErrors(failure)
+      setError(errors.photo ?? errors.body ?? errorMessage(failure))
     } finally {
       setSending(false)
     }
@@ -214,8 +264,22 @@ export default function ChatThread({ conversationId, onActivity }: Props) {
                 message.is_mine ? 'bg-primary-container text-on-primary' : 'bg-surface-container-low text-on-surface'
               }`}
             >
+              {/* Opens the full photo in a new tab. */}
+              {message.photo_url && (
+                <a href={message.photo_url} target="_blank" rel="noreferrer" aria-label={t('chat.openPhoto')}>
+                  <img
+                    src={message.photo_url}
+                    alt={t('chat.photo')}
+                    onLoad={() => scrollToNewest()}
+                    className="rounded max-h-64 w-auto mb-1"
+                  />
+                </a>
+              )}
+
               {/* Keep the writer's own line breaks. */}
-              <p className="font-body-md text-body-md whitespace-pre-line break-words">{message.body}</p>
+              {message.body && (
+                <p className="font-body-md text-body-md whitespace-pre-line break-words">{message.body}</p>
+              )}
               <span className="block text-[11px] mt-1 opacity-75 text-right">{formatMessageTime(message.created_at)}</span>
             </div>
 
@@ -229,7 +293,35 @@ export default function ChatThread({ conversationId, onActivity }: Props) {
       <form onSubmit={handleSend} className="border-t border-surface-variant p-space-md">
         <p className="font-body-sm text-[12px] text-outline mb-space-xs">{t('chat.safety')}</p>
 
+        {/* The picked photo, before it is sent. */}
+        {photo && (
+          <div className="relative inline-block mb-space-sm">
+            <img src={photo.preview} alt="" className="h-20 w-20 object-cover rounded" />
+            <button
+              type="button"
+              onClick={removePhoto}
+              aria-label={t('chat.removePhoto')}
+              title={t('chat.removePhoto')}
+              className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-on-surface text-background flex items-center justify-center"
+            >
+              <span className="material-symbols-outlined text-[16px]">close</span>
+            </button>
+          </div>
+        )}
+
         <div className="flex items-end gap-space-sm">
+          <input ref={photoInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={handlePhotoChosen} hidden />
+          <button
+            type="button"
+            onClick={() => photoInput.current?.click()}
+            disabled={sending}
+            aria-label={t('chat.addPhoto')}
+            title={t('chat.addPhoto')}
+            className="h-12 w-12 shrink-0 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-on-surface transition-colors disabled:opacity-60"
+          >
+            <span className="material-symbols-outlined text-[22px]">photo_camera</span>
+          </button>
+
           <textarea
             value={text}
             onChange={(event) => setText(event.target.value)}
@@ -242,7 +334,7 @@ export default function ChatThread({ conversationId, onActivity }: Props) {
           />
           <button
             type="submit"
-            disabled={sending || text.trim() === ''}
+            disabled={sending || (text.trim() === '' && !photo)}
             className="inline-flex items-center gap-space-xs bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-3 rounded hover:bg-primary transition-colors disabled:opacity-60 disabled:hover:bg-primary-container"
           >
             <span className="material-symbols-outlined text-[18px]">send</span>
