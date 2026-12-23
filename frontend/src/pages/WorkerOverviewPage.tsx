@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import DashboardLayout from '../components/DashboardLayout'
 import PageHeader from '../components/PageHeader'
@@ -9,11 +10,12 @@ import { formatDate, formatPrice } from '../lib/format'
 import type { Listing } from '../types'
 
 type Overview = {
-  stats: { pending: number; approved_today: number; rejected_today: number; total_reviewed: number }
+  stats: { pending: number; approved_today: number; rejected_today: number; total_reviewed: number; open_reports: number }
   queue: Listing[]
 }
 
 export default function WorkerOverviewPage() {
+  const { t } = useTranslation()
   const [overview, setOverview] = useState<Overview | null>(null)
   const [error, setError] = useState('')
   const navigate = useNavigate()
@@ -51,11 +53,16 @@ export default function WorkerOverviewPage() {
 
       {overview && (
         <>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-space-md mb-space-xl">
             <StatCard label="Pending review" value={overview.stats.pending} />
             <StatCard label="Approved today" value={overview.stats.approved_today} />
             <StatCard label="Rejected today" value={overview.stats.rejected_today} />
             <StatCard label="Total reviewed" value={overview.stats.total_reviewed} />
+
+            {/* A link, so the worker can go straight to the reports. */}
+            <Link to="/worker/reports" className="rounded hover:ring-1 hover:ring-primary-container transition-shadow">
+              <StatCard label={t('workerReports.openReports')} value={overview.stats.open_reports} />
+            </Link>
           </div>
 
           <h2 className="font-headline-sm text-headline-sm text-on-surface font-medium mb-space-md">Review queue</h2>

@@ -11,7 +11,7 @@ const tabs: { key: string; statuses: string[] }[] = [
   { key: 'all', statuses: [] },
   { key: 'live', statuses: ['approved'] },
   { key: 'waiting', statuses: ['pending_review'] },
-  { key: 'attention', statuses: ['changes_requested', 'rejected'] },
+  { key: 'attention', statuses: ['changes_requested', 'rejected', 'removed'] },
   { key: 'drafts', statuses: ['draft', 'taken_down'] },
   { key: 'sold', statuses: ['sold'] },
 ]
@@ -199,7 +199,7 @@ export default function MyListingsPage() {
                 </div>
               </div>
 
-              {listing.review?.reason && ['rejected', 'changes_requested'].includes(listing.status) && (
+              {listing.review?.reason && ['rejected', 'changes_requested', 'removed'].includes(listing.status) && (
                 <div className="mt-space-md">
                   <ReviewNote status={listing.status} reason={listing.review.reason} />
                 </div>
@@ -260,6 +260,8 @@ export default function MyListingsPage() {
         return t('myListings.hint.draft')
       case 'taken_down':
         return t('myListings.hint.takenDown')
+      case 'removed':
+        return t('myListings.hint.removed')
       default:
         return ''
     }

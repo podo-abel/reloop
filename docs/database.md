@@ -60,7 +60,7 @@ erDiagram
 
 ## Activity log
 
-Every important action writes one row to `activity_logs`: who did it, a short action code (for example `auth.login`, `auth.login_failed`, `user.created`, `user.suspended`, `listing.approved`), a sentence a person can read, what it was about, the IP address and the time. Rows are only added, never changed. Passwords are never logged. For a failed sign-in, only the email or phone that was typed is kept.
+Every important action writes one row to `activity_logs`: who did it, a short action code (for example `auth.login`, `auth.login_failed`, `user.created`, `user.suspended`, `listing.approved`, `report.created`, `report.listing_removed`), a sentence a person can read, what it was about, the IP address and the time. Rows are only added, never changed. Passwords are never logged. For a failed sign-in, only the email or phone that was typed is kept.
 
 ---
 
@@ -89,7 +89,7 @@ draft → pending_review → approved (public)
                        → rejected (seller sees the reason)
                        → changes_requested (seller edits and resubmits)
 approved → sold
-any → removed (by an admin)
+any → removed (by an admin, or by a worker after a report)
 ```
 
 - Only `approved` listings are visible to the public.
@@ -99,6 +99,18 @@ any → removed (by an admin)
 - Workers review the photos and information online. Reloop does **not** physically inspect products.
 
 **Condition** (`listings.condition`): `new`, `like_new`, `excellent`, `good`, `fair`, `for_parts`.
+
+---
+
+## Reports
+
+`reports` holds complaints. `reportable_type` and `reportable_id` say what was reported (for now always a listing; users can be added later).
+
+- `reason` is one of `scam`, `fake_or_stolen`, `wrong_category`, `offensive`, `other` (the `ReportReason` enum). `details` is the customer's optional note (up to 500 characters).
+- `status`: `open` until a worker handles it, then `dismissed` (the listing stays live) or `resolved` (the listing was taken down). `investigating` is not used yet.
+- `handled_by` is the worker and `resolution_note` is their reason. `updated_at` is when it was handled.
+- A customer can report the same listing only once (checked in `ReportController`).
+- A take-down sets the listing to `removed` and saves a `removed` row in `moderation_decisions`, so the seller sees the reason.
 
 ---
 

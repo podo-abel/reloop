@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8" />
-  <img src="https://img.shields.io/badge/tests-44_passing-2EA043?style=flat-square" alt="44 tests passing" />
+  <img src="https://img.shields.io/badge/tests-153_passing-2EA043?style=flat-square" alt="153 tests passing" />
 </p>
 
 <p align="center">
@@ -95,6 +95,9 @@ php artisan serve
 
 The API now runs on `http://localhost:8000`.
 
+`php artisan serve` answers one request at a time, and the React app sends several at once.
+If pages feel slow, start it with a few workers instead: `PHP_CLI_SERVER_WORKERS=4 php artisan serve`.
+
 ### 3. Set up the frontend
 
 Open a second terminal in the project folder:
@@ -148,8 +151,15 @@ reloop/
 - [x] Accounts, roles and protected dashboards
 - [x] Homepage, explore page, cart and saved items
 - [x] Admin user management and activity log
-- [ ] Product details page
-- [ ] Create and edit listings with photo upload
-- [ ] Moderator approve, reject and request changes
-- [ ] Messaging between buyers and sellers
-- [ ] Checkout and orders
+- [x] English, Amharic and Afaan Oromo, light and dark mode
+- [x] Product details page
+- [x] Create and edit listings with photo upload, and My listings
+- [x] Continue with Google
+- [x] Moderator approve, reject and request changes
+- [x] Chat between buyers and sellers, with photos
+- [x] Checkout and orders (pay in person, or online with Chapa: waiting for a working test key)
+- [x] Report a listing, and the worker Reports page
+- [ ] Seller ratings
+- [ ] "Mark as sold to this buyer" from the chat
+- [ ] Staff must change their starting password
+- [ ] Admin pages: categories, products, orders, statistics and the System page

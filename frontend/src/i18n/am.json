@@ -279,7 +279,9 @@
     "description": "መግለጫ",
     "yourListing": "ይህ የእርስዎ ዕቃ ስለሆነ መግዛትም ማስቀመጥም አይችሉም።",
     "chatWithSeller": "ሻጩን ያነጋግሩ",
-    "chatHint": "ሻጩን ጥያቄ ይጠይቁ ወይም የት እንደሚገናኙ ይስማሙ።"
+    "chatHint": "ሻጩን ጥያቄ ይጠይቁ ወይም የት እንደሚገናኙ ይስማሙ።",
+    "report": "ይህን ዕቃ ሪፖርት ያድርጉ",
+    "reported": "ይህን ዕቃ ሪፖርት አድርገዋል"
   },
   "google": {
     "button": "በGoogle ይቀጥሉ",
@@ -320,7 +322,8 @@
       "waiting": "{{date}} ተልኳል። ቡድናችን በቅርቡ ያረጋግጠዋል።",
       "live": "ከ{{date}} ጀምሮ እየታየ ነው።",
       "draft": "ይህን የሚያዩት እርስዎ ብቻ ነዎት። ሲዘጋጅ ለግምገማ ይላኩት።",
-      "takenDown": "ከገዢዎች ተደብቋል። መልሰው ለማሳየት ለግምገማ ይላኩት።"
+      "takenDown": "ከገዢዎች ተደብቋል። መልሰው ለማሳየት ለግምገማ ይላኩት።",
+      "removed": "በቡድናችን ተወግዷል። ገዢዎች ከእንግዲህ አያዩትም።"
     },
     "rejectedBecause": "ውድቅ የተደረገበት ምክንያት",
     "changesNeeded": "የሚያስፈልጉ ማስተካከያዎች",
@@ -341,7 +344,8 @@
     "cannotEdit": "ይህ ዕቃ አሁን ሊስተካከል አይችልም።",
     "emptyAll": "እስካሁን ምንም አልለጠፉም።",
     "emptyTab": "እዚህ ምንም የለም።",
-    "postFirst": "የመጀመሪያ ዕቃዎን ይለጥፉ"
+    "postFirst": "የመጀመሪያ ዕቃዎን ይለጥፉ",
+    "removedBecause": "ቡድናችን ያስወገደበት ምክንያት"
   },
   "chat": {
     "eyebrow": "የእርስዎ ውይይቶች",
@@ -405,5 +409,68 @@
     "saved": "ተቀምጧል። ገዢዎች አሁን በኦንላይን ሊከፍሉዎት ይችላሉ።",
     "endingIn": "መጨረሻው {{digits}} የሆነ ሂሳብ",
     "commission": "ገዢዎች በኦንላይን ሊከፍሉዎት ይችላሉ። ሪሉፕ ከእያንዳንዱ ክፍያ {{percent}}% ይወስዳል፤ ቀሪው በቀጥታ ወደዚህ ሂሳብ ይሄዳል።"
+  },
+  "report": {
+    "title": "ይህን ዕቃ ሪፖርት ያድርጉ",
+    "intro": "ችግሩ ምን እንደሆነ ለቡድናችን ይንገሩ። ሻጩ ማን ሪፖርት እንዳደረገ አያይም።",
+    "reasonLabel": "ችግሩ ምንድነው?",
+    "reasons": {
+      "scam": "ማጭበርበር",
+      "fake_or_stolen": "ሐሰተኛ ወይም የተሰረቀ ዕቃ",
+      "wrong_category": "የተሳሳተ ምድብ",
+      "offensive": "አስጸያፊ",
+      "other": "ሌላ"
+    },
+    "detailsLabel": "ማስታወሻ (አማራጭ)",
+    "detailsPlaceholder": "ለምሳሌ፦ ሻጩ ከመገናኘታችን በፊት እንድከፍል ጠየቀኝ።",
+    "send": "ሪፖርት ላክ",
+    "cancel": "ሰርዝ",
+    "close": "ዝጋ"
+  },
+  "workerReports": {
+    "eyebrow": "የሠራተኛ ዳሽቦርድ",
+    "title": "ሪፖርቶች",
+    "intro": "ደንበኞች ሪፖርት ያደረጓቸው ዕቃዎች። እያንዳንዱን ይመርምሩ፣ ከዚያ ሪፖርቱን ይተዉት ወይም ዕቃውን ያስወግዱት።",
+    "openReports": "ክፍት ሪፖርቶች",
+    "empty": "ክፍት ሪፖርት የለም። አዳዲስ ሪፖርቶች እዚህ ይታያሉ።",
+    "showing": "ከ{{total}} ክፍት ሪፖርቶች ውስጥ ቀደምት {{shown}}ቱ እየታዩ ነው።",
+    "columns": {
+      "listing": "ዕቃ",
+      "reason": "ምክንያት",
+      "note": "ማስታወሻ",
+      "reportedBy": "ሪፖርት ያደረገው",
+      "date": "ቀን"
+    },
+    "open": "ክፈት",
+    "noNote": "ማስታወሻ የለም",
+    "back": "ወደ ሪፖርቶች ተመለስ",
+    "reportedBy": "{{name}} በ{{date}} ሪፖርት አድርገዋል",
+    "otherReports_one": "ሌላ {{count}} ሰው ይህን ዕቃ ሪፖርት አድርጓል።",
+    "otherReports_other": "ሌሎች {{count}} ሰዎች ይህን ዕቃ ሪፖርት አድርገዋል።",
+    "viewPublic": "የሕዝብ ገጹን ይመልከቱ",
+    "status": "የዕቃው ሁኔታ",
+    "price": "ዋጋ",
+    "memberSince": "አባል የሆኑበት",
+    "decisionTitle": "የእርስዎ ውሳኔ",
+    "decisionHint": "ዕቃው ደንቦቹን ከተከተለ ሪፖርቱን ይተዉት። ካልተከተለ ያስወግዱት።",
+    "dismiss": "ሪፖርቱን ተው",
+    "takeDown": "ዕቃውን አስወግድ",
+    "dismissLabel": "ሪፖርቱ ለምን ተተወ?",
+    "dismissPlaceholder": "ለምሳሌ፦ ዋጋው ለዚህ ዕቃ የተለመደ ነው።",
+    "dismissNote": "ይህ በእንቅስቃሴ መዝገብ ውስጥ ይቀመጣል። ሪፖርት ያደረገው ደንበኛ አያየውም።",
+    "takeDownLabel": "ዕቃው ለምን ተወገደ?",
+    "takeDownPlaceholder": "ለምሳሌ፦ ከመገናኘት በፊት ክፍያ መጠየቅ አይፈቀድም።",
+    "takeDownNote": "ሻጩ ይህን መልዕክት በ\"የእኔ ዕቃዎች\" ገጽ ላይ ያየዋል።",
+    "confirmDismiss": "ሪፖርቱን ተው",
+    "confirmTakeDown": "አስወግድ",
+    "cancel": "ሰርዝ",
+    "done": {
+      "dismissed": "ስለ \"{{title}}\" የቀረበው ሪፖርት ተትቷል።",
+      "resolved": "\"{{title}}\" ተወግዷል።"
+    },
+    "handled": {
+      "dismissed": "{{name}} በ{{date}} ተውተውታል",
+      "resolved": "{{name}} በ{{date}} ዕቃውን አስወግደዋል"
+    }
   }
 }

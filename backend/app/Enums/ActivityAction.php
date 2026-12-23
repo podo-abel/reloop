@@ -21,6 +21,10 @@ enum ActivityAction: string
     case ListingRejected = 'listing.rejected';
     case ListingChangesRequested = 'listing.changes_requested';
 
+    case ReportCreated = 'report.created';
+    case ReportDismissed = 'report.dismissed';
+    case ReportListingRemoved = 'report.listing_removed';
+
     // Groups used by the filter on the admin Activity page.
     public function group(): string
     {
@@ -44,6 +48,9 @@ enum ActivityAction: string
             self::ListingApproved => 'Listing approved',
             self::ListingRejected => 'Listing rejected',
             self::ListingChangesRequested => 'Changes requested',
+            self::ReportCreated => 'Listing reported',
+            self::ReportDismissed => 'Report dismissed',
+            self::ReportListingRemoved => 'Taken down after a report',
         };
     }
 }

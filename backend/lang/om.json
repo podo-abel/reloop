@@ -24,5 +24,12 @@
     "Online payment is not available right now. Please try again in a few minutes.": "Kaffaltiin toora interneetii amma hin jiru. Daqiiqaa muraasa booda irra deebi'ii yaali.",
     "This seller does not take online payments yet. Choose to pay in person.": "Gurgurtaan kun ammaaf kaffaltii toora interneetii hin fudhatu. Qaamaan kaffaluu filadhu.",
     "Enter only the digits of the account number.": "Lakkoofsa herregaa qofa galchi.",
-    "Chapa could not add this account. Check the bank and the account number.": "Chaappaan herrega kana dabaluu hin dandeenye. Baankii fi lakkoofsa herregaa mirkaneessi."
+    "Chapa could not add this account. Check the bank and the account number.": "Chaappaan herrega kana dabaluu hin dandeenye. Baankii fi lakkoofsa herregaa mirkaneessi.",
+    "You cannot report your own listing.": "Meeshaa kee ofii gabaasuu hin dandeessu.",
+    "You already reported this listing. Our team is checking it.": "Meeshaa kana duraan gabaaste. Gareen keenya ilaalaa jira.",
+    "Thank you. Our team will check this listing.": "Galatoomi. Gareen keenya meeshaa kana ni ilaala.",
+    "Pick a reason.": "Sababa filadhu.",
+    "The note can be at most :max characters.": "Yaadni qubee :max hin caalu.",
+    "Write a short reason.": "Sababa gabaabaa barreessi.",
+    "This report was already handled.": "Gabaasni kun duraan ilaalameera."
 }

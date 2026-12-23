@@ -6,3 +6,6 @@ export const conditions = ['new', 'like_new', 'excellent', 'good', 'fair', 'for_
 
 // Same limit as Listing::MAX_PHOTOS in Laravel.
 export const maxPhotos = 8
+
+// The reasons a customer can pick when reporting a listing. Laravel checks the same list.
+export const reportReasons = ['scam', 'fake_or_stolen', 'wrong_category', 'offensive', 'other']

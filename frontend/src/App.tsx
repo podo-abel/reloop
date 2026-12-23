@@ -19,6 +19,8 @@ import SavedPage from './pages/SavedPage'
 import SellPage from './pages/SellPage'
 import WorkerOverviewPage from './pages/WorkerOverviewPage'
 import WorkerReviewPage from './pages/WorkerReviewPage'
+import WorkerReportsPage from './pages/WorkerReportsPage'
+import WorkerReportPage from './pages/WorkerReportPage'
 import AdminOverviewPage from './pages/AdminOverviewPage'
 import AdminUsersPage from './pages/AdminUsersPage'
 import AdminActivityPage from './pages/AdminActivityPage'
@@ -151,6 +153,22 @@ export default function App() {
               element={
                 <RequireAuth roles={['worker']}>
                   <WorkerReviewPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/worker/reports"
+              element={
+                <RequireAuth roles={['worker']}>
+                  <WorkerReportsPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/worker/reports/:id"
+              element={
+                <RequireAuth roles={['worker']}>
+                  <WorkerReportPage />
                 </RequireAuth>
               }
             />

@@ -525,13 +525,18 @@ function LabeledField({ id, label, error, children }: { id: string; label: strin
 // The worker's message for a rejected listing, or one that needs changes.
 export function ReviewNote({ status, reason }: { status: string; reason: string }) {
   const { t } = useTranslation()
-  const rejected = status === 'rejected'
+
+  // Rejected and removed are final, so they get the red style.
+  const final = status === 'rejected' || status === 'removed'
+  const headings: Record<string, string> = {
+    removed: t('myListings.removedBecause'),
+    rejected: t('myListings.rejectedBecause'),
+  }
+  const heading = headings[status] ?? t('myListings.changesNeeded')
 
   return (
-    <div className={`rounded p-space-md mb-space-lg border-l-4 ${rejected ? 'border-error bg-error/5' : 'border-secondary bg-surface-container-low'}`}>
-      <span className="font-label-caps text-label-caps text-on-surface-variant uppercase block mb-1">
-        {rejected ? t('myListings.rejectedBecause') : t('myListings.changesNeeded')}
-      </span>
+    <div className={`rounded p-space-md mb-space-lg border-l-4 ${final ? 'border-error bg-error/5' : 'border-secondary bg-surface-container-low'}`}>
+      <span className="font-label-caps text-label-caps text-on-surface-variant uppercase block mb-1">{heading}</span>
       <p className="font-body-md text-body-md text-on-surface whitespace-pre-line">{reason}</p>
     </div>
   )

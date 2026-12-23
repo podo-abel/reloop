@@ -65,7 +65,7 @@ export type ActivityEntry = {
   id: number
   action: string
   action_label: string
-  group: 'auth' | 'user' | 'listing'
+  group: 'auth' | 'user' | 'listing' | 'report'
   description: string
   user: { id: number; name: string; role: Role } | null
   properties: Record<string, string> | null
@@ -129,3 +129,18 @@ export type Payout = {
   account_last4: string
   commission_percent: number
 } | null
+
+// A customer's report about a listing, as a worker sees it.
+export type Report = {
+  id: number
+  reason: string
+  details: string | null
+  status: 'open' | 'investigating' | 'resolved' | 'dismissed'
+  created_at: string
+  reporter?: { id: number; name: string }
+  listing?: Listing
+  // Filled in once a worker has handled it.
+  handled_by?: string | null
+  handled_at: string | null
+  resolution_note: string | null
+}

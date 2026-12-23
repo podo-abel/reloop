@@ -279,7 +279,9 @@
     "description": "Description",
     "yourListing": "This is your listing, so you cannot buy or save it.",
     "chatWithSeller": "Chat with seller",
-    "chatHint": "Ask the seller a question or agree on where to meet."
+    "chatHint": "Ask the seller a question or agree on where to meet.",
+    "report": "Report this listing",
+    "reported": "You reported this listing"
   },
   "google": {
     "button": "Continue with Google",
@@ -320,7 +322,8 @@
       "waiting": "Sent on {{date}}. Our team will check it soon.",
       "live": "Live since {{date}}.",
       "draft": "Only you can see this. Send it for review when it is ready.",
-      "takenDown": "Hidden from buyers. Send it for review to put it back."
+      "takenDown": "Hidden from buyers. Send it for review to put it back.",
+      "removed": "Taken down by our team. Buyers can no longer see it."
     },
     "rejectedBecause": "Rejected because",
     "changesNeeded": "Changes needed",
@@ -341,7 +344,8 @@
     "cannotEdit": "This item cannot be edited right now.",
     "emptyAll": "You have not posted anything yet.",
     "emptyTab": "Nothing here.",
-    "postFirst": "Post your first item"
+    "postFirst": "Post your first item",
+    "removedBecause": "Taken down by our team because"
   },
   "chat": {
     "eyebrow": "Your conversations",
@@ -405,5 +409,68 @@
     "saved": "Saved. Buyers can now pay you online.",
     "endingIn": "account ending in {{digits}}",
     "commission": "Buyers can pay you online. Reloop keeps {{percent}}% of each payment, and the rest goes straight to this account."
+  },
+  "report": {
+    "title": "Report this listing",
+    "intro": "Tell our team what is wrong. The seller will not see who reported it.",
+    "reasonLabel": "What is wrong?",
+    "reasons": {
+      "scam": "Scam",
+      "fake_or_stolen": "Fake or stolen item",
+      "wrong_category": "Wrong category",
+      "offensive": "Offensive",
+      "other": "Other"
+    },
+    "detailsLabel": "Note (optional)",
+    "detailsPlaceholder": "For example: the seller asked me to pay before we meet.",
+    "send": "Send report",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "workerReports": {
+    "eyebrow": "Worker dashboard",
+    "title": "Reports",
+    "intro": "Listings that customers reported. Check each one, then dismiss the report or take the listing down.",
+    "openReports": "Open reports",
+    "empty": "No open reports. New reports will show up here.",
+    "showing": "Showing the {{shown}} oldest of {{total}} open reports.",
+    "columns": {
+      "listing": "Listing",
+      "reason": "Reason",
+      "note": "Note",
+      "reportedBy": "Reported by",
+      "date": "Date"
+    },
+    "open": "Open",
+    "noNote": "No note",
+    "back": "Back to reports",
+    "reportedBy": "Reported by {{name}} on {{date}}",
+    "otherReports_one": "{{count}} other person also reported this listing.",
+    "otherReports_other": "{{count}} other people also reported this listing.",
+    "viewPublic": "View the public page",
+    "status": "Listing status",
+    "price": "Price",
+    "memberSince": "Member since",
+    "decisionTitle": "Your decision",
+    "decisionHint": "Dismiss the report if the listing follows the rules. Take it down if it does not.",
+    "dismiss": "Dismiss",
+    "takeDown": "Take down the listing",
+    "dismissLabel": "Why is the report dismissed?",
+    "dismissPlaceholder": "For example: the price is normal for this item.",
+    "dismissNote": "This is saved in the activity log. The customer who reported it does not see it.",
+    "takeDownLabel": "Why is the listing taken down?",
+    "takeDownPlaceholder": "For example: asking for payment before meeting is not allowed.",
+    "takeDownNote": "The seller will see this message on My listings.",
+    "confirmDismiss": "Dismiss report",
+    "confirmTakeDown": "Take down",
+    "cancel": "Cancel",
+    "done": {
+      "dismissed": "The report about \"{{title}}\" was dismissed.",
+      "resolved": "\"{{title}}\" was taken down."
+    },
+    "handled": {
+      "dismissed": "Dismissed by {{name}} on {{date}}",
+      "resolved": "Listing taken down by {{name}} on {{date}}"
+    }
   }
 }

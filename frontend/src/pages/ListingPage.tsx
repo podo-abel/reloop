@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { cartButtonLabel } from '../components/ProductCard'
+import ReportListingModal from '../components/ReportListingModal'
 import { api, errorMessage } from '../lib/api'
 import { formatDate, formatPrice } from '../lib/format'
 import { useShop } from '../shop/ShopContext'
@@ -12,7 +13,7 @@ import type { Listing } from '../types'
 export default function ListingPage() {
   const { t, i18n } = useTranslation()
   const { id } = useParams()
-  const { user } = useAuth()
+  const { user, loading: checkingSignIn } = useAuth()
   const { cartQuantities, savedIds, addToCart, toggleSaved } = useShop()
   const navigate = useNavigate()
   const location = useLocation()
@@ -22,6 +23,8 @@ export default function ListingPage() {
   const [error, setError] = useState('')
   const [shownPhoto, setShownPhoto] = useState(0)
   const [busy, setBusy] = useState(false)
+  const [reporting, setReporting] = useState(false)
+  const [reported, setReported] = useState(false)
 
   // Load again on a language change, because the category name comes translated from Laravel.
   useEffect(() => {
@@ -37,9 +40,10 @@ export default function ListingPage() {
       })
   }, [id, i18n.language])
 
-  // Start at the cover photo when moving to another listing.
+  // Start fresh when moving to another listing.
   useEffect(() => {
     setShownPhoto(0)
+    setReported(false)
   }, [id])
 
   if (notFound) {
@@ -78,7 +82,9 @@ export default function ListingPage() {
   const isOwnListing = user?.id === listing.seller_id
 
   // Staff accounts are for work only, and nobody buys their own listing.
-  const canShop = !user || (user.role === 'customer' && !isOwnListing)
+  // Wait until we know who is signed in. Otherwise a signed-in customer on a slow
+  // connection could click while they still look like a visitor, and be sent to sign in.
+  const canShop = !checkingSignIn && (!user || (user.role === 'customer' && !isOwnListing))
 
   // Opens the chat with the seller about this item. If there already is one, Laravel returns it.
   async function openChat(listingId: number) {
@@ -271,9 +277,39 @@ export default function ListingPage() {
               {/* Keep the seller's own line breaks. */}
               <p className="font-body-md text-body-md text-on-surface whitespace-pre-line">{listing.description}</p>
             </div>
+
+            {/* Same people who can buy: visitors (sent to sign in) and customers who are not the seller. */}
+            {canShop && (
+              <div className="border-t border-surface-variant pt-space-md">
+                {reported ? (
+                  <p className="inline-flex items-center gap-1 font-label-md text-label-md text-on-surface-variant">
+                    <span className="material-symbols-outlined text-[18px]">flag</span>
+                    {t('listing.reported')}
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleClick(async () => setReporting(true))}
+                    disabled={busy}
+                    className="inline-flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-error transition-colors disabled:opacity-60"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">flag</span>
+                    {t('listing.report')}
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
+
+      {reporting && (
+        <ReportListingModal
+          listingId={listing.id}
+          onClose={() => setReporting(false)}
+          onReported={() => setReported(true)}
+        />
+      )}
     </section>
   )
 }

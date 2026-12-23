@@ -15,7 +15,7 @@ class ActivityController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         $filters = $request->validate([
-            'group' => ['nullable', Rule::in(['auth', 'user', 'listing'])],
+            'group' => ['nullable', Rule::in(['auth', 'user', 'listing', 'report'])],
             'action' => ['nullable', Rule::enum(ActivityAction::class)],
             'q' => ['nullable', 'string', 'max:100'],
             'user_id' => ['nullable', 'integer', 'exists:users,id'],

@@ -13,6 +13,7 @@ use App\Http\Controllers\MyListingController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PayoutController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Worker;
 use Illuminate\Support\Facades\Route;
 
@@ -79,6 +80,9 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::get('/conversations/{conversation}/messages', [MessageController::class, 'index']);
         Route::post('/conversations/{conversation}/messages', [MessageController::class, 'store'])->middleware('throttle:30,1');
         Route::get('/conversations/{conversation}/messages/{message}/photo', [MessageController::class, 'photo']);
+
+        // Report a listing to our team. One report per listing, and at most 10 an hour, to stop spam.
+        Route::post('/listings/{listing}/reports', [ReportController::class, 'store'])->middleware('throttle:10,60');
     });
 
     // Product moderators only.
@@ -87,6 +91,11 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
 
         Route::get('/listings/{listing}', [Worker\ReviewController::class, 'show']);
         Route::post('/listings/{listing}/decision', [Worker\ReviewController::class, 'decide']);
+
+        Route::get('/reports', [Worker\ReportController::class, 'index']);
+        Route::get('/reports/{report}', [Worker\ReportController::class, 'show']);
+        Route::post('/reports/{report}/dismiss', [Worker\ReportController::class, 'dismiss']);
+        Route::post('/reports/{report}/take-down', [Worker\ReportController::class, 'takeDown']);
     });
 
     // Admins only.

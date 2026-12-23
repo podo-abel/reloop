@@ -6,7 +6,7 @@ This file holds every decision made so far, so we don't redo the planning while 
 - Status: **building**. Week 1 is done (see [progress-week-1.md](progress-week-1.md)). Database design: [database.md](database.md).
 - Repo: https://github.com/podo-abel/AMG (private)
 - Team: just the user, working alone (the advisor wants each intern to work separately)
-- Last updated: 2026-11-27
+- Last updated: 2026-12-23
 
 ---
 
@@ -47,7 +47,7 @@ draft -> pending_review -> approved (public)
                         -> rejected (seller sees the reason)
                         -> changes_requested (seller fixes it and sends it again)
 approved -> sold
-any -> removed (by an admin)
+any -> removed (by an admin, or by a worker after a report; the seller sees the reason)
 ```
 - If a seller **edits an approved listing**, it goes **back to pending_review** and a worker must check it again. This stops anyone from swapping in a different item after approval.
 - **Listings don't expire** for now. Expiry is a future plan.
@@ -108,7 +108,29 @@ any -> removed (by an admin)
   - React texts live in `frontend/src/i18n/en.json`, `am.json` and `om.json`. A new page adds its texts to all three files.
   - Every request sends `Accept-Language`, and Laravel's `SetLocale` middleware answers in that language: form errors (`backend/lang/am`, `backend/lang/om`), messages from our code (`backend/lang/am.json`, `om.json`) and category names (`categories.name_am`, `name_om`).
   - City names in the Explore filter are translated. In Afaan Oromo, Addis Ababa is shown as **Finfinnee**.
-  - **Not translated yet:** the worker and admin dashboards, and the sentences already saved in the activity log.
+  - **Not translated yet:** the worker and admin dashboards (except the new Reports pages), and the sentences already saved in the activity log.
+
+### Reports (Week 4)
+- **Built 2026-12-23.** On the product page, a signed-in customer sees **"Report this listing"** under the description. It opens a small box with a reason and an optional note (up to 500 characters).
+  - Reasons: **scam, fake or stolen item, wrong category, offensive, other** (`ReportReason` enum). Laravel only accepts these.
+  - Visitors who click it are sent to sign in. Staff don't see it, and Laravel refuses them (`role:customer`).
+  - A customer **can't report their own listing** (`ListingPolicy::report`) and can report the **same listing only once** (409). Only live listings can be reported.
+  - Limited to **10 reports an hour** per person (`throttle:10,60`).
+  - The seller is **not told who reported** the listing.
+- Workers have a **Reports** page (`/worker/reports`, flag icon in the side menu): open reports, oldest first, with the listing photo, title, reason, note, who reported it and the date.
+  - Opening one (`/worker/reports/:id`) shows every photo, the listing details, the report, and how many other people reported the same listing.
+  - **Dismiss** (with a reason): the listing stays live. The reason is kept for the activity log. The customer who reported it is not told.
+  - **Take down the listing** (with a reason): the listing becomes **`removed`**, which hides it from buyers, carts and saved lists. The reason is saved as a moderation decision, so the seller sees it on **My listings** under "Needs attention".
+  - **Decided 2026-12-23:** a take-down uses `removed`, not `taken_down`, so the seller can't simply send a scam listing back for review. Taking it down also closes **every other open report** about that listing.
+  - A report that was already handled can't be handled again (409), so two workers can't decide the same one.
+- Every report, dismissal and take-down is saved in the **activity log** (`report.created`, `report.dismissed`, `report.listing_removed`). The admin Activity page has a new **Reports** filter.
+- The worker overview shows the number of **open reports** (a link to the Reports page).
+- API: `POST /api/listings/{id}/reports` (customers), `GET /api/worker/reports`, `GET /api/worker/reports/{id}`, `POST /api/worker/reports/{id}/dismiss`, `POST /api/worker/reports/{id}/take-down` (workers only).
+- New texts are in all three language files. The Amharic and Afaan Oromo texts are drafts for a native speaker to check.
+- A small migration changed the old sample report (free text "Price looks wrong") to the reason "other", keeping the words in the note.
+- `tests/Feature/ReportTest.php`: 20 tests. **153 tests pass** in total.
+- Fixed at the same time: on a slow connection, the product page showed the buy, save, chat and report buttons before it knew who was signed in. A signed-in customer who clicked too early was sent to the sign-in page. The buttons now wait for that check.
+- **Later:** reports about users (the table already allows it), and letting a worker read a reported chat (see the chat decision above: only through reports, with each look in the activity log).
 
 ### Light and dark mode
 - **Built 2026-11-27.** A sun / moon button in the top bar (and in the dashboard side menu) switches between light and dark mode.
@@ -281,7 +303,7 @@ Looked at on 2026-11-20. eBay blocks the browser pane, so the user will look at 
   - Google app is in "Testing" mode: only test users added in Google Cloud Console can use it. Before launch it must be published and get a production redirect address.
 - Done: **My listings** (`/my-listings`, box icon in the top bar). Tabs: All, Live, Waiting, Needs attention, Drafts, Sold. Shows the worker's reason for "rejected" and "changes requested".
   - **Edit** uses the Sell form (`/my-listings/:id/edit`). Photos can be removed, reordered and added. Editing a live item shows a warning and always sends it back for review.
-  - **Decided 2026-12-01:** sellers can **delete drafts only**. A live item can be **taken down** (new status `taken_down`): hidden from buyers, kept in history, and can be sent for review again. Only admins use `removed`.
+  - **Decided 2026-12-01:** sellers can **delete drafts only**. A live item can be **taken down** (new status `taken_down`): hidden from buyers, kept in history, and can be sent for review again. Only admins use `removed`. (Changed 2026-12-23: workers also use `removed` when they take a listing down after a report.)
   - Ownership is checked by `ListingPolicy` (view, update, sendForReview, delete, takeDown).
 - Done (2026-12-03): **Worker review screen** (`/worker/listings/:id`). Clicking a row in the review queue opens it. The worker sees every photo, the title, category, price, negotiable or fixed, condition, quantity, location, description, seller name and the last decision (if it was sent back before). Buttons: **Approve**, **Request changes** and **Reject**. The last two need a reason, which the seller sees on "My listings".
   - API: `GET /api/worker/listings/{id}` and `POST /api/worker/listings/{id}/decision`. Only listings in `pending_review` can be decided, so two workers can't decide the same one twice. Each decision is saved in `moderation_decisions` and the activity log.
@@ -289,4 +311,4 @@ Looked at on 2026-11-20. eBay blocks the browser pane, so the user will look at 
 - Done (2026-12-03): **Smarter search.** Each word is matched on its own across title, description, city, area and category names (with the parent category), and a plural "s" is ignored.
 1. **Week 2:** product details page, posting a listing (with the new `negotiable` field and photo upload), seller "My listings", worker approve / reject / request changes. (Favorites were built early, see below.)
 2. **Week 3:** chat (simple version), "Mark as sold to this buyer" with final price and undo, add to cart and checkout, server check that staff can't buy or sell, staff must change their starting password.
-3. **Week 4:** reports, seller ratings, the remaining admin pages (categories, products, orders, statistics, and the System page for maintenance).
+3. **Week 4:** reports (**done 2026-12-23**), seller ratings, the remaining admin pages (categories, products, orders, statistics, and the System page for maintenance).

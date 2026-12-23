@@ -7,6 +7,7 @@ use App\Enums\ListingCondition;
 use App\Enums\ListingStatus;
 use App\Enums\ModerationDecisionType;
 use App\Enums\OrderStatus;
+use App\Enums\ReportReason;
 use App\Enums\UserRole;
 use App\Models\ActivityLog;
 use App\Models\Category;
@@ -174,10 +175,10 @@ class SampleDataSeeder extends Seeder
         $abel->cartItems()->create(['listing_id' => $credenza->id]);
         $abel->cartItems()->create(['listing_id' => $macbook->id]);
 
-        // One open report, so the admin reports page has data.
+        // One open report, so the worker Reports page has data.
         $report = new Report([
             'reporter_id' => $abel->id,
-            'reason' => 'Price looks wrong',
+            'reason' => ReportReason::Scam,
             'details' => 'The price seems far too low for this item.',
         ]);
         $report->reportable()->associate($credenza);

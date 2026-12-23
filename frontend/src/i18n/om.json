@@ -279,7 +279,9 @@
     "description": "Ibsa",
     "yourListing": "Kun meeshaa kee waan ta'eef bituu ykn olkaa'uu hin dandeessu.",
     "chatWithSeller": "Gurgurtaa haasofsiisi",
-    "chatHint": "Gurgurtaa gaaffii gaafadhu yookaan bakka itti wal argitan irratti walii galaa."
+    "chatHint": "Gurgurtaa gaaffii gaafadhu yookaan bakka itti wal argitan irratti walii galaa.",
+    "report": "Meeshaa kana gabaasi",
+    "reported": "Meeshaa kana gabaasteetta"
   },
   "google": {
     "button": "Google-n itti fufi",
@@ -320,7 +322,8 @@
       "waiting": "{{date}} ergameera. Gareen keenya dhiheenyatti ni mirkaneessa.",
       "live": "{{date}} irraa kaasee mul'ataa jira.",
       "draft": "Kana kan argu ati qofa. Yeroo qophaa'u gamaaggamaaf ergi.",
-      "takenDown": "Bittoota jalaa dhokateera. Deebisuuf gamaaggamaaf ergi."
+      "takenDown": "Bittoota jalaa dhokateera. Deebisuuf gamaaggamaaf ergi.",
+      "removed": "Gareen keenya haqeera. Bitattoonni kana booda hin argan."
     },
     "rejectedBecause": "Sababni itti didame",
     "changesNeeded": "Jijjiirama barbaachisu",
@@ -341,7 +344,8 @@
     "cannotEdit": "Meeshaan kun amma sirreeffamuu hin danda'u.",
     "emptyAll": "Hanga ammaatti homaa hin maxxansine.",
     "emptyTab": "Asitti homaa hin jiru.",
-    "postFirst": "Meeshaa kee isa jalqabaa maxxansi"
+    "postFirst": "Meeshaa kee isa jalqabaa maxxansi",
+    "removedBecause": "Gareen keenya sababa kanaan haqe"
   },
   "chat": {
     "eyebrow": "Haasaa kee",
@@ -405,5 +409,68 @@
     "saved": "Olkaa'ameera. Bitattoonni amma toora interneetiin siif kaffaluu danda'u.",
     "endingIn": "herrega {{digits}}n xumuramu",
     "commission": "Bitattoonni toora interneetiin siif kaffaluu danda'u. Reloop kaffaltii tokkoon tokkoo irraa {{percent}}% fudhata, hafni kallattiin herrega kanatti darba."
+  },
+  "report": {
+    "title": "Meeshaa kana gabaasi",
+    "intro": "Rakkoon maal akka ta'e garee keenyaaf himi. Gurgurataan eenyu akka gabaase hin argu.",
+    "reasonLabel": "Rakkoon maali?",
+    "reasons": {
+      "scam": "Gowwoomsaa",
+      "fake_or_stolen": "Meeshaa sobaa ykn hatame",
+      "wrong_category": "Ramaddii dogoggoraa",
+      "offensive": "Kan nama arrabsu",
+      "other": "Kan biraa"
+    },
+    "detailsLabel": "Yaada (dirqama miti)",
+    "detailsPlaceholder": "Fakkeenyaaf: gurgurataan osoo wal hin argin akkan kaffalu na gaafate.",
+    "send": "Gabaasa ergi",
+    "cancel": "Dhiisi",
+    "close": "Cufi"
+  },
+  "workerReports": {
+    "eyebrow": "Daashboordii hojjetaa",
+    "title": "Gabaasota",
+    "intro": "Meeshaalee maamiltoonni gabaasan. Tokkoon tokkoon isaanii ilaali, sana booda gabaasa dhiisi ykn meeshaa haqi.",
+    "openReports": "Gabaasota banaa",
+    "empty": "Gabaasni banaan hin jiru. Gabaasonni haaraan asitti mul'atu.",
+    "showing": "Gabaasota banaa {{total}} keessaa {{shown}} durii mul'ataa jiru.",
+    "columns": {
+      "listing": "Meeshaa",
+      "reason": "Sababa",
+      "note": "Yaada",
+      "reportedBy": "Kan gabaase",
+      "date": "Guyyaa"
+    },
+    "open": "Bani",
+    "noNote": "Yaadni hin jiru",
+    "back": "Gara gabaasotaatti deebi'i",
+    "reportedBy": "{{name}} {{date}} gabaase",
+    "otherReports_one": "Namni biraa {{count}} meeshaa kana gabaaseera.",
+    "otherReports_other": "Namoonni biroo {{count}} meeshaa kana gabaasaniiru.",
+    "viewPublic": "Fuula uummataa ilaali",
+    "status": "Haala meeshaa",
+    "price": "Gatii",
+    "memberSince": "Miseensa kan ta'e",
+    "decisionTitle": "Murtii kee",
+    "decisionHint": "Meeshaan seera yoo eege gabaasa dhiisi. Yoo hin eegne haqi.",
+    "dismiss": "Dhiisi",
+    "takeDown": "Meeshaa haqi",
+    "dismissLabel": "Gabaasni maaliif dhiifame?",
+    "dismissPlaceholder": "Fakkeenyaaf: gatiin meeshaa kanaaf idilee dha.",
+    "dismissNote": "Kun galmee sochii keessatti olkaa'ama. Maamilli gabaase hin argu.",
+    "takeDownLabel": "Meeshaan maaliif haqame?",
+    "takeDownPlaceholder": "Fakkeenyaaf: osoo wal hin argin kaffaltii gaafachuun hin hayyamamu.",
+    "takeDownNote": "Gurgurataan ergaa kana \"Meeshaalee koo\" irratti ni arga.",
+    "confirmDismiss": "Gabaasa dhiisi",
+    "confirmTakeDown": "Haqi",
+    "cancel": "Dhiisi",
+    "done": {
+      "dismissed": "Gabaasni waa'ee \"{{title}}\" dhiifameera.",
+      "resolved": "\"{{title}}\" haqameera."
+    },
+    "handled": {
+      "dismissed": "{{name}} {{date}} dhiise",
+      "resolved": "{{name}} {{date}} meeshaa haqe"
+    }
   }
 }

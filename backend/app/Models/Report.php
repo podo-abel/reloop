@@ -2,18 +2,22 @@
 
 namespace App\Models;
 
+use App\Enums\ReportReason;
 use App\Enums\ReportStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
+// Status, handler and the worker's note are not fillable.
+// They only change when a worker handles the report.
 #[Fillable(['reporter_id', 'reason', 'details'])]
 class Report extends Model
 {
     protected function casts(): array
     {
         return [
+            'reason' => ReportReason::class,
             'status' => ReportStatus::class,
         ];
     }
