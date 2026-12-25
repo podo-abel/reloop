@@ -170,6 +170,7 @@
     "payOnline": "Pay {{amount}} ETB online",
     "payInPerson": "Order, pay in person",
     "onlineNote": "Pay with telebirr, CBE Birr, M-Pesa or a card. The money goes straight to the seller. Or order now and pay when you meet.",
+    "feeNote": "Chapa adds its own commission when you pay online, about 2.5%. For example, 125 ETB on 5,000 ETB. Paying in person has no commission.",
     "inPersonOnly": "This seller takes payment in person only. Order now and pay when you meet.",
     "confirmInPerson": "Place an order with {{name}}? You pay when you meet. Use the chat to agree on a place."
   },
@@ -181,7 +182,7 @@
     "slowText": "Chapa has not confirmed it yet. If you paid, it will show up soon. If you did not finish paying, your items go back on sale after 30 minutes.",
     "checkAgain": "Check again",
     "paidTitle": "Payment received",
-    "paidText": "You paid {{amount}} ETB. Thank you!",
+    "paidText": "You paid {{amount}} ETB, plus Chapa's commission. Thank you!",
     "nextSteps": "Chat with the seller to agree on pickup. Your order is under My orders.",
     "keepShopping": "Keep exploring",
     "failedTitle": "The payment did not go through",

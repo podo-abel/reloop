@@ -18,20 +18,20 @@ class PayoutTest extends TestCase
     {
         parent::setUp();
 
-        config(['services.chapa.secret_key' => 'CHASECK_TEST-not-a-real-key']);
+        config(['services.chapa.secret_key' => 'CHAPA_TEST_not-a-real-key']);
 
         Http::fake([
-            'api.chapa.co/v1/banks' => Http::response([
+            'api.chapa.global/v2/payouts/banks*' => Http::response([
                 'message' => 'Banks retrieved',
                 'data' => [
-                    ['id' => 855, 'name' => 'telebirr'],
-                    ['id' => 946, 'name' => 'Commercial Bank of Ethiopia (CBE)'],
+                    ['bank_slug' => 'telebirr', 'bank_name' => 'telebirr', 'is_active' => true],
+                    ['bank_slug' => 'cbe_bank', 'bank_name' => 'Commercial Bank of Ethiopia', 'is_active' => true],
                 ],
             ]),
-            'api.chapa.co/v1/subaccount' => Http::response([
+            'api.chapa.global/v2/subaccounts' => Http::response([
                 'message' => 'Subaccount created successfully',
                 'status' => 'success',
-                'data' => ['subaccount_id' => 'sub-123'],
+                'data' => ['subaccount_reference' => 'sub-123'],
             ]),
         ]);
     }
@@ -39,7 +39,7 @@ class PayoutTest extends TestCase
     private function form(array $changes = []): array
     {
         return [
-            'bank_code' => '946',
+            'bank_code' => 'cbe_bank',
             'account_number' => '1000123456789',
             'account_name' => 'Hanna Tesfaye',
             ...$changes,
@@ -50,7 +50,7 @@ class PayoutTest extends TestCase
     {
         $this->actingAs(User::factory()->create())->getJson('/api/payout/banks')
             ->assertOk()
-            ->assertJsonPath('data.0.id', '946')
+            ->assertJsonPath('data.0.id', 'cbe_bank')
             ->assertJsonPath('data.1.name', 'telebirr');
     }
 
@@ -62,14 +62,14 @@ class PayoutTest extends TestCase
 
         $this->actingAs($seller)->putJson('/api/payout', $this->form())
             ->assertOk()
-            ->assertJsonPath('data.bank_name', 'Commercial Bank of Ethiopia (CBE)')
+            ->assertJsonPath('data.bank_name', 'Commercial Bank of Ethiopia')
             ->assertJsonPath('data.account_last4', '6789');
 
-        Http::assertSent(fn (Request $request) => str_ends_with($request->url(), '/subaccount')
-            && $request['bank_code'] === '946'
-            && $request['account_number'] === '1000123456789'
+        Http::assertSent(fn (Request $request) => str_ends_with($request->url(), '/subaccounts')
+            && $request['account']['bank_slug'] === 'cbe_bank'
+            && $request['account']['account_number'] === '1000123456789'
             && $request['split_type'] === 'percentage'
-            && $request['split_value'] == 0.01);
+            && $request['split_value'] === 99);
 
         // Reloop keeps only the subaccount id and the last 4 digits, never the full number.
         $seller->refresh();
@@ -85,7 +85,7 @@ class PayoutTest extends TestCase
             ->putJson('/api/payout', $this->form(['account_number' => '1000-1234']))
             ->assertJsonValidationErrors('account_number');
 
-        Http::assertNotSent(fn (Request $request) => str_ends_with($request->url(), '/subaccount'));
+        Http::assertNotSent(fn (Request $request) => str_ends_with($request->url(), '/subaccounts'));
     }
 
     public function test_a_refused_account_shows_a_plain_message_and_saves_nothing(): void
@@ -95,8 +95,8 @@ class PayoutTest extends TestCase
         Http::clearResolvedInstances();
 
         Http::fake([
-            'api.chapa.co/v1/subaccount' => Http::response(['message' => 'Invalid account number', 'status' => 'failed'], 400),
-            '*' => Http::response(['data' => [['id' => 946, 'name' => 'CBE']]]),
+            'api.chapa.global/v2/subaccounts' => Http::response(['message' => 'Invalid account number', 'status' => 'failed'], 400),
+            '*' => Http::response(['data' => [['bank_slug' => 'cbe_bank', 'bank_name' => 'CBE', 'is_active' => true]]]),
         ]);
         $seller = User::factory()->create();
 

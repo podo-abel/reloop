@@ -170,6 +170,7 @@
     "payOnline": "Qarshii {{amount}} toora interneetiin kaffali",
     "payInPerson": "Ajaji, qaamaan kaffali",
     "onlineNote": "telebirr, CBE Birr, M-Pesa ykn kaardiidhaan kaffali. Maallaqni kallattiin gurgurtaaf darba. Yookaan amma ajajiitii yeroo wal argitan kaffali.",
+    "feeNote": "Yeroo toora interneetiin kaffaltu Chaappaan komishinii ofii isaa ni dabala, gara 2.5%. Fakkeenyaaf, qarshii 5,000 irratti qarshii 125. Qaamaan yoo kaffalte komishiniin hin jiru.",
     "inPersonOnly": "Gurgurtaan kun kaffaltii qaamaan qofa fudhata. Amma ajajiitii yeroo wal argitan kaffali.",
     "confirmInPerson": "{{name}} irraa ajajuu barbaaddaa? Yeroo wal argitan kaffalta. Bakka haasaa keessatti walii galaa."
   },
@@ -181,7 +182,7 @@
     "slowText": "Chapaan ammallee hin mirkaneessine. Yoo kaffalte, dhiyootti ni mul'ata. Yoo kaffaltii hin xumurre, meeshaaleen daqiiqaa 30 booda gurgurtaaf deebi'u.",
     "checkAgain": "Irra deebi'ii mirkaneessi",
     "paidTitle": "Kaffaltiin ga'eera",
-    "paidText": "ETB {{amount}} kaffalteetta. Galatoomi!",
+    "paidText": "ETB {{amount}} fi komishinii Chaappaa kaffalteetta. Galatoomi!",
     "nextSteps": "Bakka itti fudhattan gurgurtaa waliin haasaa keessatti walii galaa. Ajajni kee \"Ajajawwan koo\" keessa jira.",
     "keepShopping": "Daawwachuu itti fufi",
     "failedTitle": "Kaffaltiin hin milkoofne",

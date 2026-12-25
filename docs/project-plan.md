@@ -132,6 +132,22 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
 - Fixed at the same time: on a slow connection, the product page showed the buy, save, chat and report buttons before it knew who was signed in. A signed-in customer who clicked too early was sent to the sign-in page. The buttons now wait for that check.
 - **Later:** reports about users (the table already allows it), and letting a worker read a reported chat (see the chat decision above: only through reports, with each look in the activity log).
 
+### Seller ratings (Week 4, planned)
+- **Decided 2026-12-25 (by the user):**
+  1. **The buyer confirms receipt, then rates.** A new **"I received it"** button on My orders (Buying tab) marks the order **completed**. After that, the buyer can rate the seller. (The user chose this over "seller marks it handed over". Known risk: an in-person order costs nothing, so a fake buyer could order and leave a fake rating. Reporting a rating can be added later to deal with that.)
+  2. **The buyer can edit their rating for 7 days**, then it locks.
+  3. **Shown in three places:** the **product page seller box**, the **product cards** (Explore, Home, Saved), and a new public **seller profile page**.
+  4. **The seller can write one public reply** to each rating.
+- **Proposed details (to confirm before building):**
+  - One rating per order: **1 to 5 stars**, optional comment up to 500 characters. Only the buyer of that order can rate. Staff can't rate.
+  - "I received it" works for in-person orders, and for online orders only once they are paid. Cancelled orders can't be confirmed.
+  - The seller reply is up to 500 characters and can't be changed after it's sent.
+  - Cards show the average and the count, like "4.6 (12)", and nothing when a seller has no ratings yet. The product page says "New seller" instead.
+  - The seller profile page (`/sellers/:id`, opened by clicking the seller's name) shows the name, city, member since, average, all ratings with replies (newest first), and the seller's live listings. No email or phone.
+  - New table `ratings`: order, buyer, seller, stars, comment, reply, reply date, dates. Every rating, edit and reply goes in the activity log.
+  - New texts in all three language files.
+  - **Later:** reporting a rating to the workers (the `reports` table already allows any kind of item).
+
 ### Light and dark mode
 - **Built 2026-11-27.** A sun / moon button in the top bar (and in the dashboard side menu) switches between light and dark mode.
 - The first visit follows the computer's or phone's setting. After a click, the choice is saved in the browser.
@@ -159,7 +175,15 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
 - **My orders** (`/orders`) has Buying and Selling tabs. Sellers see Reloop's 1% and what they receive.
 - The test key goes in `backend/.env` as `CHAPA_SECRET_KEY` (never committed). The commission is `CHAPA_COMMISSION_PERCENT` (default 1).
 - **Built 2026-12-10.** The first version (one payment for the whole cart) was started in another Claude session. It was changed to the decisions above. 133 tests pass. Tested in the browser: per-seller cart buttons, pay in person, My orders, payout page.
-- **Not working yet:** Chapa refuses the test key (HTTP 401, "Invalid API Key or the business can't accept payments at the moment"). The key starts with `CHAPA_TEST_`, but Chapa's docs only show `CHASECK_TEST-`. Next: check the key and the account status in the Chapa dashboard, or ask Chapa support (Telegram: t.me/chapist_dev). Still to confirm once the key works: that split payment works in test mode, whether telebirr can receive payouts, and who pays Chapa's own fee.
+- **Moved to Chapa v2 on 2026-12-25 (decided by the user).** The test key was fine: `CHAPA_TEST_` keys belong to Chapa's new API at `https://api.chapa.global/v2`, and Reloop was calling the old one. Docs: https://docs.chapa.global/docs/v2
+  - Amounts are sent in cents, and our reference (`tx_ref`) is at most 20 characters.
+  - The split now names the **seller's** share (99%). In v1 it was Reloop's share (1%). The commission must be a whole percent.
+  - When an unpaid checkout runs out of time, Reloop first closes the payment page at Chapa (it would stay open for 24 hours), then puts the items back on sale.
+  - Chapa refuses return addresses without https. On a laptop the buyer opens **My orders** after paying, and Reloop checks the payment then.
+  - Chapa uses a webhook instead of `callback_url`. On a real server, add `https://your-domain/api/payments/chapa/webhook` in the Chapa dashboard.
+- **Tested 2026-12-25 with real Chapa in test mode:** adding a telebirr payout account, paying 5,000 Birr, the order showing as paid, the https return link, and an unpaid checkout being closed. 156 backend tests pass.
+- **Decided 2026-12-25 (by the user):** the cart shows a short note about Chapa's commission next to the online payment button, and the "Payment received" page mentions it too, in all three languages. The buyer pays it. The user chose the word "commission", not "fee".
+- **Still to confirm:** in the test, Chapa added its 2.5% fee on top, so the buyer paid 5,125 Birr for a 5,000 Birr item. Check that the live fee is also 2.5%, because the cart note says so. The 99% / 1% split was accepted, but test mode does not show the money arriving. Chapa's "failed payment" test number still paid successfully, so a failed payment is only covered by our own tests.
 
 ---
 

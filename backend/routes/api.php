@@ -30,7 +30,7 @@ Route::middleware('throttle:6,1')->group(function () {
 
 // Chapa tells us a payment finished. Public, because Chapa has no account here.
 // It only names the payment; the controller asks Chapa for the real result.
-Route::match(['get', 'post'], '/payments/chapa/callback', [PaymentController::class, 'callback'])
+Route::post('/payments/chapa/webhook', [PaymentController::class, 'webhook'])
     ->middleware('throttle:60,1');
 
 // Everything below needs a signed-in, active account.

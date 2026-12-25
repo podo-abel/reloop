@@ -15,7 +15,7 @@ class UpdatePayoutRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // The id of a bank or wallet from Chapa's list.
+            // The short name (slug) of a bank or wallet from Chapa's list.
             'bank_code' => ['required', 'string', 'max:50'],
 
             // A bank account number, or a phone number for mobile wallets. Digits only.

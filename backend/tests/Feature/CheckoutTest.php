@@ -20,15 +20,20 @@ class CheckoutTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const INITIALIZE = 'api.chapa.co/v1/transaction/initialize';
+    private const INITIALIZE = 'api.chapa.global/v2/payments/hosted';
 
-    private const VERIFY = 'api.chapa.co/v1/transaction/verify/*';
+    private const VERIFY = 'api.chapa.global/v2/payments/*/verify';
+
+    private const CANCEL = 'api.chapa.global/v2/payments/*/cancel';
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        config(['services.chapa.secret_key' => 'CHASECK_TEST-not-a-real-key']);
+        config([
+            'services.chapa.secret_key' => 'CHAPA_TEST_not-a-real-key',
+            'app.frontend_url' => 'https://reloop.test',
+        ]);
     }
 
     public function test_online_checkout_pays_one_seller_and_splits_off_the_commission(): void
@@ -45,7 +50,7 @@ class CheckoutTest extends TestCase
 
         $response = $this->actingAs($buyer)->postJson('/api/checkout', $this->onlineFor($seller))
             ->assertCreated()
-            ->assertJsonPath('data.checkout_url', 'https://checkout.chapa.co/checkout/payment/test');
+            ->assertJsonPath('data.checkout_url', 'https://checkout.chapa.global/test/payment/hosted/TEST123');
 
         // Only this seller's items: 3 x 3,500 + 9,050 = 19,550 Birr. 1% of it is 196 Birr.
         $payment = Payment::firstOrFail();
@@ -65,16 +70,18 @@ class CheckoutTest extends TestCase
         $this->assertSame(1, $otherSellersCamera->fresh()->quantity);
         $this->assertSame(3, $buyer->cartItems()->count());
 
-        // The money goes to the seller's subaccount, and Chapa keeps 1% for Reloop.
+        // The money goes to the seller's subaccount (99%), and Reloop keeps 1%.
         Http::assertSent(fn (Request $request) => $request->url() === 'https://'.self::INITIALIZE
-            && $request->hasHeader('Authorization', 'Bearer CHASECK_TEST-not-a-real-key')
-            && $request['amount'] === '19550'
+            && $request->hasHeader('Authorization', 'Bearer CHAPA_TEST_not-a-real-key')
+            && $request['amount'] === 1955000
             && $request['currency'] === 'ETB'
-            && $request['tx_ref'] === $payment->tx_ref
-            && $request['phone_number'] === '0911223344'
-            && $request['subaccounts']['id'] === $seller->chapa_subaccount_id
-            && $request['subaccounts']['split_type'] === 'percentage'
-            && $request['subaccounts']['split_value'] == 0.01
+            && $request['merchant_reference'] === $payment->tx_ref
+            && strlen($payment->tx_ref) <= 20
+            && $request->hasHeader('Idempotency-Key', $payment->tx_ref)
+            && $request['customer']['phone_number'] === '251911223344'
+            && $request['subaccounts'][0]['subaccount_reference'] === $seller->chapa_subaccount_id
+            && $request['subaccounts'][0]['split_type'] === 'percentage'
+            && $request['subaccounts'][0]['split_value'] === 99
             && str_ends_with($request['return_url'], '/checkout/return?tx_ref='.$payment->tx_ref));
     }
 
@@ -124,9 +131,10 @@ class CheckoutTest extends TestCase
         [$buyer, $payment, $listing] = $this->startCheckout();
 
         // Not in the lists until it is paid.
+        $this->fakeChapa(verify: $this->chapaResult($payment, 'PENDING'));
         $this->actingAs($buyer)->getJson('/api/orders?as=buying')->assertJsonCount(0, 'data');
 
-        $this->fakeChapa(verify: $this->chapaResult($payment, 'success'));
+        $this->fakeChapa(verify: $this->chapaResult($payment, 'SUCCESS'));
         $this->actingAs($buyer)->getJson("/api/payments/{$payment->tx_ref}");
 
         $this->actingAs($buyer)->getJson('/api/orders?as=buying')
@@ -149,7 +157,7 @@ class CheckoutTest extends TestCase
     public function test_a_paid_payment_confirms_the_orders_and_empties_the_cart(): void
     {
         [$buyer, $payment] = $this->startCheckout();
-        $this->fakeChapa(verify: $this->chapaResult($payment, 'success'));
+        $this->fakeChapa(verify: $this->chapaResult($payment, 'SUCCESS'));
 
         $this->actingAs($buyer)->getJson("/api/payments/{$payment->tx_ref}")
             ->assertOk()
@@ -166,7 +174,7 @@ class CheckoutTest extends TestCase
     {
         [$buyer, $payment, $listing] = $this->startCheckout();
         $this->assertSame(ListingStatus::Sold, $listing->fresh()->status);
-        $this->fakeChapa(verify: $this->chapaResult($payment, 'failed'));
+        $this->fakeChapa(verify: $this->chapaResult($payment, 'FAILED'));
 
         $this->actingAs($buyer)->getJson("/api/payments/{$payment->tx_ref}")
             ->assertJsonPath('data.status', 'failed');
@@ -182,24 +190,24 @@ class CheckoutTest extends TestCase
     public function test_a_payment_for_the_wrong_amount_is_not_accepted(): void
     {
         [$buyer, $payment] = $this->startCheckout();
-        $this->fakeChapa(verify: ['amount' => 1] + $this->chapaResult($payment, 'success'));
+        $this->fakeChapa(verify: ['amount' => 1] + $this->chapaResult($payment, 'SUCCESS'));
 
         $this->actingAs($buyer)->getJson("/api/payments/{$payment->tx_ref}")
             ->assertJsonPath('data.status', 'pending');
     }
 
-    public function test_the_callback_is_not_trusted_and_chapa_is_asked_instead(): void
+    public function test_the_webhook_is_not_trusted_and_chapa_is_asked_instead(): void
     {
         [, $payment] = $this->startCheckout();
 
-        // Someone calls the callback saying "success", but Chapa says it is not paid.
+        // Someone calls the webhook saying "success", but Chapa says it is not paid.
         $this->fakeChapa(verify: null);
-        $this->getJson("/api/payments/chapa/callback?trx_ref={$payment->tx_ref}&status=success")->assertOk();
+        $this->postJson('/api/payments/chapa/webhook', ['merchant_reference' => $payment->tx_ref, 'status' => 'success'])->assertOk();
         $this->assertSame(PaymentStatus::Pending, $payment->fresh()->status);
 
         // Chapa calls it for real after the payment.
-        $this->fakeChapa(verify: $this->chapaResult($payment, 'success'));
-        $this->postJson('/api/payments/chapa/callback', ['tx_ref' => $payment->tx_ref, 'status' => 'success'])->assertOk();
+        $this->fakeChapa(verify: $this->chapaResult($payment, 'SUCCESS'));
+        $this->postJson('/api/payments/chapa/webhook', ['merchant_reference' => $payment->tx_ref, 'status' => 'success'])->assertOk();
         $this->assertSame(PaymentStatus::Paid, $payment->fresh()->status);
     }
 
@@ -257,7 +265,7 @@ class CheckoutTest extends TestCase
     public function test_unpaid_checkouts_give_their_items_back_after_a_while(): void
     {
         [, $payment, $listing] = $this->startCheckout();
-        $this->fakeChapa(verify: null);
+        $this->fakeChapa(verify: $this->chapaResult($payment, 'PENDING'));
 
         // Still within the time limit: nothing happens.
         $this->artisan('payments:expire')->assertSuccessful();
@@ -268,12 +276,47 @@ class CheckoutTest extends TestCase
 
         $this->assertSame(PaymentStatus::Failed, $payment->fresh()->status);
         $this->assertSame(ListingStatus::Approved, $listing->fresh()->status);
+
+        // The page at Chapa is closed too, so nobody can pay for it later.
+        Http::assertSent(fn (Request $request) => $request->method() === 'PUT'
+            && str_ends_with($request->url(), "/payments/{$payment->tx_ref}/cancel"));
+    }
+
+    public function test_items_stay_held_when_chapa_cannot_close_the_payment(): void
+    {
+        [, $payment, $listing] = $this->startCheckout();
+        $this->fakeChapa(verify: $this->chapaResult($payment, 'PENDING'), cancelStatus: 409);
+
+        $this->travel(31)->minutes();
+        $this->artisan('payments:expire')->assertSuccessful();
+
+        $this->assertSame(PaymentStatus::Pending, $payment->fresh()->status);
+        $this->assertSame(ListingStatus::Sold, $listing->fresh()->status);
+    }
+
+    public function test_opening_my_orders_finds_a_payment_the_buyer_did_not_come_back_from(): void
+    {
+        [$buyer, $payment] = $this->startCheckout();
+        $this->fakeChapa(verify: $this->chapaResult($payment, 'SUCCESS'));
+
+        $this->actingAs($buyer)->getJson('/api/orders?as=buying')
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.payment_status', 'paid');
+    }
+
+    public function test_a_return_address_without_https_is_left_out(): void
+    {
+        config(['app.frontend_url' => 'http://localhost:5173']);
+
+        $this->startCheckout();
+
+        Http::assertSent(fn (Request $request) => ! isset($request['return_url']));
     }
 
     public function test_an_old_checkout_that_was_paid_is_not_given_back(): void
     {
         [, $payment, $listing] = $this->startCheckout();
-        $this->fakeChapa(verify: $this->chapaResult($payment, 'success'));
+        $this->fakeChapa(verify: $this->chapaResult($payment, 'SUCCESS'));
 
         $this->travel(31)->minutes();
         $this->artisan('payments:expire')->assertSuccessful();
@@ -310,8 +353,8 @@ class CheckoutTest extends TestCase
         return ['seller_id' => $seller->id, 'payment_method' => 'online'];
     }
 
-    // $verify is what Chapa answers about a payment. null means "not paid yet" (404).
-    private function fakeChapa(?array $verify = null): void
+    // $verify is what Chapa answers about a payment. null means Chapa does not know it (404).
+    private function fakeChapa(?array $verify = null, int $cancelStatus = 200): void
     {
         // Start from a clean fake, so a test can change Chapa's answer halfway.
         $this->app->forgetInstance(Factory::class);
@@ -319,26 +362,25 @@ class CheckoutTest extends TestCase
 
         Http::fake([
             self::INITIALIZE => Http::response([
-                'message' => 'Hosted Link',
                 'status' => 'success',
-                'data' => ['checkout_url' => 'https://checkout.chapa.co/checkout/payment/test'],
+                'data' => ['checkout_url' => 'https://checkout.chapa.global/test/payment/hosted/TEST123'],
             ]),
+            self::CANCEL => Http::response([], $cancelStatus),
             self::VERIFY => $verify
                 ? Http::response(['message' => 'Payment details', 'status' => 'success', 'data' => $verify])
-                : Http::response(['message' => 'Payment not paid yet', 'status' => 'failed', 'data' => null], 404),
+                : Http::response(['message' => 'Payment not found', 'status' => 'error'], 404),
         ]);
     }
 
     private function chapaResult(Payment $payment, string $status): array
     {
         return [
-            'tx_ref' => $payment->tx_ref,
-            'amount' => $payment->amount.'.00',
+            'merchant_reference' => $payment->tx_ref,
+            'amount' => $payment->amount * 100,
             'currency' => 'ETB',
             'status' => $status,
-            'reference' => 'APtest123',
-            'method' => 'telebirr',
-            'mode' => 'test',
+            'chapa_reference' => 'APtest123',
+            'payment_method' => 'telebirr',
         ];
     }
 }

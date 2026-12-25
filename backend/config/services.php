@@ -39,15 +39,11 @@ return [
     // The key lives in .env and is never committed.
     'chapa' => [
         'secret_key' => env('CHAPA_SECRET_KEY'),
-        'base_url' => env('CHAPA_BASE_URL', 'https://api.chapa.co/v1'),
+        'base_url' => env('CHAPA_BASE_URL', 'https://api.chapa.global/v2'),
 
-        // Where Chapa tells the API that a payment finished. It must be a public
-        // address, so it stays empty on a laptop and the return page checks instead.
-        'callback_url' => env('CHAPA_CALLBACK_URL'),
-
-        // Reloop's share of every online payment, in percent. Chapa splits it off
-        // and sends the rest straight to the seller.
-        'commission_percent' => (float) env('CHAPA_COMMISSION_PERCENT', 1),
+        // Reloop's share of every online payment. Chapa only takes whole percents.
+        // The rest goes straight to the seller.
+        'commission_percent' => (int) env('CHAPA_COMMISSION_PERCENT', 1),
 
         // Unpaid checkouts give their items back after this many minutes.
         'expires_after_minutes' => (int) env('CHAPA_EXPIRES_AFTER_MINUTES', 30),

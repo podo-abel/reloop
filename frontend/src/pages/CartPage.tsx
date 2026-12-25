@@ -210,9 +210,14 @@ export default function CartPage() {
 
                 {/* Checkout for this seller only. */}
                 <div className="px-space-md py-space-md bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-                  <p className="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
-                    {group.seller.accepts_online_payment ? t('cart.onlineNote') : t('cart.inPersonOnly')}
-                  </p>
+                  <div className="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
+                    <p>{group.seller.accepts_online_payment ? t('cart.onlineNote') : t('cart.inPersonOnly')}</p>
+
+                    {/* Chapa adds its fee on its own page, so tell the buyer before they go there. */}
+                    {group.seller.accepts_online_payment && (
+                      <p className="mt-space-xs text-on-surface">{t('cart.feeNote')}</p>
+                    )}
+                  </div>
 
                   <div className="flex flex-wrap gap-space-sm">
                     <button

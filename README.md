@@ -157,7 +157,7 @@ reloop/
 - [x] Continue with Google
 - [x] Moderator approve, reject and request changes
 - [x] Chat between buyers and sellers, with photos
-- [x] Checkout and orders (pay in person, or online with Chapa: waiting for a working test key)
+- [x] Checkout and orders (pay in person, or online with Chapa, working in test mode)
 - [x] Report a listing, and the worker Reports page
 - [ ] Seller ratings
 - [ ] "Mark as sold to this buyer" from the chat

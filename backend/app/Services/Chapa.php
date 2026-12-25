@@ -8,14 +8,18 @@ use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
-// Talks to Chapa's API. Docs: https://developer.chapa.co
+// Talks to Chapa's API, version 2. Docs: https://docs.chapa.global/docs/v2
+// Chapa counts money in cents, so 100 Birr is 10000.
 class Chapa
 {
     // Starts a payment and returns the Chapa page where the buyer pays.
     public function initialize(array $payload): string
     {
         try {
-            $response = $this->client()->post('/transaction/initialize', $payload);
+            // The key stops Chapa from making the same payment twice.
+            $response = $this->client()
+                ->withHeaders(['Idempotency-Key' => $payload['merchant_reference']])
+                ->post('/payments/hosted', $payload);
         } catch (ConnectionException $exception) {
             throw new ChapaException('Could not reach Chapa.', previous: $exception);
         }
@@ -25,7 +29,7 @@ class Chapa
         if ($response->failed() || $response->json('status') !== 'success' || ! $checkoutUrl) {
             // The reason goes to the log only. It can contain technical details.
             Log::warning('Chapa refused a payment', [
-                'tx_ref' => $payload['tx_ref'] ?? null,
+                'tx_ref' => $payload['merchant_reference'],
                 'status' => $response->status(),
                 'message' => $response->json('message'),
             ]);
@@ -36,12 +40,11 @@ class Chapa
         return $checkoutUrl;
     }
 
-    // Asks Chapa what happened to a payment. Returns null when Chapa
-    // does not know it yet, which means the buyer has not paid.
+    // Asks Chapa what happened to a payment. Returns null when Chapa does not know it.
     public function verify(string $txRef): ?array
     {
         try {
-            $response = $this->client()->get('/transaction/verify/'.rawurlencode($txRef));
+            $response = $this->client()->get('/payments/'.rawurlencode($txRef).'/verify');
         } catch (ConnectionException $exception) {
             throw new ChapaException('Could not reach Chapa.', previous: $exception);
         }
@@ -57,11 +60,25 @@ class Chapa
         return $response->json('data');
     }
 
+    // Closes the payment page, so the buyer can no longer pay there.
+    public function cancel(string $txRef): void
+    {
+        try {
+            $response = $this->client()->put('/payments/'.rawurlencode($txRef).'/cancel');
+        } catch (ConnectionException $exception) {
+            throw new ChapaException('Could not reach Chapa.', previous: $exception);
+        }
+
+        if ($response->failed()) {
+            throw new ChapaException('Chapa could not cancel the payment (HTTP '.$response->status().').');
+        }
+    }
+
     // Banks and mobile wallets a seller can be paid into.
     public function banks(): array
     {
         try {
-            $response = $this->client()->get('/banks');
+            $response = $this->client()->get('/payouts/banks', ['country' => 'ET']);
         } catch (ConnectionException $exception) {
             throw new ChapaException('Could not reach Chapa.', previous: $exception);
         }
@@ -71,7 +88,8 @@ class Chapa
         }
 
         return collect($response->json('data') ?? [])
-            ->map(fn ($bank) => ['id' => (string) $bank['id'], 'name' => $bank['name']])
+            ->where('is_active', true)
+            ->map(fn ($bank) => ['id' => $bank['bank_slug'], 'name' => $bank['bank_name']])
             ->sortBy('name')
             ->values()
             ->all();
@@ -82,12 +100,12 @@ class Chapa
     public function createSubaccount(array $payload): string
     {
         try {
-            $response = $this->client()->post('/subaccount', $payload);
+            $response = $this->client()->post('/subaccounts', $payload);
         } catch (ConnectionException $exception) {
             throw new ChapaException('Could not reach Chapa.', previous: $exception);
         }
 
-        $subaccountId = $response->json('data.subaccount_id');
+        $subaccountId = $response->json('data.subaccount_reference');
 
         if ($response->failed() || ! $subaccountId) {
             Log::warning('Chapa refused a subaccount', [

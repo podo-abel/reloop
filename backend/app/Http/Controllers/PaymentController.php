@@ -47,12 +47,11 @@ class PaymentController extends Controller
         ]);
     }
 
-    // Chapa calls this when a payment finishes (the callback_url, and also the
-    // webhook if it is set to the same address). Nothing in the request is trusted:
-    // it only tells us which payment to check, and we ask Chapa ourselves.
-    public function callback(Request $request, Checkout $checkout): JsonResponse
+    // Chapa's webhook: it calls this when a payment finishes. Nothing in the request
+    // is trusted: it only tells us which payment to check, and we ask Chapa ourselves.
+    public function webhook(Request $request, Checkout $checkout): JsonResponse
     {
-        $txRef = $request->input('trx_ref') ?? $request->input('tx_ref');
+        $txRef = $request->input('merchant_reference');
         $payment = is_string($txRef) ? Payment::where('tx_ref', $txRef)->first() : null;
 
         if ($payment) {
@@ -60,7 +59,7 @@ class PaymentController extends Controller
                 $checkout->settle($payment);
             } catch (ChapaException $exception) {
                 // Chapa sends it again later, and the return page and the scheduler also check.
-                Log::warning('Could not check a payment from the Chapa callback', ['tx_ref' => $txRef, 'reason' => $exception->getMessage()]);
+                Log::warning('Could not check a payment from the Chapa webhook', ['tx_ref' => $txRef, 'reason' => $exception->getMessage()]);
 
                 return response()->json(['received' => false], 503);
             }

@@ -39,7 +39,8 @@ class Checkout
             $amount = $this->total($lines, $listings);
 
             $payment = Payment::create([
-                'tx_ref' => 'RLP-'.Str::ulid(),
+                // Chapa allows at most 20 characters.
+                'tx_ref' => 'RLP-'.Str::upper(Str::random(16)),
                 'buyer_id' => $buyer->id,
                 'amount' => $amount,
                 'commission' => $this->commission($amount),
@@ -172,6 +173,12 @@ class Checkout
         $result = $this->chapa->verify($payment->tx_ref);
         $chapaStatus = $result['status'] ?? null;
 
+        // Close the page at Chapa before the items go back on sale. Otherwise
+        // the buyer could still pay there for something Reloop sold to someone else.
+        if ($giveUp && $chapaStatus === 'PENDING') {
+            $this->chapa->cancel($payment->tx_ref);
+        }
+
         return DB::transaction(function () use ($payment, $result, $chapaStatus, $giveUp) {
             // Another request may have settled it while we were waiting for Chapa.
             $payment = Payment::lockForUpdate()->findOrFail($payment->id);
@@ -180,21 +187,41 @@ class Checkout
                 return $payment;
             }
 
-            if ($chapaStatus === 'success' && $this->matches($payment, $result)) {
+            if ($chapaStatus === 'SUCCESS' && $this->matches($payment, $result)) {
                 $this->markPaid($payment, $result);
-            } elseif ($chapaStatus === 'success') {
+            } elseif ($chapaStatus === 'SUCCESS') {
                 // Paid, but not what we asked for. Someone needs to look at it.
                 Log::error('Chapa payment does not match the order', [
                     'tx_ref' => $payment->tx_ref,
-                    'expected' => $payment->amount.' '.$payment->currency,
-                    'received' => ($result['amount'] ?? '?').' '.($result['currency'] ?? '?'),
+                    'expected' => $this->cents($payment->amount).' cents '.$payment->currency,
+                    'received' => ($result['amount'] ?? '?').' cents '.($result['currency'] ?? '?'),
                 ]);
-            } elseif (in_array($chapaStatus, ['failed', 'cancelled', 'failed/cancelled'], true) || $giveUp) {
+            } elseif (in_array($chapaStatus, ['FAILED', 'CANCELLED', 'INCOMPLETE', 'BLOCKED'], true) || $giveUp) {
                 $this->markFailed($payment);
             }
 
             return $payment;
         });
+    }
+
+    // Checks the payments this buyer started but Reloop has not heard about yet,
+    // for example when they paid and closed the page before coming back.
+    public function settlePendingFor(User $buyer): void
+    {
+        $payments = Payment::where('buyer_id', $buyer->id)
+            ->where('status', PaymentStatus::Pending)
+            ->get();
+
+        foreach ($payments as $payment) {
+            try {
+                $this->settle($payment);
+            } catch (ChapaException $exception) {
+                // Chapa is down. The orders page still opens, and the scheduler checks again later.
+                Log::warning('Could not check a payment with Chapa', ['tx_ref' => $payment->tx_ref, 'reason' => $exception->getMessage()]);
+
+                return;
+            }
+        }
     }
 
     // Closes checkouts the buyer started but never paid for, so the items go back on sale.
@@ -222,17 +249,17 @@ class Checkout
 
     private function matches(Payment $payment, array $result): bool
     {
-        return ($result['tx_ref'] ?? null) === $payment->tx_ref
+        return ($result['merchant_reference'] ?? null) === $payment->tx_ref
             && strtoupper($result['currency'] ?? '') === $payment->currency
-            && (float) ($result['amount'] ?? 0) >= $payment->amount;
+            && (int) ($result['amount'] ?? 0) >= $this->cents($payment->amount);
     }
 
     private function markPaid(Payment $payment, array $result): void
     {
         $payment->status = PaymentStatus::Paid;
         $payment->paid_at = now();
-        $payment->chapa_reference = $result['reference'] ?? null;
-        $payment->payment_method = $result['method'] ?? $result['payment_method'] ?? null;
+        $payment->chapa_reference = $result['chapa_reference'] ?? null;
+        $payment->payment_method = $result['payment_method'] ?? null;
         $payment->save();
 
         $listingIds = [];
@@ -277,44 +304,53 @@ class Checkout
         }
     }
 
+    // Reloop keeps prices in whole Birr. Chapa wants cents.
+    private function cents(int $birr): int
+    {
+        return $birr * 100;
+    }
+
     private function chapaPayload(Payment $payment, User $buyer, User $seller): array
     {
         [$firstName, $lastName] = array_pad(explode(' ', trim($buyer->name), 2), 2, '');
 
-        $payload = [
-            'amount' => (string) $payment->amount,
-            'currency' => $payment->currency,
-            'tx_ref' => $payment->tx_ref,
+        $customer = [
             'first_name' => $firstName,
             'last_name' => $lastName,
-            // Chapa adds nothing to this address, so the reference goes in it.
-            'return_url' => config('app.frontend_url').'/checkout/return?tx_ref='.$payment->tx_ref,
-            // The money goes to the seller's subaccount. Chapa keeps Reloop's percentage.
-            'subaccounts' => [
-                'id' => $seller->chapa_subaccount_id,
+        ];
+
+        if ($buyer->email) {
+            $customer['email'] = $buyer->email;
+        }
+
+        // Chapa wants 251911234567. Reloop stores 0911234567 or +251911234567.
+        if ($buyer->phone) {
+            $customer['phone_number'] = preg_replace('/^(\+251|0)/', '251', $buyer->phone);
+        }
+
+        $payload = [
+            'amount' => $this->cents($payment->amount),
+            'currency' => $payment->currency,
+            'merchant_reference' => $payment->tx_ref,
+            'customer' => $customer,
+            // This is the seller's share, not Reloop's. Reloop keeps what is left.
+            'subaccounts' => [[
+                'subaccount_reference' => $seller->chapa_subaccount_id,
                 'split_type' => 'percentage',
-                'split_value' => config('services.chapa.commission_percent') / 100,
-            ],
-            // Chapa limits the title to a few characters and the description to plain letters.
+                'split_value' => 100 - config('services.chapa.commission_percent'),
+            ]],
             'customization' => [
                 'title' => 'Reloop',
                 'description' => 'Payment for Reloop order '.$payment->id,
             ],
         ];
 
-        if ($buyer->email) {
-            $payload['email'] = $buyer->email;
-        }
+        // Chapa refuses addresses without https, like http://localhost on a laptop.
+        // There the buyer opens My orders after paying, which also checks the payment.
+        $returnUrl = config('app.frontend_url').'/checkout/return?tx_ref='.$payment->tx_ref;
 
-        // Chapa wants 10 digits, like 0911234567. Reloop also stores +251911234567.
-        $phone = preg_replace('/^\+251/', '0', (string) $buyer->phone);
-
-        if (preg_match('/^0[79]\d{8}$/', $phone)) {
-            $payload['phone_number'] = $phone;
-        }
-
-        if ($callbackUrl = config('services.chapa.callback_url')) {
-            $payload['callback_url'] = $callbackUrl;
+        if (str_starts_with($returnUrl, 'https://')) {
+            $payload['return_url'] = $returnUrl;
         }
 
         return $payload;

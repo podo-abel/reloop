@@ -42,14 +42,18 @@ class PayoutController extends Controller
             $bank = collect($this->bankList($chapa))->firstWhere('id', $request->validated('bank_code'));
 
             $subaccountId = $chapa->createSubaccount([
-                'business_name' => $user->name,
-                'account_name' => $request->validated('account_name'),
-                'bank_code' => $request->validated('bank_code'),
-                'account_number' => $request->validated('account_number'),
+                'subaccount_name' => $user->name,
+                'account' => [
+                    'account_number' => $request->validated('account_number'),
+                    'account_name' => $request->validated('account_name'),
+                    'bank_slug' => $request->validated('bank_code'),
+                    'bank_name' => $bank['name'] ?? '',
+                ],
+                'currency' => 'ETB',
 
-                // Reloop's commission on every payment to this seller. The seller gets the rest.
+                // The seller's share of every payment. Reloop keeps the rest.
                 'split_type' => 'percentage',
-                'split_value' => config('services.chapa.commission_percent') / 100,
+                'split_value' => 100 - config('services.chapa.commission_percent'),
             ]);
         } catch (ChapaException) {
             abort(422, __('Chapa could not add this account. Check the bank and the account number.'));
