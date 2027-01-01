@@ -15,6 +15,7 @@ const groups = [
   { value: 'order', label: 'Orders' },
   { value: 'rating', label: 'Ratings' },
   { value: 'category', label: 'Categories' },
+  { value: 'system', label: 'System' },
 ]
 
 export default function AdminActivityPage() {

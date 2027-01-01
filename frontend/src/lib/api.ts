@@ -16,6 +16,17 @@ api.interceptors.request.use((config) => {
   return config
 })
 
+// Tells MaintenanceGate that the website is closed for now.
+export const MAINTENANCE_EVENT = 'reloop:maintenance'
+
+api.interceptors.response.use(undefined, (error) => {
+  if (axios.isAxiosError(error) && error.response?.status === 503 && error.response.data?.maintenance) {
+    window.dispatchEvent(new Event(MAINTENANCE_EVENT))
+  }
+
+  return Promise.reject(error)
+})
+
 // Laravel needs this cookie before any sign-in or sign-up request.
 export function getCsrfCookie() {
   return axios.get('/sanctum/csrf-cookie', { withCredentials: true })

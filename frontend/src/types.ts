@@ -103,7 +103,7 @@ export type ActivityEntry = {
   id: number
   action: string
   action_label: string
-  group: 'auth' | 'user' | 'listing' | 'report' | 'order' | 'rating' | 'category'
+  group: 'auth' | 'user' | 'listing' | 'report' | 'order' | 'rating' | 'category' | 'system'
   description: string
   user: { id: number; name: string; role: Role } | null
   properties: Record<string, string> | null

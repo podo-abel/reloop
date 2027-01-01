@@ -532,5 +532,11 @@
       "dismissed": "Dismissed by {{name}} on {{date}}",
       "resolved": "Listing taken down by {{name}} on {{date}}"
     }
+  },
+  "maintenance": {
+    "title": "We will be back soon",
+    "text": "Reloop is closed for a short time while we work on it. Your account and your items are safe.",
+    "retry": "Try again",
+    "staff": "Staff sign in"
   }
 }

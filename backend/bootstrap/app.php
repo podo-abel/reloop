@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CheckMaintenance;
 use App\Http\Middleware\EnsurePasswordIsChanged;
 use App\Http\Middleware\EnsureUserHasPhone;
 use App\Http\Middleware\EnsureUserHasRole;
@@ -22,7 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
 
         // Answer every API request in the language the visitor chose.
-        $middleware->api(prepend: [SetLocale::class]);
+        // During maintenance, only staff get past the second one.
+        $middleware->api(prepend: [SetLocale::class], append: [CheckMaintenance::class]);
 
         $middleware->alias([
             'role' => EnsureUserHasRole::class,

@@ -7,4 +7,5 @@ export const adminNav = [
   { label: 'Orders', to: '/admin/orders', icon: 'receipt_long' },
   { label: 'Categories', to: '/admin/categories', icon: 'category' },
   { label: 'Activity log', to: '/admin/activity', icon: 'history' },
+  { label: 'System', to: '/admin/system', icon: 'settings' },
 ]

@@ -39,6 +39,11 @@ enum ActivityAction: string
     case RatingUpdated = 'rating.updated';
     case RatingReplied = 'rating.replied';
 
+    case MaintenanceOn = 'system.maintenance_on';
+    case MaintenanceOff = 'system.maintenance_off';
+    case CacheCleared = 'system.cache_cleared';
+    case BackupDownloaded = 'system.backup_downloaded';
+
     // Groups used by the filter on the admin Activity page.
     public function group(): string
     {
@@ -66,6 +71,10 @@ enum ActivityAction: string
             self::ListingRejected => 'Listing rejected',
             self::ListingChangesRequested => 'Changes requested',
             self::ListingRemoved => 'Removed by an admin',
+            self::MaintenanceOn => 'Maintenance on',
+            self::MaintenanceOff => 'Maintenance off',
+            self::CacheCleared => 'Cache cleared',
+            self::BackupDownloaded => 'Backup downloaded',
             self::ReportCreated => 'Listing reported',
             self::ReportDismissed => 'Report dismissed',
             self::ReportListingRemoved => 'Taken down after a report',

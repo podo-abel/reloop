@@ -188,6 +188,15 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
   - The charts are our own small component (`ColumnChart.tsx`), with no chart library. All numbers are also in a table under the charts.
   - API: `GET /api/admin/statistics?period=30d` or `12m`. `AdminStatisticsTest`: 5 tests. **209 tests pass** in total.
 
+### Admin system (Week 4)
+- **Built 2027-01-01.** The **System** page (`/admin/system`) has the four maintenance jobs. Each one is saved in the activity log, with a **System** filter.
+  - **Maintenance mode:** visitors and customers see a "back soon" page in all three languages. Staff can still sign in and work, and Chapa can still tell us about payments. It is a row in `settings`, not Laravel's own `down` command, because that one locks staff out too.
+  - **Database backup:** downloads one `.sql` file made with `mysqldump`. The admin types their password again, because the file has everyone's data. The copy on the server is deleted after the download. Sign-in sessions, reset links and the cache are left out, and **photos are not in it**.
+  - **Clear cache.**
+  - **Error log:** the newest 50 errors and warnings from Laravel's log file. Database queries are cut out, because they can have personal data in them.
+  - To restore a backup: make an empty database, then run `mysql name_of_database < the_file.sql`. Tested on 2027-01-01.
+  - API: `GET /api/admin/system`, `PUT /api/admin/system/maintenance`, `POST /api/admin/system/clear-cache`, `POST /api/admin/system/backup`. `AdminSystemTest`: 9 tests. **218 tests pass** in total. The Amharic and Afaan Oromo texts are drafts.
+
 ### Light and dark mode
 - **Built 2026-11-27.** A sun / moon button in the top bar (and in the dashboard side menu) switches between light and dark mode.
 - The first visit follows the computer's or phone's setting. After a click, the choice is saved in the browser.
@@ -375,4 +384,4 @@ Looked at on 2026-11-20. eBay blocks the browser pane, so the user will look at 
 - Done (2026-12-03): **Smarter search.** Each word is matched on its own across title, description, city, area and category names (with the parent category), and a plural "s" is ignored.
 1. **Week 2:** product details page, posting a listing (with the new `negotiable` field and photo upload), seller "My listings", worker approve / reject / request changes. (Favorites were built early, see below.)
 2. **Week 3:** chat (simple version), "Mark as sold to this buyer" with final price and undo, add to cart and checkout, server check that staff can't buy or sell, staff must change their starting password.
-3. **Week 4:** reports (**done 2026-12-23**), seller ratings (**done 2027-01-01**), the remaining admin pages (categories, products, orders and statistics (**done 2027-01-01**), and the System page for maintenance).
+3. **Week 4:** reports (**done 2026-12-23**), seller ratings (**done 2027-01-01**), the remaining admin pages (categories, products, orders, statistics and the System page, all **done 2027-01-01**).

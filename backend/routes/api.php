@@ -139,5 +139,11 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::delete('/categories/{category}', [Admin\CategoryController::class, 'destroy']);
 
         Route::get('/activity', [Admin\ActivityController::class, 'index']);
+
+        // Maintenance work. Backups are limited, because each try checks a password.
+        Route::get('/system', [Admin\SystemController::class, 'show']);
+        Route::put('/system/maintenance', [Admin\SystemController::class, 'maintenance']);
+        Route::post('/system/clear-cache', [Admin\SystemController::class, 'clearCache']);
+        Route::post('/system/backup', [Admin\SystemController::class, 'backup'])->middleware('throttle:6,1');
     });
 });

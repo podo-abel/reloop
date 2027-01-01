@@ -532,5 +532,11 @@
       "dismissed": "{{name}} {{date}} dhiise",
       "resolved": "{{name}} {{date}} meeshaa haqe"
     }
+  },
+  "maintenance": {
+    "title": "Dhiyootti ni deebina",
+    "text": "Reloop irratti hojjechaa waan jirruuf yeroo gabaabaaf cufameera. Herregni fi meeshaaleen keessan nagaa dha.",
+    "retry": "Irra deebi'ii yaali",
+    "staff": "Seensa hojjettootaa"
   }
 }
