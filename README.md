@@ -123,6 +123,28 @@ The seeder creates demo accounts on local machines only. They all use the passwo
 
 You can also sign in with a phone number, for example `+251911000004`.
 
+### Sending emails with Gmail
+
+"Forgot password" sends an email. Until this is set up, the email is only written to `backend/storage/logs/laravel.log`.
+
+1. Use a Gmail account made for Reloop, not a personal one. People see its address.
+2. Turn on 2-Step Verification for it in the Google account settings.
+3. Make an app password at https://myaccount.google.com/apppasswords. Gmail does not accept the normal password here.
+4. Change these lines in `backend/.env`. Write the app password without spaces:
+
+```
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=your-address@gmail.com
+MAIL_PASSWORD=your-app-password
+MAIL_FROM_ADDRESS=your-address@gmail.com
+```
+
+5. Restart `php artisan serve`.
+
+Never commit `.env`. The app password lets anyone send emails as this account.
+
 ## Running the tests
 
 ```bash
@@ -163,5 +185,6 @@ reloop/
 - [x] "Mark as sold to this buyer" from the chat, with the final price and undo
 - [x] Staff must change their starting password
 - [x] Forgot password (by email)
+- [x] Admin and worker pages on phones
 - [x] Admin Categories, Products, Orders and Statistics pages
 - [x] Admin System page (maintenance mode, backup, cache, error log)

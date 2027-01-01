@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import DashboardLayout from '../components/DashboardLayout'
 import PageHeader from '../components/PageHeader'
 import Pager from '../components/Pager'
+import WideTable from '../components/WideTable'
 import { adminNav } from '../components/adminNav'
 import { listingStatusLabels } from '../lib/adminLabels'
 import { api, errorMessage } from '../lib/api'
@@ -68,7 +69,7 @@ export default function AdminProductsPage() {
           }}
           placeholder="Search title or seller"
           aria-label="Search title or seller"
-          className={`${fieldClass} w-72`}
+          className={`${fieldClass} w-full sm:w-72`}
         />
 
         <select
@@ -111,58 +112,60 @@ export default function AdminProductsPage() {
 
       {result && (
         <div className="bg-surface-container-lowest border border-surface-variant rounded overflow-hidden">
-          <table className="w-full text-left">
-            <thead className="border-b border-surface-variant">
-              <tr className="font-label-caps text-label-caps text-outline uppercase">
-                <th className="px-space-md py-space-sm font-semibold">Product</th>
-                <th className="px-space-md py-space-sm font-semibold">Seller</th>
-                <th className="px-space-md py-space-sm font-semibold text-right">Price (ETB)</th>
-                <th className="px-space-md py-space-sm font-semibold text-right">Left</th>
-                <th className="px-space-md py-space-sm font-semibold">Status</th>
-              </tr>
-            </thead>
-            <tbody className="font-body-sm text-body-sm text-on-surface">
-              {result.data.length === 0 && (
-                <tr>
-                  <td colSpan={5} className="px-space-md py-space-lg text-center text-on-surface-variant">
-                    No products match these filters.
-                  </td>
+          <WideTable>
+            <table className="w-full min-w-[720px] text-left">
+              <thead className="border-b border-surface-variant">
+                <tr className="font-label-caps text-label-caps text-outline uppercase">
+                  <th className="px-space-md py-space-sm font-semibold">Product</th>
+                  <th className="px-space-md py-space-sm font-semibold">Seller</th>
+                  <th className="px-space-md py-space-sm font-semibold text-right">Price (ETB)</th>
+                  <th className="px-space-md py-space-sm font-semibold text-right">Left</th>
+                  <th className="px-space-md py-space-sm font-semibold">Status</th>
                 </tr>
-              )}
-              {result.data.map((listing) => (
-                <tr key={listing.id} className="border-b border-surface-variant last:border-b-0">
-                  <td className="px-space-md py-space-sm">
-                    <div className="flex items-center gap-space-sm">
-                      <div className="w-10 h-10 shrink-0 rounded overflow-hidden bg-surface-container-low flex items-center justify-center">
-                        {listing.cover_image_url ? (
-                          <img src={listing.cover_image_url} alt="" className="w-full h-full object-cover" />
-                        ) : (
-                          <span className="material-symbols-outlined text-outline text-[20px]">image</span>
-                        )}
+              </thead>
+              <tbody className="font-body-sm text-body-sm text-on-surface">
+                {result.data.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="px-space-md py-space-lg text-center text-on-surface-variant">
+                      No products match these filters.
+                    </td>
+                  </tr>
+                )}
+                {result.data.map((listing) => (
+                  <tr key={listing.id} className="border-b border-surface-variant last:border-b-0">
+                    <td className="px-space-md py-space-sm">
+                      <div className="flex items-center gap-space-sm">
+                        <div className="w-10 h-10 shrink-0 rounded overflow-hidden bg-surface-container-low flex items-center justify-center">
+                          {listing.cover_image_url ? (
+                            <img src={listing.cover_image_url} alt="" className="w-full h-full object-cover" />
+                          ) : (
+                            <span className="material-symbols-outlined text-outline text-[20px]">image</span>
+                          )}
+                        </div>
+                        <div>
+                          <Link to={`/admin/products/${listing.id}`} className="font-medium underline-offset-4 hover:underline">
+                            {listing.title}
+                          </Link>
+                          <span className="block text-on-surface-variant">{listing.category?.name}</span>
+                        </div>
                       </div>
-                      <div>
-                        <Link to={`/admin/products/${listing.id}`} className="font-medium underline-offset-4 hover:underline">
-                          {listing.title}
-                        </Link>
-                        <span className="block text-on-surface-variant">{listing.category?.name}</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-space-md py-space-sm text-on-surface-variant">{listing.seller?.name}</td>
-                  <td className="px-space-md py-space-sm text-right whitespace-nowrap">{formatPrice(listing.price)}</td>
-                  <td className="px-space-md py-space-sm text-right">{listing.quantity}</td>
-                  <td className="px-space-md py-space-sm">
-                    {listingStatusLabels[listing.status]}
-                    {!!listing.open_reports_count && (
-                      <span className="block text-error">
-                        {listing.open_reports_count} open {listing.open_reports_count === 1 ? 'report' : 'reports'}
-                      </span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                    </td>
+                    <td className="px-space-md py-space-sm text-on-surface-variant">{listing.seller?.name}</td>
+                    <td className="px-space-md py-space-sm text-right whitespace-nowrap">{formatPrice(listing.price)}</td>
+                    <td className="px-space-md py-space-sm text-right">{listing.quantity}</td>
+                    <td className="px-space-md py-space-sm">
+                      {listingStatusLabels[listing.status]}
+                      {!!listing.open_reports_count && (
+                        <span className="block text-error">
+                          {listing.open_reports_count} open {listing.open_reports_count === 1 ? 'report' : 'reports'}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </WideTable>
 
           <Pager page={page} lastPage={result.meta.last_page} onChange={setPage} />
         </div>

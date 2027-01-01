@@ -5,6 +5,7 @@ import Modal from '../components/Modal'
 import PageHeader from '../components/PageHeader'
 import Pager from '../components/Pager'
 import RatingText from '../components/RatingText'
+import WideTable from '../components/WideTable'
 import { adminNav } from '../components/adminNav'
 import { orderStatusLabels } from '../lib/adminLabels'
 import { api, errorMessage } from '../lib/api'
@@ -71,7 +72,7 @@ export default function AdminOrdersPage() {
           }}
           placeholder="Search number, person or item"
           aria-label="Search number, person or item"
-          className={`${fieldClass} w-72`}
+          className={`${fieldClass} w-full sm:w-72`}
         />
 
         <select
@@ -111,48 +112,50 @@ export default function AdminOrdersPage() {
 
       {result && (
         <div className="bg-surface-container-lowest border border-surface-variant rounded overflow-hidden">
-          <table className="w-full text-left">
-            <thead className="border-b border-surface-variant">
-              <tr className="font-label-caps text-label-caps text-outline uppercase">
-                <th className="px-space-md py-space-sm font-semibold">Order</th>
-                <th className="px-space-md py-space-sm font-semibold">Buyer</th>
-                <th className="px-space-md py-space-sm font-semibold">Seller</th>
-                <th className="px-space-md py-space-sm font-semibold text-right">Total (ETB)</th>
-                <th className="px-space-md py-space-sm font-semibold">Payment</th>
-                <th className="px-space-md py-space-sm font-semibold">Status</th>
-              </tr>
-            </thead>
-            <tbody className="font-body-sm text-body-sm text-on-surface">
-              {result.data.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="px-space-md py-space-lg text-center text-on-surface-variant">
-                    No orders match these filters.
-                  </td>
+          <WideTable>
+            <table className="w-full min-w-[720px] text-left">
+              <thead className="border-b border-surface-variant">
+                <tr className="font-label-caps text-label-caps text-outline uppercase">
+                  <th className="px-space-md py-space-sm font-semibold">Order</th>
+                  <th className="px-space-md py-space-sm font-semibold">Buyer</th>
+                  <th className="px-space-md py-space-sm font-semibold">Seller</th>
+                  <th className="px-space-md py-space-sm font-semibold text-right">Total (ETB)</th>
+                  <th className="px-space-md py-space-sm font-semibold">Payment</th>
+                  <th className="px-space-md py-space-sm font-semibold">Status</th>
                 </tr>
-              )}
-              {result.data.map((order) => (
-                <tr key={order.id} className="border-b border-surface-variant last:border-b-0">
-                  <td className="px-space-md py-space-sm whitespace-nowrap">
-                    <button
-                      type="button"
-                      onClick={() => setOpened(order)}
-                      className="font-medium underline-offset-4 hover:underline"
-                    >
-                      {order.order_number}
-                    </button>
-                    <span className="block text-on-surface-variant">{formatDate(order.created_at)}</span>
-                  </td>
-                  <td className="px-space-md py-space-sm">{order.buyer.name}</td>
-                  <td className="px-space-md py-space-sm">{order.seller.name}</td>
-                  <td className="px-space-md py-space-sm text-right whitespace-nowrap">{formatPrice(order.total)}</td>
-                  <td className="px-space-md py-space-sm text-on-surface-variant">{paymentLabel(order)}</td>
-                  <td className={`px-space-md py-space-sm ${order.status === 'cancelled' ? 'text-error' : ''}`}>
-                    {orderStatusLabels[order.status] ?? order.status}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="font-body-sm text-body-sm text-on-surface">
+                {result.data.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="px-space-md py-space-lg text-center text-on-surface-variant">
+                      No orders match these filters.
+                    </td>
+                  </tr>
+                )}
+                {result.data.map((order) => (
+                  <tr key={order.id} className="border-b border-surface-variant last:border-b-0">
+                    <td className="px-space-md py-space-sm whitespace-nowrap">
+                      <button
+                        type="button"
+                        onClick={() => setOpened(order)}
+                        className="font-medium underline-offset-4 hover:underline"
+                      >
+                        {order.order_number}
+                      </button>
+                      <span className="block text-on-surface-variant">{formatDate(order.created_at)}</span>
+                    </td>
+                    <td className="px-space-md py-space-sm">{order.buyer.name}</td>
+                    <td className="px-space-md py-space-sm">{order.seller.name}</td>
+                    <td className="px-space-md py-space-sm text-right whitespace-nowrap">{formatPrice(order.total)}</td>
+                    <td className="px-space-md py-space-sm text-on-surface-variant">{paymentLabel(order)}</td>
+                    <td className={`px-space-md py-space-sm ${order.status === 'cancelled' ? 'text-error' : ''}`}>
+                      {orderStatusLabels[order.status] ?? order.status}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </WideTable>
 
           <Pager page={page} lastPage={result.meta.last_page} onChange={setPage} />
         </div>

@@ -4,6 +4,7 @@ import ActivityList from '../components/ActivityList'
 import DashboardLayout from '../components/DashboardLayout'
 import PageHeader from '../components/PageHeader'
 import StatCard from '../components/StatCard'
+import WideTable from '../components/WideTable'
 import { adminNav } from '../components/adminNav'
 import { api, errorMessage } from '../lib/api'
 import { formatDate } from '../lib/format'
@@ -84,36 +85,38 @@ export default function AdminOverviewPage() {
           </div>
 
           <div className="bg-surface-container-lowest border border-surface-variant rounded overflow-hidden">
-            <table className="w-full text-left">
-              <thead className="border-b border-surface-variant">
-                <tr className="font-label-caps text-label-caps text-outline uppercase">
-                  <th className="px-space-md py-space-sm font-semibold">Name</th>
-                  <th className="px-space-md py-space-sm font-semibold">Email</th>
-                  <th className="px-space-md py-space-sm font-semibold">Role</th>
-                  <th className="px-space-md py-space-sm font-semibold">Status</th>
-                  <th className="px-space-md py-space-sm font-semibold">Joined</th>
-                </tr>
-              </thead>
-              <tbody className="font-body-sm text-body-sm text-on-surface">
-                {overview.recent_users.map((person) => (
-                  <tr key={person.id} className="border-b border-surface-variant last:border-b-0">
-                    <td className="px-space-md py-space-sm font-medium">{person.name}</td>
-                    <td className="px-space-md py-space-sm text-on-surface-variant">{person.email}</td>
-                    <td className="px-space-md py-space-sm">{roleLabels[person.role]}</td>
-                    <td className="px-space-md py-space-sm">
-                      <span
-                        className={`font-label-caps text-label-caps uppercase ${
-                          person.status === 'active' ? 'text-primary-container' : 'text-error'
-                        }`}
-                      >
-                        {person.status}
-                      </span>
-                    </td>
-                    <td className="px-space-md py-space-sm text-on-surface-variant">{formatDate(person.created_at)}</td>
+            <WideTable>
+              <table className="w-full min-w-[720px] text-left">
+                <thead className="border-b border-surface-variant">
+                  <tr className="font-label-caps text-label-caps text-outline uppercase">
+                    <th className="px-space-md py-space-sm font-semibold">Name</th>
+                    <th className="px-space-md py-space-sm font-semibold">Email</th>
+                    <th className="px-space-md py-space-sm font-semibold">Role</th>
+                    <th className="px-space-md py-space-sm font-semibold">Status</th>
+                    <th className="px-space-md py-space-sm font-semibold">Joined</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="font-body-sm text-body-sm text-on-surface">
+                  {overview.recent_users.map((person) => (
+                    <tr key={person.id} className="border-b border-surface-variant last:border-b-0">
+                      <td className="px-space-md py-space-sm font-medium">{person.name}</td>
+                      <td className="px-space-md py-space-sm text-on-surface-variant">{person.email}</td>
+                      <td className="px-space-md py-space-sm">{roleLabels[person.role]}</td>
+                      <td className="px-space-md py-space-sm">
+                        <span
+                          className={`font-label-caps text-label-caps uppercase ${
+                            person.status === 'active' ? 'text-primary-container' : 'text-error'
+                          }`}
+                        >
+                          {person.status}
+                        </span>
+                      </td>
+                      <td className="px-space-md py-space-sm text-on-surface-variant">{formatDate(person.created_at)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </WideTable>
           </div>
         </>
       )}

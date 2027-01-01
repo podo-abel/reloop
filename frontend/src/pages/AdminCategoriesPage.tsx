@@ -104,13 +104,14 @@ export default function AdminCategoriesPage() {
   }
 
   // One line of the list, for a main category or a subcategory.
+  // On phones the buttons go under the name.
   function renderRow(category: AdminCategory, index: number, group: AdminCategory[]) {
     const isMain = category.parent_id === null
     const isEmpty = category.listings_count === 0 && !category.children?.length
 
     return (
-      <div className={`flex items-center gap-space-md px-space-md py-space-sm ${isMain ? 'bg-surface-container-low' : 'pl-space-xl'}`}>
-        <div className="flex-1 min-w-0">
+      <div className={`flex flex-wrap sm:flex-nowrap items-center gap-x-space-md px-space-md py-space-sm ${isMain ? 'bg-surface-container-low' : 'pl-space-lg sm:pl-space-xl'}`}>
+        <div className="w-full sm:w-auto sm:flex-1 min-w-0">
           <span className={`font-body-md text-body-md text-on-surface ${isMain ? 'font-semibold' : ''}`}>{category.name}</span>
           <span className="block font-body-sm text-body-sm text-on-surface-variant">
             {category.name_am ?? 'No Amharic name'}, {category.name_om ?? 'no Afaan Oromo name'}
@@ -123,7 +124,7 @@ export default function AdminCategoriesPage() {
           </span>
         )}
 
-        <div className="flex items-center gap-space-xs">
+        <div className="flex items-center gap-space-xs ml-auto">
           <IconButton icon="arrow_upward" label={`Move ${category.name} up`} disabled={busy || index === 0} onClick={() => handleMove(category, 'up')} />
           <IconButton icon="arrow_downward" label={`Move ${category.name} down`} disabled={busy || index === group.length - 1} onClick={() => handleMove(category, 'down')} />
           <IconButton icon="edit" label={`Edit ${category.name}`} disabled={busy} onClick={() => openForm({ category })} />
@@ -140,7 +141,7 @@ export default function AdminCategoriesPage() {
 
   return (
     <DashboardLayout area="Administration" nav={adminNav}>
-      <div className="flex items-start justify-between gap-space-md">
+      <div className="flex flex-col items-start sm:flex-row sm:justify-between sm:gap-space-md mb-space-lg sm:mb-0">
         <PageHeader
           eyebrow="Admin dashboard"
           title="Categories"
@@ -179,7 +180,7 @@ export default function AdminCategoriesPage() {
               </div>
             ))}
 
-            <div className="border-t border-surface-variant px-space-md py-space-sm pl-space-xl">
+            <div className="border-t border-surface-variant px-space-md py-space-sm pl-space-lg sm:pl-space-xl">
               <button
                 type="button"
                 onClick={() => openForm({ parent: main })}

@@ -1,3 +1,4 @@
+import WideTable from './WideTable'
 import type { ActivityEntry } from '../types'
 
 // Colors by kind of activity: sign-ins and reports are neutral, account changes are gold,
@@ -40,54 +41,56 @@ export default function ActivityList({ entries, showIp = false }: { entries: Act
 
   return (
     <div className="bg-surface-container-lowest border border-surface-variant rounded overflow-hidden">
-      <table className="w-full text-left">
-        <thead className="border-b border-surface-variant">
-          <tr className="font-label-caps text-label-caps text-outline uppercase">
-            <th className="px-space-md py-space-sm font-semibold w-36">When</th>
-            <th className="px-space-md py-space-sm font-semibold w-44">Type</th>
-            <th className="px-space-md py-space-sm font-semibold">What happened</th>
-            <th className="px-space-md py-space-sm font-semibold w-40">Who</th>
-            {showIp && <th className="px-space-md py-space-sm font-semibold w-32">IP address</th>}
-          </tr>
-        </thead>
-        <tbody className="font-body-sm text-body-sm text-on-surface">
-          {entries.map((entry) => (
-            <tr key={entry.id} className="border-b border-surface-variant last:border-b-0 align-top">
-              <td className="px-space-md py-space-sm text-on-surface-variant whitespace-nowrap">
-                {formatTime(entry.created_at)}
-              </td>
-              <td className="px-space-md py-space-sm">
-                <span
-                  className={`inline-block border rounded px-space-sm py-0.5 font-label-caps text-label-caps uppercase ${badgeClass(entry)}`}
-                >
-                  {entry.action_label}
-                </span>
-              </td>
-              <td className="px-space-md py-space-sm">
-                {entry.description}
-                {entry.properties?.reason && (
-                  <p className="text-on-surface-variant mt-0.5">Reason: {entry.properties.reason}</p>
-                )}
-              </td>
-              <td className="px-space-md py-space-sm text-on-surface-variant">
-                {entry.user ? (
-                  <>
-                    {entry.user.name}
-                    <span className="block font-label-caps text-label-caps text-outline uppercase">
-                      {entry.user.role}
-                    </span>
-                  </>
-                ) : (
-                  'Unknown visitor'
-                )}
-              </td>
-              {showIp && (
-                <td className="px-space-md py-space-sm text-on-surface-variant">{entry.ip_address ?? 'n/a'}</td>
-              )}
+      <WideTable>
+        <table className="w-full min-w-[720px] text-left">
+          <thead className="border-b border-surface-variant">
+            <tr className="font-label-caps text-label-caps text-outline uppercase">
+              <th className="px-space-md py-space-sm font-semibold w-36">When</th>
+              <th className="px-space-md py-space-sm font-semibold w-44">Type</th>
+              <th className="px-space-md py-space-sm font-semibold">What happened</th>
+              <th className="px-space-md py-space-sm font-semibold w-40">Who</th>
+              {showIp && <th className="px-space-md py-space-sm font-semibold w-32">IP address</th>}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="font-body-sm text-body-sm text-on-surface">
+            {entries.map((entry) => (
+              <tr key={entry.id} className="border-b border-surface-variant last:border-b-0 align-top">
+                <td className="px-space-md py-space-sm text-on-surface-variant whitespace-nowrap">
+                  {formatTime(entry.created_at)}
+                </td>
+                <td className="px-space-md py-space-sm">
+                  <span
+                    className={`inline-block border rounded px-space-sm py-0.5 font-label-caps text-label-caps uppercase ${badgeClass(entry)}`}
+                  >
+                    {entry.action_label}
+                  </span>
+                </td>
+                <td className="px-space-md py-space-sm">
+                  {entry.description}
+                  {entry.properties?.reason && (
+                    <p className="text-on-surface-variant mt-0.5">Reason: {entry.properties.reason}</p>
+                  )}
+                </td>
+                <td className="px-space-md py-space-sm text-on-surface-variant">
+                  {entry.user ? (
+                    <>
+                      {entry.user.name}
+                      <span className="block font-label-caps text-label-caps text-outline uppercase">
+                        {entry.user.role}
+                      </span>
+                    </>
+                  ) : (
+                    'Unknown visitor'
+                  )}
+                </td>
+                {showIp && (
+                  <td className="px-space-md py-space-sm text-on-surface-variant">{entry.ip_address ?? 'n/a'}</td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </WideTable>
     </div>
   )
 }

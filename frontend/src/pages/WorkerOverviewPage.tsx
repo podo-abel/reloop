@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import DashboardLayout from '../components/DashboardLayout'
 import PageHeader from '../components/PageHeader'
 import StatCard from '../components/StatCard'
+import WideTable from '../components/WideTable'
 import { workerNav } from '../components/workerNav'
 import { api, errorMessage } from '../lib/api'
 import { formatDate, formatPrice } from '../lib/format'
@@ -75,54 +76,56 @@ export default function WorkerOverviewPage() {
             </div>
           ) : (
             <div className="bg-surface-container-lowest border border-surface-variant rounded overflow-hidden">
-              <table className="w-full text-left">
-                <thead className="border-b border-surface-variant">
-                  <tr className="font-label-caps text-label-caps text-outline uppercase">
-                    <th className="px-space-md py-space-sm font-semibold">Product</th>
-                    <th className="px-space-md py-space-sm font-semibold">Seller</th>
-                    <th className="px-space-md py-space-sm font-semibold">Category</th>
-                    <th className="px-space-md py-space-sm font-semibold text-right">Price</th>
-                    <th className="px-space-md py-space-sm font-semibold">Submitted</th>
-                    <th className="px-space-md py-space-sm" />
-                  </tr>
-                </thead>
-                <tbody className="font-body-sm text-body-sm text-on-surface">
-                  {overview.queue.map((listing) => (
-                    <tr
-                      key={listing.id}
-                      onClick={() => navigate(`/worker/listings/${listing.id}`)}
-                      className="border-b border-surface-variant last:border-b-0 cursor-pointer hover:bg-surface-container-low transition-colors"
-                    >
-                      <td className="px-space-md py-space-sm">
-                        <div className="flex items-center gap-space-sm">
-                          <div className="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center overflow-hidden shrink-0">
-                            {listing.cover_image_url ? (
-                              <img src={listing.cover_image_url} alt="" className="w-full h-full object-cover" />
-                            ) : (
-                              <span className="material-symbols-outlined text-outline text-[20px]">image</span>
-                            )}
-                          </div>
-                          <span className="font-medium">{listing.title}</span>
-                        </div>
-                      </td>
-                      <td className="px-space-md py-space-sm">{listing.seller?.name}</td>
-                      <td className="px-space-md py-space-sm">{listing.category?.name}</td>
-                      <td className="px-space-md py-space-sm text-right">{formatPrice(listing.price)} ETB</td>
-                      <td className="px-space-md py-space-sm text-on-surface-variant">
-                        {formatDate(listing.submitted_at)}
-                      </td>
-                      <td className="px-space-md py-space-sm text-right">
-                        <Link
-                          to={`/worker/listings/${listing.id}`}
-                          className="font-label-md text-label-md text-primary-container underline underline-offset-4"
-                        >
-                          Review
-                        </Link>
-                      </td>
+              <WideTable>
+                <table className="w-full min-w-[720px] text-left">
+                  <thead className="border-b border-surface-variant">
+                    <tr className="font-label-caps text-label-caps text-outline uppercase">
+                      <th className="px-space-md py-space-sm font-semibold">Product</th>
+                      <th className="px-space-md py-space-sm font-semibold">Seller</th>
+                      <th className="px-space-md py-space-sm font-semibold">Category</th>
+                      <th className="px-space-md py-space-sm font-semibold text-right">Price</th>
+                      <th className="px-space-md py-space-sm font-semibold">Submitted</th>
+                      <th className="px-space-md py-space-sm" />
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="font-body-sm text-body-sm text-on-surface">
+                    {overview.queue.map((listing) => (
+                      <tr
+                        key={listing.id}
+                        onClick={() => navigate(`/worker/listings/${listing.id}`)}
+                        className="border-b border-surface-variant last:border-b-0 cursor-pointer hover:bg-surface-container-low transition-colors"
+                      >
+                        <td className="px-space-md py-space-sm">
+                          <div className="flex items-center gap-space-sm">
+                            <div className="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center overflow-hidden shrink-0">
+                              {listing.cover_image_url ? (
+                                <img src={listing.cover_image_url} alt="" className="w-full h-full object-cover" />
+                              ) : (
+                                <span className="material-symbols-outlined text-outline text-[20px]">image</span>
+                              )}
+                            </div>
+                            <span className="font-medium">{listing.title}</span>
+                          </div>
+                        </td>
+                        <td className="px-space-md py-space-sm">{listing.seller?.name}</td>
+                        <td className="px-space-md py-space-sm">{listing.category?.name}</td>
+                        <td className="px-space-md py-space-sm text-right">{formatPrice(listing.price)} ETB</td>
+                        <td className="px-space-md py-space-sm text-on-surface-variant">
+                          {formatDate(listing.submitted_at)}
+                        </td>
+                        <td className="px-space-md py-space-sm text-right">
+                          <Link
+                            to={`/worker/listings/${listing.id}`}
+                            className="font-label-md text-label-md text-primary-container underline underline-offset-4"
+                          >
+                            Review
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </WideTable>
             </div>
           )}
         </>

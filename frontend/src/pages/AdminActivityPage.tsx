@@ -91,7 +91,7 @@ export default function AdminActivityPage() {
             setPage(1)
           }}
           placeholder="Search, for example a name"
-          className="ml-auto w-64 bg-surface-container-lowest border border-surface-variant rounded px-space-sm py-space-xs font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container"
+          className="w-full sm:w-64 sm:ml-auto bg-surface-container-lowest border border-surface-variant rounded px-space-sm py-space-xs font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container"
         />
       </div>
 

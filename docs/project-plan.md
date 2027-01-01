@@ -204,9 +204,14 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
   - After a reset, the account is signed out on every device. The reset is in the activity log.
   - It also works during maintenance, so an admin who forgot the password can still get in.
   - The email is in the language of the website. The Amharic and Afaan Oromo texts are drafts.
-  - **Before going live:** real emails need a mail service. Put its `MAIL_` settings in `backend/.env`. Until then (`MAIL_MAILER=log`) the email is only written to `backend/storage/logs/laravel.log`.
+  - **Decided 2027-01-01 (by the user):** emails are sent with **Gmail**. The setup steps are in `README.md`. A normal Gmail account can send about 500 emails a day, which is enough to start. Until it is set up (`MAIL_MAILER=log`) the email is only written to `backend/storage/logs/laravel.log`.
   - To find the newest link on your own computer, run this in `backend/`: `grep "^Choose a new password: http" storage/logs/laravel.log | tail -1`
   - API: `POST /api/forgot-password`, `POST /api/reset-password`. `PasswordResetTest`: 8 tests. **226 tests pass** in total.
+
+### Dashboards on phones
+- **Built 2027-01-01.** On phones and tablets, the admin and worker side menu is hidden, and a menu button at the top opens it. Computer screens look the same as before.
+- Wide tables scroll sideways inside their own box (`WideTable.tsx`), with a short hint on phones.
+- All 13 kinds of pages were checked at 390 and 360 pixels wide.
 
 ### Light and dark mode
 - **Built 2026-11-27.** A sun / moon button in the top bar (and in the dashboard side menu) switches between light and dark mode.

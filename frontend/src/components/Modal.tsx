@@ -29,7 +29,7 @@ export default function Modal({ title, onClose, children }: Props) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="w-full max-w-lg bg-surface-container-lowest border border-surface-variant rounded-lg"
+        className="w-full max-w-lg max-h-full overflow-y-auto bg-surface-container-lowest border border-surface-variant rounded-lg"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-center justify-between px-space-lg py-space-md border-b border-surface-variant">

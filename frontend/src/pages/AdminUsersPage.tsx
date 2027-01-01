@@ -4,6 +4,7 @@ import DashboardLayout from '../components/DashboardLayout'
 import FormField from '../components/FormField'
 import Modal from '../components/Modal'
 import PageHeader from '../components/PageHeader'
+import WideTable from '../components/WideTable'
 import { adminNav } from '../components/adminNav'
 import { useAuth } from '../auth/AuthContext'
 import { api, errorMessage, fieldErrors } from '../lib/api'
@@ -92,7 +93,7 @@ export default function AdminUsersPage() {
 
   return (
     <DashboardLayout area="Administration" nav={adminNav}>
-      <div className="flex items-start justify-between gap-space-md">
+      <div className="flex flex-col items-start sm:flex-row sm:justify-between sm:gap-space-md mb-space-lg sm:mb-0">
         <PageHeader eyebrow="Admin dashboard" title="Users" intro="Every account on Reloop. Add staff, and suspend or reactivate accounts." />
         <button
           type="button"
@@ -121,7 +122,7 @@ export default function AdminUsersPage() {
             setPage(1)
           }}
           placeholder="Search name, email or phone"
-          className={`${selectClass} w-72`}
+          className={`${selectClass} w-full sm:w-72`}
         />
         <select value={role} onChange={(event) => { setRole(event.target.value); setPage(1) }} className={selectClass}>
           <option value="">All roles</option>
@@ -141,64 +142,66 @@ export default function AdminUsersPage() {
 
       {result && (
         <div className="bg-surface-container-lowest border border-surface-variant rounded overflow-hidden">
-          <table className="w-full text-left">
-            <thead className="border-b border-surface-variant">
-              <tr className="font-label-caps text-label-caps text-outline uppercase">
-                <th className="px-space-md py-space-sm font-semibold">Name</th>
-                <th className="px-space-md py-space-sm font-semibold">Contact</th>
-                <th className="px-space-md py-space-sm font-semibold">Role</th>
-                <th className="px-space-md py-space-sm font-semibold">Status</th>
-                <th className="px-space-md py-space-sm font-semibold">Joined</th>
-                <th className="px-space-md py-space-sm font-semibold text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="font-body-sm text-body-sm text-on-surface">
-              {result.data.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="px-space-md py-space-lg text-center text-on-surface-variant">
-                    No users match these filters.
-                  </td>
+          <WideTable>
+            <table className="w-full min-w-[720px] text-left">
+              <thead className="border-b border-surface-variant">
+                <tr className="font-label-caps text-label-caps text-outline uppercase">
+                  <th className="px-space-md py-space-sm font-semibold">Name</th>
+                  <th className="px-space-md py-space-sm font-semibold">Contact</th>
+                  <th className="px-space-md py-space-sm font-semibold">Role</th>
+                  <th className="px-space-md py-space-sm font-semibold">Status</th>
+                  <th className="px-space-md py-space-sm font-semibold">Joined</th>
+                  <th className="px-space-md py-space-sm font-semibold text-right">Action</th>
                 </tr>
-              )}
-              {result.data.map((person) => (
-                <tr key={person.id} className="border-b border-surface-variant last:border-b-0">
-                  <td className="px-space-md py-space-sm font-medium">{person.name}</td>
-                  <td className="px-space-md py-space-sm text-on-surface-variant">
-                    {person.email}
-                    <span className="block">{person.phone}</span>
-                  </td>
-                  <td className="px-space-md py-space-sm">{roleLabels[person.role]}</td>
-                  <td className="px-space-md py-space-sm">
-                    <span
-                      className={`font-label-caps text-label-caps uppercase ${
-                        person.status === 'active' ? 'text-primary-container' : 'text-error'
-                      }`}
-                    >
-                      {person.status}
-                    </span>
-                  </td>
-                  <td className="px-space-md py-space-sm text-on-surface-variant">{formatDate(person.created_at)}</td>
-                  <td className="px-space-md py-space-sm text-right">
-                    {person.id === me?.id ? (
-                      <span className="text-outline">You</span>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setConfirming(person)}
-                        className={`font-label-md text-label-md underline underline-offset-4 ${
-                          person.status === 'active'
-                            ? 'text-error decoration-error/40'
-                            : 'text-primary-container decoration-primary-container/40'
+              </thead>
+              <tbody className="font-body-sm text-body-sm text-on-surface">
+                {result.data.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="px-space-md py-space-lg text-center text-on-surface-variant">
+                      No users match these filters.
+                    </td>
+                  </tr>
+                )}
+                {result.data.map((person) => (
+                  <tr key={person.id} className="border-b border-surface-variant last:border-b-0">
+                    <td className="px-space-md py-space-sm font-medium">{person.name}</td>
+                    <td className="px-space-md py-space-sm text-on-surface-variant">
+                      {person.email}
+                      <span className="block">{person.phone}</span>
+                    </td>
+                    <td className="px-space-md py-space-sm">{roleLabels[person.role]}</td>
+                    <td className="px-space-md py-space-sm">
+                      <span
+                        className={`font-label-caps text-label-caps uppercase ${
+                          person.status === 'active' ? 'text-primary-container' : 'text-error'
                         }`}
                       >
-                        {person.status === 'active' ? 'Suspend' : 'Reactivate'}
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                        {person.status}
+                      </span>
+                    </td>
+                    <td className="px-space-md py-space-sm text-on-surface-variant">{formatDate(person.created_at)}</td>
+                    <td className="px-space-md py-space-sm text-right">
+                      {person.id === me?.id ? (
+                        <span className="text-outline">You</span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirming(person)}
+                          className={`font-label-md text-label-md underline underline-offset-4 ${
+                            person.status === 'active'
+                              ? 'text-error decoration-error/40'
+                              : 'text-primary-container decoration-primary-container/40'
+                          }`}
+                        >
+                          {person.status === 'active' ? 'Suspend' : 'Reactivate'}
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </WideTable>
 
           {result.meta.last_page > 1 && (
             <div className="flex items-center justify-between px-space-md py-space-sm border-t border-surface-variant font-body-sm text-body-sm">
