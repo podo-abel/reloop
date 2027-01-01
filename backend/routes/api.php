@@ -119,6 +119,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
     // Admins only.
     Route::middleware(['role:admin', 'own-password'])->prefix('admin')->group(function () {
         Route::get('/overview', Admin\OverviewController::class);
+        Route::get('/statistics', Admin\StatisticsController::class);
 
         Route::get('/users', [Admin\UserController::class, 'index']);
         Route::post('/users', [Admin\UserController::class, 'store']);

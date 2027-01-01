@@ -27,6 +27,7 @@ import AdminOverviewPage from './pages/AdminOverviewPage'
 import AdminOrdersPage from './pages/AdminOrdersPage'
 import AdminProductPage from './pages/AdminProductPage'
 import AdminProductsPage from './pages/AdminProductsPage'
+import AdminStatisticsPage from './pages/AdminStatisticsPage'
 import AdminUsersPage from './pages/AdminUsersPage'
 import AdminCategoriesPage from './pages/AdminCategoriesPage'
 import AdminActivityPage from './pages/AdminActivityPage'
@@ -226,6 +227,14 @@ export default function App() {
               element={
                 <RequireAuth roles={['admin']}>
                   <AdminOrdersPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/statistics"
+              element={
+                <RequireAuth roles={['admin']}>
+                  <AdminStatisticsPage />
                 </RequireAuth>
               }
             />

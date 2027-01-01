@@ -1,6 +1,7 @@
 // Sidebar links for every admin page.
 export const adminNav = [
   { label: 'Overview', to: '/admin', icon: 'space_dashboard' },
+  { label: 'Statistics', to: '/admin/statistics', icon: 'bar_chart' },
   { label: 'Users', to: '/admin/users', icon: 'group' },
   { label: 'Products', to: '/admin/products', icon: 'inventory_2' },
   { label: 'Orders', to: '/admin/orders', icon: 'receipt_long' },

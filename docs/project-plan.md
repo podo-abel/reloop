@@ -179,6 +179,15 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
 - **Orders** (`/admin/orders`) lists every order, also online ones that were never paid, with search (number, person or item), status and payment. Opening one shows the items, payment, commission and rating. It is **read only**.
   - API: `GET /api/admin/listings`, `GET /api/admin/listings/{id}`, `POST /api/admin/listings/{id}/remove`, `GET /api/admin/orders`. `AdminListingTest` and `AdminOrderTest`: 7 tests. **204 tests pass** in total.
 
+### Admin statistics (Week 4)
+- **Built 2027-01-01.** **Statistics** (`/admin/statistics`) shows how Reloop is doing over time: the last 30 days by day, or the last 12 months by month. Overview shows how things are now, Statistics shows if they go up or down.
+  - It shows the amount sold, number of sales, commission, new customers and new listings, each next to the same stretch of time before. It also has the best selling main categories and how many listings wait for review.
+  - **What counts as a sale:** an online order once it is paid, or an in-person order once the seller marks it as sold or the buyer confirms receipt. Unpaid and cancelled orders don't count.
+  - Commission only comes from online payments, so in-person sales add nothing to it.
+  - Days and months follow Ethiopian time (Africa/Addis_Ababa). Staff accounts and drafts are not counted.
+  - The charts are our own small component (`ColumnChart.tsx`), with no chart library. All numbers are also in a table under the charts.
+  - API: `GET /api/admin/statistics?period=30d` or `12m`. `AdminStatisticsTest`: 5 tests. **209 tests pass** in total.
+
 ### Light and dark mode
 - **Built 2026-11-27.** A sun / moon button in the top bar (and in the dashboard side menu) switches between light and dark mode.
 - The first visit follows the computer's or phone's setting. After a click, the choice is saved in the browser.
@@ -366,4 +375,4 @@ Looked at on 2026-11-20. eBay blocks the browser pane, so the user will look at 
 - Done (2026-12-03): **Smarter search.** Each word is matched on its own across title, description, city, area and category names (with the parent category), and a plural "s" is ignored.
 1. **Week 2:** product details page, posting a listing (with the new `negotiable` field and photo upload), seller "My listings", worker approve / reject / request changes. (Favorites were built early, see below.)
 2. **Week 3:** chat (simple version), "Mark as sold to this buyer" with final price and undo, add to cart and checkout, server check that staff can't buy or sell, staff must change their starting password.
-3. **Week 4:** reports (**done 2026-12-23**), seller ratings (**done 2027-01-01**), the remaining admin pages (categories, products and orders (**done 2027-01-01**), statistics, and the System page for maintenance).
+3. **Week 4:** reports (**done 2026-12-23**), seller ratings (**done 2027-01-01**), the remaining admin pages (categories, products, orders and statistics (**done 2027-01-01**), and the System page for maintenance).

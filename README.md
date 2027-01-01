@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8" />
-  <img src="https://img.shields.io/badge/tests-204_passing-2EA043?style=flat-square" alt="204 tests passing" />
+  <img src="https://img.shields.io/badge/tests-209_passing-2EA043?style=flat-square" alt="209 tests passing" />
 </p>
 
 <p align="center">
@@ -162,5 +162,5 @@ reloop/
 - [x] Seller ratings, with replies and a public seller page
 - [x] "Mark as sold to this buyer" from the chat, with the final price and undo
 - [x] Staff must change their starting password
-- [x] Admin Categories, Products and Orders pages
-- [ ] Admin pages: statistics and the System page
+- [x] Admin Categories, Products, Orders and Statistics pages
+- [ ] Admin System page
