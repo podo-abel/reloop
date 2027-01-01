@@ -291,6 +291,17 @@
     "staff": "Staff accounts sign in with their email and password.",
     "suspended": "This account has been suspended. Contact support for help."
   },
+  "changePassword": {
+    "eyebrow": "Welcome, {{name}}",
+    "title": "Choose your own password",
+    "intro": "The admin who made your account knows the starting password. Replace it before you start working.",
+    "current": "Starting password",
+    "new": "New password",
+    "repeat": "New password again",
+    "hint": "At least 8 characters, with letters and numbers.",
+    "submit": "Save and continue",
+    "signOut": "Sign out"
+  },
   "completeProfile": {
     "eyebrow": "Welcome, {{name}}",
     "title": "Add your phone number",

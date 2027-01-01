@@ -70,6 +70,8 @@ Every important action writes one row to `activity_logs`: who did it, a short ac
 
 ## Roles
 
+`users.must_change_password` is true for new staff until they replace the starting password from the admin.
+
 Stored in `users.role`:
 
 | Role | Who |

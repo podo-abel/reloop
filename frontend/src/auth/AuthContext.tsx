@@ -12,6 +12,12 @@ type SignUpData = {
   terms: boolean
 }
 
+type PasswordData = {
+  current_password: string
+  password: string
+  password_confirmation: string
+}
+
 type AuthState = {
   user: User | null
   loading: boolean
@@ -19,6 +25,7 @@ type AuthState = {
   signUp: (data: SignUpData) => Promise<User>
   signOut: () => Promise<void>
   savePhone: (phone: string) => Promise<void>
+  changePassword: (data: PasswordData) => Promise<void>
 }
 
 const AuthContext = createContext<AuthState | null>(null)
@@ -65,8 +72,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(response.data.data)
   }, [])
 
+  const changePassword = useCallback(async (data: PasswordData) => {
+    const response = await api.put('/user/password', data)
+    setUser(response.data.data)
+  }, [])
+
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, savePhone }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, savePhone, changePassword }}>
       {children}
     </AuthContext.Provider>
   )

@@ -54,6 +54,9 @@ class UserController extends Controller
 
         // Role is not fillable, so only this admin-only action can set it.
         $user->role = UserRole::from($request->input('role'));
+
+        // Staff choose their own password the first time they sign in.
+        $user->must_change_password = $user->role->isStaff();
         $user->save();
 
         ActivityLog::record(

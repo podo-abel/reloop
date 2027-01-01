@@ -291,6 +291,17 @@
     "staff": "Herregni hojjettootaa imeelii fi jecha icciitiin seena.",
     "suspended": "Herregni kun dhorkameera. Gargaarsaaf garee deeggarsaa qunnamaa."
   },
+  "changePassword": {
+    "eyebrow": "Baga nagaan dhuftan, {{name}}",
+    "title": "Jecha icciitii kee filadhu",
+    "intro": "Bulchaan herrega kee uume jecha icciitii jalqabaa ni beeka. Hojii osoo hin jalqabin dura jijjiiri.",
+    "current": "Jecha icciitii jalqabaa",
+    "new": "Jecha icciitii haaraa",
+    "repeat": "Jecha icciitii haaraa irra deebi'ii",
+    "hint": "Yoo xiqqaate qubee 8, qubee fi lakkoofsa kan qabu.",
+    "submit": "Olkaa'i itti fufi",
+    "signOut": "Ba'i"
+  },
   "completeProfile": {
     "eyebrow": "Baga nagaan dhuftan, {{name}}",
     "title": "Lakkoofsa bilbilaa kee dabali",

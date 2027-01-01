@@ -46,6 +46,7 @@ return [
         'category_id' => 'Gosa',
         'city' => 'Magaalaa',
         'condition' => 'Haala',
+        'current_password' => 'Jecha icciitii ammaa',
         'description' => 'Ibsa',
         'email' => 'Imeelii',
         'login' => 'Imeelii ykn lakkoofsa bilbilaa',

@@ -28,6 +28,7 @@ class User extends Authenticatable
     protected $attributes = [
         'role' => 'customer',
         'status' => 'active',
+        'must_change_password' => false,
     ];
 
     protected function casts(): array
@@ -35,6 +36,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'must_change_password' => 'boolean',
             'role' => UserRole::class,
             'status' => UserStatus::class,
         ];

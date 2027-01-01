@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Enums\ActivityAction;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Account\UpdatePasswordRequest;
 use App\Http\Requests\Account\UpdatePhoneRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
@@ -13,6 +14,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -98,6 +100,22 @@ class AuthController extends Controller
     {
         $user = $request->user();
         $user->update(['phone' => $request->validated('phone')]);
+
+        return new UserResource($user);
+    }
+
+    // New staff must do this before they can work, because the admin knows their starting password.
+    public function updatePassword(UpdatePasswordRequest $request): UserResource
+    {
+        $user = $request->user();
+        $user->password = $request->validated('password');
+        $user->must_change_password = false;
+
+        // "Remember me" on other devices stops working with the old password.
+        $user->setRememberToken(Str::random(60));
+        $user->save();
+
+        ActivityLog::record(ActivityAction::PasswordChanged, "{$user->name} changed their password", $user, actor: $user);
 
         return new UserResource($user);
     }

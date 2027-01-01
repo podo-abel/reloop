@@ -17,6 +17,7 @@ class UserResource extends JsonResource
             'phone' => $this->phone,
             'role' => $this->role->value,
             'status' => $this->status->value,
+            'must_change_password' => $this->must_change_password,
             'city' => $this->city,
             'avatar_url' => $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null,
             'created_at' => $this->created_at?->toIso8601String(),

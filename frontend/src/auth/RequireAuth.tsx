@@ -29,6 +29,11 @@ export default function RequireAuth({ children, roles }: Props) {
     return <Navigate to="/sign-in" replace state={{ from: location.pathname + location.search }} />
   }
 
+  // New staff choose their own password first. Laravel refuses their other requests until then.
+  if (user.must_change_password && location.pathname !== '/change-password') {
+    return <Navigate to="/change-password" replace />
+  }
+
   if (user.role === 'customer' && !user.phone && location.pathname !== '/complete-profile') {
     return <Navigate to="/complete-profile" replace state={{ from: location.pathname + location.search }} />
   }

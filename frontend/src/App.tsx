@@ -11,6 +11,7 @@ import MessagesPage from './pages/MessagesPage'
 import SignInPage from './pages/SignInPage'
 import SignUpPage from './pages/SignUpPage'
 import CartPage from './pages/CartPage'
+import ChangePasswordPage from './pages/ChangePasswordPage'
 import CheckoutReturnPage from './pages/CheckoutReturnPage'
 import OrdersPage from './pages/OrdersPage'
 import PayoutPage from './pages/PayoutPage'
@@ -137,6 +138,16 @@ export default function App() {
               element={
                 <RequireAuth roles={['customer']}>
                   <CompleteProfilePage />
+                </RequireAuth>
+              }
+            />
+
+            {/* New staff come here first, to replace their starting password. */}
+            <Route
+              path="/change-password"
+              element={
+                <RequireAuth>
+                  <ChangePasswordPage />
                 </RequireAuth>
               }
             />

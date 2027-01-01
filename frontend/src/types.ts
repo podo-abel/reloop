@@ -8,6 +8,8 @@ export type User = {
   phone: string | null
   role: Role
   status: 'active' | 'suspended'
+  // New staff replace the starting password from the admin before they can work.
+  must_change_password: boolean
   city: string | null
   avatar_url: string | null
   created_at: string | null

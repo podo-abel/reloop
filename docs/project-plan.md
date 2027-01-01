@@ -38,6 +38,7 @@ The first idea had a 4th role, "maintenance". **Decided (2026-11-25): its work m
 - **Only the admin creates staff accounts** and gives them a starting password. Staff can't sign up themselves.
 - The **first admin** is created by the developer when the system is set up.
 - **Decided:** the first time a staff member signs in, they **must change the starting password** before they can do anything else.
+  - **Built 2027-01-01.** Accounts an admin adds as worker or admin get `users.must_change_password`. The `own-password` middleware refuses every worker and admin request until it is changed on `/change-password` (`PUT /api/user/password`). The change is in the activity log. Staff accounts made before this date are not asked. 6 tests in `ChangePasswordTest`, **188 tests pass** in total.
 - Each dashboard is **locked by role** (Laravel middleware). Calling a staff address without the right role is refused.
 - A **suspended** account can't sign in.
 

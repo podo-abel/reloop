@@ -43,6 +43,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::get('/user', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::patch('/user/phone', [AuthController::class, 'updatePhone']);
+    Route::put('/user/password', [AuthController::class, 'updatePassword'])->middleware('throttle:6,1');
 
     // Buying and saving. Staff accounts are for work only, so only customers can do this.
     Route::middleware(['role:customer', 'phone'])->group(function () {
@@ -103,7 +104,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
     });
 
     // Product moderators only.
-    Route::middleware('role:worker')->prefix('worker')->group(function () {
+    Route::middleware(['role:worker', 'own-password'])->prefix('worker')->group(function () {
         Route::get('/overview', Worker\OverviewController::class);
 
         Route::get('/listings/{listing}', [Worker\ReviewController::class, 'show']);
@@ -116,7 +117,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
     });
 
     // Admins only.
-    Route::middleware('role:admin')->prefix('admin')->group(function () {
+    Route::middleware(['role:admin', 'own-password'])->prefix('admin')->group(function () {
         Route::get('/overview', Admin\OverviewController::class);
 
         Route::get('/users', [Admin\UserController::class, 'index']);

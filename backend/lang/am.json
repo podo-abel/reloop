@@ -43,5 +43,8 @@
     "Choose 1 to 5 stars.": "ከ1 እስከ 5 ኮከብ ይምረጡ።",
     "The comment can be at most :max characters.": "አስተያየቱ ቢበዛ :max ፊደላት ሊሆን ይችላል።",
     "Write a reply first.": "መጀመሪያ መልስ ይጻፉ።",
-    "The reply can be at most :max characters.": "መልሱ ቢበዛ :max ፊደላት ሊሆን ይችላል።"
+    "The reply can be at most :max characters.": "መልሱ ቢበዛ :max ፊደላት ሊሆን ይችላል።",
+    "Change your starting password first.": "መጀመሪያ የተሰጠዎትን የይለፍ ቃል ይቀይሩ።",
+    "This is not your current password.": "ይህ አሁን ያለዎት የይለፍ ቃል አይደለም።",
+    "Choose a password that is different from the current one.": "ከአሁኑ የተለየ የይለፍ ቃል ይምረጡ።"
 }

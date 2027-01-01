@@ -1,5 +1,10 @@
 <?php
 
+use App\Http\Middleware\EnsurePasswordIsChanged;
+use App\Http\Middleware\EnsureUserHasPhone;
+use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Middleware\EnsureUserIsActive;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -17,12 +22,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
 
         // Answer every API request in the language the visitor chose.
-        $middleware->api(prepend: [\App\Http\Middleware\SetLocale::class]);
+        $middleware->api(prepend: [SetLocale::class]);
 
         $middleware->alias([
-            'role' => \App\Http\Middleware\EnsureUserHasRole::class,
-            'phone' => \App\Http\Middleware\EnsureUserHasPhone::class,
-            'active' => \App\Http\Middleware\EnsureUserIsActive::class,
+            'role' => EnsureUserHasRole::class,
+            'phone' => EnsureUserHasPhone::class,
+            'own-password' => EnsurePasswordIsChanged::class,
+            'active' => EnsureUserIsActive::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

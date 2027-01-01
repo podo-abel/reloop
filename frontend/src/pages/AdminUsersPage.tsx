@@ -256,6 +256,7 @@ export default function AdminUsersPage() {
             />
             <p className="font-body-sm text-body-sm text-outline -mt-space-sm">
               At least 8 characters with letters and numbers. Give it to the person privately.
+              {form.role !== 'customer' && ' They must change it the first time they sign in.'}
             </p>
 
             {formErrors.form && <p className="font-body-sm text-body-sm text-error">{formErrors.form}</p>}

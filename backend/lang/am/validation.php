@@ -46,6 +46,7 @@ return [
         'category_id' => 'ምድብ',
         'city' => 'ከተማ',
         'condition' => 'ሁኔታ',
+        'current_password' => 'አሁን ያለው የይለፍ ቃል',
         'description' => 'መግለጫ',
         'email' => 'ኢሜይል',
         'login' => 'ኢሜይል ወይም ስልክ ቁጥር',
