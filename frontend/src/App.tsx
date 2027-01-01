@@ -17,6 +17,8 @@ import CheckoutReturnPage from './pages/CheckoutReturnPage'
 import OrdersPage from './pages/OrdersPage'
 import PayoutPage from './pages/PayoutPage'
 import CompleteProfilePage from './pages/CompleteProfilePage'
+import ForgotPasswordPage from './pages/ForgotPasswordPage'
+import ResetPasswordPage from './pages/ResetPasswordPage'
 import SavedPage from './pages/SavedPage'
 import SellerPage from './pages/SellerPage'
 import SellPage from './pages/SellPage'
@@ -141,6 +143,8 @@ export default function App() {
 
               <Route path="/sign-in" element={<SignInPage />} />
               <Route path="/sign-up" element={<SignUpPage />} />
+              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route
                 path="/complete-profile"
                 element={

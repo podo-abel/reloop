@@ -16,6 +16,8 @@ class CheckMaintenance
     private const ALWAYS_OPEN = [
         'api/login',
         'api/logout',
+        'api/forgot-password',
+        'api/reset-password',
         'api/user',
         'api/payments/chapa/webhook',
     ];

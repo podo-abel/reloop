@@ -129,6 +129,7 @@
     "login": "Email or phone number",
     "loginPlaceholder": "hanna@example.com or 0911234567",
     "password": "Password",
+    "forgot": "Forgot your password?",
     "remember": "Remember me",
     "submitting": "Signing in...",
     "submit": "Sign in",
@@ -538,5 +539,23 @@
     "text": "Reloop is closed for a short time while we work on it. Your account and your items are safe.",
     "retry": "Try again",
     "staff": "Staff sign in"
+  },
+  "forgotPassword": {
+    "eyebrow": "Forgot password",
+    "title": "Get a new password",
+    "intro": "Type the email of your account. We send you a link to choose a new password.",
+    "submit": "Send the link",
+    "sending": "Sending...",
+    "sentTitle": "Check your email",
+    "sentText": "If {{email}} has an account, a link is on its way. It works for 60 minutes. Look in the spam folder too.",
+    "back": "Back to sign in"
+  },
+  "resetPassword": {
+    "title": "Choose a new password",
+    "intro": "For the account {{email}}.",
+    "broken": "This link is not complete. Open it again from the email, or ask for a new one.",
+    "submit": "Save the new password",
+    "askAgain": "Ask for a new link",
+    "done": "Your password is changed. Sign in with the new one."
   }
 }

@@ -5,6 +5,9 @@ import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { MAINTENANCE_EVENT } from '../lib/api'
 
+// Staff need these to get in.
+const openPages = ['/sign-in', '/forgot-password', '/reset-password']
+
 // Shows a "back soon" page instead of the website while maintenance mode is on.
 // Staff never see it, and the sign-in page stays open so they can get in.
 export default function MaintenanceGate({ children }: { children: ReactNode }) {
@@ -23,7 +26,7 @@ export default function MaintenanceGate({ children }: { children: ReactNode }) {
 
   const isStaff = user !== null && user.role !== 'customer'
 
-  if (!closed || isStaff || pathname === '/sign-in') {
+  if (!closed || isStaff || openPages.includes(pathname)) {
     return children
   }
 

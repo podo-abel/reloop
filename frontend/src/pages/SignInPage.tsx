@@ -72,6 +72,13 @@ export default function SignInPage() {
       title={t('signIn.title')}
       intro={from ? t('signIn.introFrom') : t('signIn.intro')}
     >
+      {/* They just chose a new password from the link in the email. */}
+      {searchParams.get('reset') === 'done' && (
+        <p role="status" className="font-body-md text-body-md text-primary-container mb-space-md">
+          {t('resetPassword.done')}
+        </p>
+      )}
+
       <GoogleButton />
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-space-md" noValidate>
@@ -107,6 +114,13 @@ export default function SignInPage() {
           />
           {t('signIn.remember')}
         </label>
+
+        <Link
+          to="/forgot-password"
+          className="self-start font-body-sm text-body-sm text-on-surface underline underline-offset-4 decoration-outline-variant hover:text-primary-container"
+        >
+          {t('signIn.forgot')}
+        </Link>
 
         {message && <p className="font-body-sm text-body-sm text-error">{message}</p>}
 

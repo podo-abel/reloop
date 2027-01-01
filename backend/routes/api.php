@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
@@ -27,10 +28,12 @@ Route::get('/listings/{listing}', [ListingController::class, 'show']);
 Route::get('/sellers/{seller}', [SellerController::class, 'show'])->whereNumber('seller');
 Route::get('/sellers/{seller}/ratings', [SellerController::class, 'ratings'])->whereNumber('seller');
 
-// Sign in and sign up. Limited to 6 tries a minute to slow down password guessing.
+// Sign in, sign up and forgot password. Limited to 6 tries a minute to slow down password guessing.
 Route::middleware('throttle:6,1')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/forgot-password', [PasswordResetController::class, 'sendLink']);
+    Route::post('/reset-password', [PasswordResetController::class, 'reset']);
 });
 
 // Chapa tells us a payment finished. Public, because Chapa has no account here.

@@ -16,3 +16,6 @@ Artisan::command('payments:expire', function (Checkout $checkout) {
 })->purpose('Put items from unpaid Chapa checkouts back on sale');
 
 Schedule::command('payments:expire')->everyFiveMinutes();
+
+// Old "forgot password" links.
+Schedule::command('auth:clear-resets')->daily();

@@ -9,6 +9,7 @@ enum ActivityAction: string
     case LoginBlocked = 'auth.login_blocked';
     case Logout = 'auth.logout';
     case PasswordChanged = 'auth.password_changed';
+    case PasswordReset = 'auth.password_reset';
     case Registered = 'auth.registered';
 
     case UserCreated = 'user.created';
@@ -58,6 +59,7 @@ enum ActivityAction: string
             self::LoginBlocked => 'Blocked sign-in',
             self::Logout => 'Signed out',
             self::PasswordChanged => 'Password changed',
+            self::PasswordReset => 'Password reset',
             self::Registered => 'Signed up',
             self::UserCreated => 'User created',
             self::UserSuspended => 'User suspended',

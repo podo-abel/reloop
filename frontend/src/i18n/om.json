@@ -129,6 +129,7 @@
     "login": "Imeelii ykn lakkoofsa bilbilaa",
     "loginPlaceholder": "hanna@example.com ykn 0911234567",
     "password": "Jecha icciitii",
+    "forgot": "Jecha icciitii dagattee?",
     "remember": "Na yaadadhu",
     "submitting": "Seenaa jira...",
     "submit": "Seeni",
@@ -538,5 +539,23 @@
     "text": "Reloop irratti hojjechaa waan jirruuf yeroo gabaabaaf cufameera. Herregni fi meeshaaleen keessan nagaa dha.",
     "retry": "Irra deebi'ii yaali",
     "staff": "Seensa hojjettootaa"
+  },
+  "forgotPassword": {
+    "eyebrow": "Jecha icciitii dagatte",
+    "title": "Jecha icciitii haaraa argadhu",
+    "intro": "Imeelii herrega keetii barreessi. Linkii jecha icciitii haaraa itti filattu siif ergina.",
+    "submit": "Linkii ergi",
+    "sending": "Ergaa jira...",
+    "sentTitle": "Imeelii kee ilaali",
+    "sentText": "{{email}} herrega yoo qabaate, linkiin ergamaa jira. Daqiiqaa 60f hojjeta. Galmee spam illee ilaali.",
+    "back": "Gara seensaatti deebi'i"
+  },
+  "resetPassword": {
+    "title": "Jecha icciitii haaraa filadhu",
+    "intro": "Herrega {{email}}f.",
+    "broken": "Linkiin kun guutuu miti. Imeelii irraa irra deebi'ii bani, ykn haaraa gaafadhu.",
+    "submit": "Jecha icciitii haaraa olkaa'i",
+    "askAgain": "Linkii haaraa gaafadhu",
+    "done": "Jechi icciitii kee jijjiirameera. Isa haaraan seeni."
   }
 }

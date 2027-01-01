@@ -48,5 +48,16 @@
     "This is not your current password.": "Kun jecha icciitii kee isa ammaa miti.",
     "Choose a password that is different from the current one.": "Jecha icciitii isa ammaa irraa adda ta'e filadhu.",
     "This listing was already removed.": "Meeshaan kun duraan haqameera.",
-    "Reloop is under maintenance. Please come back soon.": "Reloop suphaa irra jira. Maaloo yeroo muraasa booda deebi'aa."
+    "Reloop is under maintenance. Please come back soon.": "Reloop suphaa irra jira. Maaloo yeroo muraasa booda deebi'aa.",
+    "If this email has an account, we sent a link to it.": "Imeeliin kun herrega yoo qabaate, linkii itti erginee jirra.",
+    "This link does not work any more. Ask for a new one.": "Linkiin kun kana booda hin hojjetu. Haaraa gaafadhu.",
+    "Your password is changed.": "Jechi icciitii kee jijjiirameera.",
+    "Choose a new Reloop password": "Jecha icciitii Reloop haaraa filadhu",
+    "Hello :name,": "Akkam :name,",
+    "Someone asked for a new password for your Reloop account.": "Herrega Reloop keetiif jechi icciitii haaraan gaafatameera.",
+    "Choose a new password": "Jecha icciitii haaraa filadhu",
+    "The link works for :count minutes, and only once.": "Linkiin daqiiqaa :countf, yeroo tokko qofa hojjeta.",
+    "If it was not you, ignore this email. Your password stays the same.": "Yoo si'i hin taane, imeelii kana dhiisi. Jechi icciitii kee hin jijjiiramu.",
+    "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\ninto your web browser:": "Yoo qabduun \":actionText\" hin hojjenne, linkii kana biraawzara kee keessatti bani:",
+    "All rights reserved.": "Mirgi hundi seeraan eegamaadha."
 }

@@ -197,6 +197,17 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
   - To restore a backup: make an empty database, then run `mysql name_of_database < the_file.sql`. Tested on 2027-01-01.
   - API: `GET /api/admin/system`, `PUT /api/admin/system/maintenance`, `POST /api/admin/system/clear-cache`, `POST /api/admin/system/backup`. `AdminSystemTest`: 9 tests. **218 tests pass** in total. The Amharic and Afaan Oromo texts are drafts.
 
+### Forgot password
+- **Built 2027-01-01.** "Forgot your password?" on the sign-in page (`/forgot-password`) emails a link. The link opens `/reset-password`, where the person chooses a new password. It works once, for 60 minutes. Customers and staff can both use it.
+  - **By email only.** SMS costs money for every message, so it can come later.
+  - The answer is the same whether the email has an account or not, so nobody can find out who is on Reloop. Suspended people get no link.
+  - After a reset, the account is signed out on every device. The reset is in the activity log.
+  - It also works during maintenance, so an admin who forgot the password can still get in.
+  - The email is in the language of the website. The Amharic and Afaan Oromo texts are drafts.
+  - **Before going live:** real emails need a mail service. Put its `MAIL_` settings in `backend/.env`. Until then (`MAIL_MAILER=log`) the email is only written to `backend/storage/logs/laravel.log`.
+  - To find the newest link on your own computer, run this in `backend/`: `grep "^Choose a new password: http" storage/logs/laravel.log | tail -1`
+  - API: `POST /api/forgot-password`, `POST /api/reset-password`. `PasswordResetTest`: 8 tests. **226 tests pass** in total.
+
 ### Light and dark mode
 - **Built 2026-11-27.** A sun / moon button in the top bar (and in the dashboard side menu) switches between light and dark mode.
 - The first visit follows the computer's or phone's setting. After a click, the choice is saved in the browser.

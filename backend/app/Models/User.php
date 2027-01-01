@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\UserRole;
 use App\Enums\UserStatus;
+use App\Notifications\ResetPassword;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -62,6 +63,12 @@ class User extends Authenticatable
     public function isActive(): bool
     {
         return $this->status === UserStatus::Active;
+    }
+
+    // Laravel calls this for "forgot password". The email is in the language of the website.
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify((new ResetPassword($token))->locale(app()->getLocale()));
     }
 
     // Listings this user is selling.
