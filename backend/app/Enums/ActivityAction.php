@@ -28,6 +28,10 @@ enum ActivityAction: string
     case ReportDismissed = 'report.dismissed';
     case ReportListingRemoved = 'report.listing_removed';
 
+    case CategoryCreated = 'category.created';
+    case CategoryUpdated = 'category.updated';
+    case CategoryDeleted = 'category.deleted';
+
     case OrderReceived = 'order.received';
 
     case RatingCreated = 'rating.created';
@@ -63,6 +67,9 @@ enum ActivityAction: string
             self::ReportCreated => 'Listing reported',
             self::ReportDismissed => 'Report dismissed',
             self::ReportListingRemoved => 'Taken down after a report',
+            self::CategoryCreated => 'Category added',
+            self::CategoryUpdated => 'Category changed',
+            self::CategoryDeleted => 'Category deleted',
             self::OrderReceived => 'Order received',
             self::RatingCreated => 'Seller rated',
             self::RatingUpdated => 'Rating changed',

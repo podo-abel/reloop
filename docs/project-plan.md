@@ -164,6 +164,14 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
   - New texts in all three language files.
   - **Later:** reporting a rating to the workers (the `reports` table already allows any kind of item).
 
+### Admin categories (Week 4)
+- **Built 2027-01-01.** The admin **Categories** page (`/admin/categories`) adds main categories and subcategories, changes the English, Amharic and Afaan Oromo names, and moves them up or down. The website shows changes straight away.
+  - **Only an empty category can be deleted**: no subcategories and no listings, counting drafts and sold ones too. So no listing loses its category.
+  - Renaming keeps the web address (`slug`), so old links still work.
+  - There are two levels only. A subcategory stays in the main category it was made in.
+  - Adding, changing and deleting are in the activity log, with a **Categories** filter. Moving is not logged.
+  - API: `GET` and `POST /api/admin/categories`, `PUT` and `DELETE /api/admin/categories/{id}`, `POST /api/admin/categories/{id}/move`. `AdminCategoryTest`: 9 tests. **197 tests pass** in total.
+
 ### Light and dark mode
 - **Built 2026-11-27.** A sun / moon button in the top bar (and in the dashboard side menu) switches between light and dark mode.
 - The first visit follows the computer's or phone's setting. After a click, the choice is saved in the browser.
@@ -351,4 +359,4 @@ Looked at on 2026-11-20. eBay blocks the browser pane, so the user will look at 
 - Done (2026-12-03): **Smarter search.** Each word is matched on its own across title, description, city, area and category names (with the parent category), and a plural "s" is ignored.
 1. **Week 2:** product details page, posting a listing (with the new `negotiable` field and photo upload), seller "My listings", worker approve / reject / request changes. (Favorites were built early, see below.)
 2. **Week 3:** chat (simple version), "Mark as sold to this buyer" with final price and undo, add to cart and checkout, server check that staff can't buy or sell, staff must change their starting password.
-3. **Week 4:** reports (**done 2026-12-23**), seller ratings (**done 2027-01-01**), the remaining admin pages (categories, products, orders, statistics, and the System page for maintenance).
+3. **Week 4:** reports (**done 2026-12-23**), seller ratings (**done 2027-01-01**), the remaining admin pages (categories (**done 2027-01-01**), products, orders, statistics, and the System page for maintenance).

@@ -26,6 +26,19 @@ export type Category = {
   children?: Category[]
 }
 
+// A category on the admin page, with its names in all three languages.
+export type AdminCategory = {
+  id: number
+  name: string
+  name_am: string | null
+  name_om: string | null
+  slug: string
+  parent_id: number | null
+  // Every listing, also drafts and sold ones.
+  listings_count: number
+  children?: AdminCategory[]
+}
+
 export type Listing = {
   id: number
   title: string
@@ -87,7 +100,7 @@ export type ActivityEntry = {
   id: number
   action: string
   action_label: string
-  group: 'auth' | 'user' | 'listing' | 'report' | 'order' | 'rating'
+  group: 'auth' | 'user' | 'listing' | 'report' | 'order' | 'rating' | 'category'
   description: string
   user: { id: number; name: string; role: Role } | null
   properties: Record<string, string> | null

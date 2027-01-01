@@ -124,6 +124,12 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::post('/users', [Admin\UserController::class, 'store']);
         Route::patch('/users/{user}/status', [Admin\UserController::class, 'updateStatus']);
 
+        Route::get('/categories', [Admin\CategoryController::class, 'index']);
+        Route::post('/categories', [Admin\CategoryController::class, 'store']);
+        Route::put('/categories/{category}', [Admin\CategoryController::class, 'update']);
+        Route::post('/categories/{category}/move', [Admin\CategoryController::class, 'move']);
+        Route::delete('/categories/{category}', [Admin\CategoryController::class, 'destroy']);
+
         Route::get('/activity', [Admin\ActivityController::class, 'index']);
     });
 });
