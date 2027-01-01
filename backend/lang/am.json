@@ -46,5 +46,6 @@
     "The reply can be at most :max characters.": "መልሱ ቢበዛ :max ፊደላት ሊሆን ይችላል።",
     "Change your starting password first.": "መጀመሪያ የተሰጠዎትን የይለፍ ቃል ይቀይሩ።",
     "This is not your current password.": "ይህ አሁን ያለዎት የይለፍ ቃል አይደለም።",
-    "Choose a password that is different from the current one.": "ከአሁኑ የተለየ የይለፍ ቃል ይምረጡ።"
+    "Choose a password that is different from the current one.": "ከአሁኑ የተለየ የይለፍ ቃል ይምረጡ።",
+    "This listing was already removed.": "ይህ ዕቃ አስቀድሞ ተወግዷል።"
 }

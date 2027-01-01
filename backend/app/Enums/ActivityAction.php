@@ -23,6 +23,7 @@ enum ActivityAction: string
     case ListingApproved = 'listing.approved';
     case ListingRejected = 'listing.rejected';
     case ListingChangesRequested = 'listing.changes_requested';
+    case ListingRemoved = 'listing.removed';
 
     case ReportCreated = 'report.created';
     case ReportDismissed = 'report.dismissed';
@@ -64,6 +65,7 @@ enum ActivityAction: string
             self::ListingApproved => 'Listing approved',
             self::ListingRejected => 'Listing rejected',
             self::ListingChangesRequested => 'Changes requested',
+            self::ListingRemoved => 'Removed by an admin',
             self::ReportCreated => 'Listing reported',
             self::ReportDismissed => 'Report dismissed',
             self::ReportListingRemoved => 'Taken down after a report',

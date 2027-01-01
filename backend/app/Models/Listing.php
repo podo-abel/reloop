@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Enums\ListingCondition;
 use App\Enums\ListingStatus;
+use App\Enums\ModerationDecisionType;
+use App\Enums\ReportStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\DB;
 
 // Status and dates are not fillable. They only change through the
 // submit and moderation steps, so a seller cannot publish their own listing.
@@ -94,5 +97,36 @@ class Listing extends Model
     public function reports(): MorphMany
     {
         return $this->morphMany(Report::class, 'reportable');
+    }
+
+    // A worker (after a report) or an admin takes the listing off the site for good.
+    // Returns how many open reports were closed with it.
+    public function removeByStaff(User $staff, string $reason): int
+    {
+        return DB::transaction(function () use ($staff, $reason) {
+            // Read it again and lock it, in case someone else is changing it right now.
+            $this->setRawAttributes(self::lockForUpdate()->findOrFail($this->id)->getAttributes(), true);
+
+            abort_if($this->status === ListingStatus::Removed, 409, __('This listing was already removed.'));
+
+            $this->status = ListingStatus::Removed;
+            $this->save();
+
+            // Saved as a moderation decision, so the seller sees the reason on "My listings".
+            $this->moderationDecisions()->create([
+                'moderator_id' => $staff->id,
+                'decision' => ModerationDecisionType::Removed,
+                'reason' => $reason,
+            ]);
+
+            return $this->reports()
+                ->where('status', ReportStatus::Open)
+                ->update([
+                    'status' => ReportStatus::Resolved->value,
+                    'handled_by' => $staff->id,
+                    'resolution_note' => $reason,
+                    'updated_at' => now(),
+                ]);
+        });
     }
 }

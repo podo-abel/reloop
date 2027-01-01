@@ -110,7 +110,7 @@ class AdminUserTest extends TestCase
             ->assertJsonPath('data.0.name', 'Dawit Worker');
 
         $this->actingAs($admin)
-            ->getJson('/api/admin/users?q=hanna')
+            ->getJson('/api/admin/users?q=hanna customer')
             ->assertJsonCount(1, 'data');
     }
 }

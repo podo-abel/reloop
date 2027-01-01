@@ -3,8 +3,6 @@
 namespace App\Http\Controllers\Worker;
 
 use App\Enums\ActivityAction;
-use App\Enums\ListingStatus;
-use App\Enums\ModerationDecisionType;
 use App\Enums\ReportStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Worker\HandleReportRequest;
@@ -13,7 +11,6 @@ use App\Models\ActivityLog;
 use App\Models\Listing;
 use App\Models\Report;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\DB;
 
 // The worker reads reports about listings and either dismisses them or takes the listing down.
 class ReportController extends Controller
@@ -79,27 +76,8 @@ class ReportController extends Controller
         $reason = $request->validated('reason');
         $listing = $report->reportable;
 
-        $closedReports = DB::transaction(function () use ($listing, $worker, $reason) {
-            $listing->status = ListingStatus::Removed;
-            $listing->save();
-
-            // Saved as a moderation decision, so the seller sees the reason on "My listings".
-            $listing->moderationDecisions()->create([
-                'moderator_id' => $worker->id,
-                'decision' => ModerationDecisionType::Removed,
-                'reason' => $reason,
-            ]);
-
-            // Close this report and any other open report about the same listing.
-            return $listing->reports()
-                ->where('status', ReportStatus::Open)
-                ->update([
-                    'status' => ReportStatus::Resolved->value,
-                    'handled_by' => $worker->id,
-                    'resolution_note' => $reason,
-                    'updated_at' => now(),
-                ]);
-        });
+        // This closes the report, and any other open report about the same listing.
+        $closedReports = $listing->removeByStaff($worker, $reason);
 
         ActivityLog::record(
             ActivityAction::ReportListingRemoved,

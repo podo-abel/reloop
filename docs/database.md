@@ -64,7 +64,7 @@ erDiagram
 
 ## Activity log
 
-Every important action writes one row to `activity_logs`: who did it, a short action code (for example `auth.login`, `auth.login_failed`, `user.created`, `user.suspended`, `listing.approved`, `listing.sold`, `listing.sale_undone`, `order.received`, `rating.created`, `report.created`, `report.listing_removed`), a sentence a person can read, what it was about, the IP address and the time. Rows are only added, never changed. Passwords are never logged. For a failed sign-in, only the email or phone that was typed is kept.
+Every important action writes one row to `activity_logs`: who did it, a short action code (for example `auth.login`, `auth.login_failed`, `user.created`, `user.suspended`, `listing.approved`, `listing.sold`, `listing.sale_undone`, `listing.removed`, `order.received`, `rating.created`, `report.created`, `report.listing_removed`), a sentence a person can read, what it was about, the IP address and the time. Rows are only added, never changed. Passwords are never logged. For a failed sign-in, only the email or phone that was typed is kept.
 
 ---
 

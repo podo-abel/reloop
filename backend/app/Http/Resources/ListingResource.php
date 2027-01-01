@@ -39,6 +39,16 @@ class ListingResource extends JsonResource
                 'decided_at' => $this->latestDecision->created_at?->toIso8601String(),
             ] : null),
 
+            // Only on the admin pages.
+            'open_reports_count' => $this->whenCounted('open_reports'),
+            'decisions' => $this->whenLoaded('moderationDecisions', fn () => $this->moderationDecisions->map(fn ($decision) => [
+                'id' => $decision->id,
+                'decision' => $decision->decision->value,
+                'reason' => $decision->reason,
+                'moderator' => $decision->moderator?->name,
+                'decided_at' => $decision->created_at?->toIso8601String(),
+            ])),
+
             // Only public seller details. No email or phone number here.
             'seller' => new SellerResource($this->whenLoaded('seller')),
         ];

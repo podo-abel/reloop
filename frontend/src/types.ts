@@ -62,6 +62,9 @@ export type Listing = {
   // The worker's last decision. Only on the seller's own listings.
   review?: { decision: string; reason: string | null; decided_at: string | null } | null
   seller?: Seller
+  // Only on the admin pages.
+  open_reports_count?: number
+  decisions?: { id: number; decision: string; reason: string | null; moderator: string | null; decided_at: string }[]
 }
 
 // What everyone can see about a seller. The rating is empty until someone rates them.
@@ -164,6 +167,23 @@ export type Order = {
   can_rate: boolean
   rating: Rating | null
   items: { listing_id: number; title: string; price: number; quantity: number }[]
+}
+
+// An order on the admin page, also online ones that were never paid.
+export type AdminOrder = Pick<
+  Order,
+  'id' | 'order_number' | 'status' | 'total' | 'buyer_note' | 'created_at' | 'buyer' | 'seller' | 'rating' | 'items'
+> & {
+  cancellation_reason: string | null
+  sold_at: string | null
+  // Empty for orders paid in person.
+  payment: {
+    status: 'pending' | 'paid' | 'failed'
+    reference: string
+    method: string | null
+    commission: number
+    paid_at: string | null
+  } | null
 }
 
 // Where a seller receives online payments. Empty until they add it.

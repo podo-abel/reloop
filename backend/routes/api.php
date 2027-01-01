@@ -124,6 +124,13 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::post('/users', [Admin\UserController::class, 'store']);
         Route::patch('/users/{user}/status', [Admin\UserController::class, 'updateStatus']);
 
+        Route::get('/listings', [Admin\ListingController::class, 'index']);
+        Route::get('/listings/{listing}', [Admin\ListingController::class, 'show']);
+        Route::post('/listings/{listing}/remove', [Admin\ListingController::class, 'remove']);
+
+        // Orders are read only here.
+        Route::get('/orders', [Admin\OrderController::class, 'index']);
+
         Route::get('/categories', [Admin\CategoryController::class, 'index']);
         Route::post('/categories', [Admin\CategoryController::class, 'store']);
         Route::put('/categories/{category}', [Admin\CategoryController::class, 'update']);

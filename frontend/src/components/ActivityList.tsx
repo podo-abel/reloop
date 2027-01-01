@@ -2,7 +2,7 @@ import type { ActivityEntry } from '../types'
 
 // Colors by kind of activity: sign-ins and reports are neutral, account changes are gold,
 // moderation is green, and failed sign-ins, suspensions and take-downs are red.
-const redActions = ['auth.login_failed', 'auth.login_blocked', 'user.suspended', 'report.listing_removed']
+const redActions = ['auth.login_failed', 'auth.login_blocked', 'user.suspended', 'listing.removed', 'report.listing_removed']
 
 function badgeClass(entry: ActivityEntry): string {
   if (redActions.includes(entry.action)) {

@@ -172,6 +172,13 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
   - Adding, changing and deleting are in the activity log, with a **Categories** filter. Moving is not logged.
   - API: `GET` and `POST /api/admin/categories`, `PUT` and `DELETE /api/admin/categories/{id}`, `POST /api/admin/categories/{id}/move`. `AdminCategoryTest`: 9 tests. **197 tests pass** in total.
 
+### Admin products and orders (Week 4)
+- **Built 2027-01-01.** **Products** (`/admin/products`) lists every listing in every status, with search (title or seller), status and category. Opening one shows all photos, the details, the staff decisions and how many open reports it has.
+  - The admin can **remove** a listing with a reason. It works like a worker's take-down after a report: the seller sees the reason, can't send it for review again, and open reports about it are closed. Both use `Listing::removeByStaff`. It can't be undone.
+  - The admin can't approve or edit listings. Approving stays the worker's job.
+- **Orders** (`/admin/orders`) lists every order, also online ones that were never paid, with search (number, person or item), status and payment. Opening one shows the items, payment, commission and rating. It is **read only**.
+  - API: `GET /api/admin/listings`, `GET /api/admin/listings/{id}`, `POST /api/admin/listings/{id}/remove`, `GET /api/admin/orders`. `AdminListingTest` and `AdminOrderTest`: 7 tests. **204 tests pass** in total.
+
 ### Light and dark mode
 - **Built 2026-11-27.** A sun / moon button in the top bar (and in the dashboard side menu) switches between light and dark mode.
 - The first visit follows the computer's or phone's setting. After a click, the choice is saved in the browser.
@@ -359,4 +366,4 @@ Looked at on 2026-11-20. eBay blocks the browser pane, so the user will look at 
 - Done (2026-12-03): **Smarter search.** Each word is matched on its own across title, description, city, area and category names (with the parent category), and a plural "s" is ignored.
 1. **Week 2:** product details page, posting a listing (with the new `negotiable` field and photo upload), seller "My listings", worker approve / reject / request changes. (Favorites were built early, see below.)
 2. **Week 3:** chat (simple version), "Mark as sold to this buyer" with final price and undo, add to cart and checkout, server check that staff can't buy or sell, staff must change their starting password.
-3. **Week 4:** reports (**done 2026-12-23**), seller ratings (**done 2027-01-01**), the remaining admin pages (categories (**done 2027-01-01**), products, orders, statistics, and the System page for maintenance).
+3. **Week 4:** reports (**done 2026-12-23**), seller ratings (**done 2027-01-01**), the remaining admin pages (categories, products and orders (**done 2027-01-01**), statistics, and the System page for maintenance).

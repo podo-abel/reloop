@@ -24,6 +24,9 @@ import WorkerReviewPage from './pages/WorkerReviewPage'
 import WorkerReportsPage from './pages/WorkerReportsPage'
 import WorkerReportPage from './pages/WorkerReportPage'
 import AdminOverviewPage from './pages/AdminOverviewPage'
+import AdminOrdersPage from './pages/AdminOrdersPage'
+import AdminProductPage from './pages/AdminProductPage'
+import AdminProductsPage from './pages/AdminProductsPage'
 import AdminUsersPage from './pages/AdminUsersPage'
 import AdminCategoriesPage from './pages/AdminCategoriesPage'
 import AdminActivityPage from './pages/AdminActivityPage'
@@ -199,6 +202,30 @@ export default function App() {
               element={
                 <RequireAuth roles={['admin']}>
                   <AdminUsersPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/products"
+              element={
+                <RequireAuth roles={['admin']}>
+                  <AdminProductsPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/products/:id"
+              element={
+                <RequireAuth roles={['admin']}>
+                  <AdminProductPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/orders"
+              element={
+                <RequireAuth roles={['admin']}>
+                  <AdminOrdersPage />
                 </RequireAuth>
               }
             />
