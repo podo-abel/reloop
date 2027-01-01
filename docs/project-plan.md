@@ -6,7 +6,7 @@ This file holds every decision made so far, so we don't redo the planning while 
 - Status: **building**. Week 1 is done (see [progress-week-1.md](progress-week-1.md)). Database design: [database.md](database.md).
 - Repo: https://github.com/podo-abel/AMG (private)
 - Team: just the user, working alone (the advisor wants each intern to work separately)
-- Last updated: 2026-12-23
+- Last updated: 2027-01-01
 
 ---
 
@@ -95,6 +95,13 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
   - Tested in the browser (2026-12-10) with Meron and Hanna: the button, sending both ways, the unread number, "Seen" and the phone layout all work.
 - **Decided 2026-12-10 (chat photos):** photos are stored in the **private folder** (`storage/app/private/chat-photos/{chat id}`) and only shown through `GET /api/conversations/{id}/messages/{message}/photo`, which checks the user is the buyer or seller. **One photo per message**, with or without text. Limit **5 MB** (JPG, PNG or WebP).
 - **Built 2026-12-10 (chat photos).** A camera button next to the text box, a preview with a remove button, and the photo in the chat bubble (a click opens it full size). The browser makes the photo smaller first (the same `shrinkPhoto` as the Sell form), which also removes hidden details like GPS location. The chat list shows "Photo" when the last message has no text. 5 new tests. Tested in the browser: a stranger who is signed in gets 403, and a visitor gets 401.
+- **Built 2027-01-01 (mark as sold).** The seller sees **"Mark as sold to this buyer"** under the chat header while the listing is live, for fixed-price and negotiable items. A small window asks for the final price, and how many when there is more than one.
+  - The sale is saved as an order (`confirmed`), so both people see it in My orders. The buyer's chat shows what they bought.
+  - If the buyer already ordered only this item from the cart to pay in person, that order is used, so the same deal is not listed twice. An order with several items is left as it is.
+  - **Undo sale** cancels the order and puts the units back on sale. It works until the order is completed (see seller ratings).
+  - In-person orders from the cart also have a **"Mark as sold"** button on My orders (Selling), for buyers who never wrote in the chat. It uses the prices in the order. The chat and My orders share `app/Services/Sales.php`.
+  - API: `POST /api/conversations/{id}/sale` and `DELETE /api/conversations/{id}/sale/{order}`. Only the seller (`ConversationPolicy::sell`). Both are in the activity log.
+  - `tests/Feature/SaleTest.php`: 12 tests. The Amharic and Afaan Oromo texts are drafts.
 - Chat is finished for now. A live version (Laravel Reverb) can come later if there's time.
 
 ### Languages
@@ -132,13 +139,21 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
 - Fixed at the same time: on a slow connection, the product page showed the buy, save, chat and report buttons before it knew who was signed in. A signed-in customer who clicked too early was sent to the sign-in page. The buttons now wait for that check.
 - **Later:** reports about users (the table already allows it), and letting a worker read a reported chat (see the chat decision above: only through reports, with each look in the activity log).
 
-### Seller ratings (Week 4, planned)
+### Seller ratings (Week 4)
+- **Built 2027-01-01**, following the decisions and details below.
+  - My orders has **"I received it"**, **"Rate the seller"** and **"Change my rating"** for the buyer, and **"Reply"** for the seller.
+  - The buyer can confirm an in-person order before the seller marks it as sold. That does not change the seller's stock, and the seller can still mark it as sold after.
+  - After "I received it", the seller can't undo the sale.
+  - Ratings show only the buyer's **first name**, because the page is public (chosen during the build).
+  - Only active people who have had an item on the site have a seller page.
+  - API: `POST` and `DELETE /api/orders/{id}/sale`, `POST /api/orders/{id}/received`, `PUT /api/orders/{id}/rating`, `POST /api/ratings/{id}/reply`, and the public `GET /api/sellers/{id}`, `GET /api/sellers/{id}/ratings` and `GET /api/listings?seller={id}`.
+  - `tests/Feature/RatingTest.php`: 14 tests. **182 tests pass** in total. The Amharic and Afaan Oromo texts are drafts.
 - **Decided 2026-12-25 (by the user):**
   1. **The buyer confirms receipt, then rates.** A new **"I received it"** button on My orders (Buying tab) marks the order **completed**. After that, the buyer can rate the seller. (The user chose this over "seller marks it handed over". Known risk: an in-person order costs nothing, so a fake buyer could order and leave a fake rating. Reporting a rating can be added later to deal with that.)
   2. **The buyer can edit their rating for 7 days**, then it locks.
   3. **Shown in three places:** the **product page seller box**, the **product cards** (Explore, Home, Saved), and a new public **seller profile page**.
   4. **The seller can write one public reply** to each rating.
-- **Proposed details (to confirm before building):**
+- **Details:**
   - One rating per order: **1 to 5 stars**, optional comment up to 500 characters. Only the buyer of that order can rate. Staff can't rate.
   - "I received it" works for in-person orders, and for online orders only once they are paid. Cancelled orders can't be confirmed.
   - The seller reply is up to 500 characters and can't be changed after it's sent.
@@ -335,4 +350,4 @@ Looked at on 2026-11-20. eBay blocks the browser pane, so the user will look at 
 - Done (2026-12-03): **Smarter search.** Each word is matched on its own across title, description, city, area and category names (with the parent category), and a plural "s" is ignored.
 1. **Week 2:** product details page, posting a listing (with the new `negotiable` field and photo upload), seller "My listings", worker approve / reject / request changes. (Favorites were built early, see below.)
 2. **Week 3:** chat (simple version), "Mark as sold to this buyer" with final price and undo, add to cart and checkout, server check that staff can't buy or sell, staff must change their starting password.
-3. **Week 4:** reports (**done 2026-12-23**), seller ratings, the remaining admin pages (categories, products, orders, statistics, and the System page for maintenance).
+3. **Week 4:** reports (**done 2026-12-23**), seller ratings (**done 2027-01-01**), the remaining admin pages (categories, products, orders, statistics, and the System page for maintenance).

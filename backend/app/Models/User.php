@@ -7,6 +7,7 @@ use App\Enums\UserStatus;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -85,6 +86,18 @@ class User extends Authenticatable
     public function ordersAsSeller(): HasMany
     {
         return $this->hasMany(Order::class, 'seller_id');
+    }
+
+    // Ratings this user got as a seller.
+    public function ratingsReceived(): HasMany
+    {
+        return $this->hasMany(Rating::class, 'seller_id');
+    }
+
+    // Adds the average stars and the number of ratings, for the public seller details.
+    public function scopeWithRating(Builder $query): void
+    {
+        $query->withAvg('ratingsReceived', 'stars')->withCount('ratingsReceived');
     }
 
     public function payments(): HasMany

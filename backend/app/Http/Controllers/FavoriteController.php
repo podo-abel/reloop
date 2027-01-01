@@ -19,7 +19,7 @@ class FavoriteController extends Controller
         $listings = $request->user()
             ->favoriteListings()
             ->published()
-            ->with(['category', 'coverImage'])
+            ->with(['category', 'coverImage', 'seller' => fn ($seller) => $seller->withRating()])
             ->orderByPivot('created_at', 'desc')
             ->get();
 

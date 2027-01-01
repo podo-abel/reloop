@@ -24,8 +24,9 @@ php artisan migrate:fresh --seed
 | `conversations` | A chat between a buyer and a seller about one listing |
 | `messages` | The messages inside a conversation. Each has text, one photo, or both (`photo_path`, added 2026-12-10, stored in the private folder) |
 | `cart_items` | Items in a buyer's cart, not ordered yet |
-| `orders` | One order per seller, created at checkout |
+| `orders` | One order per seller, created at checkout or when a seller marks an item as sold in the chat |
 | `order_items` | The listings inside an order, with title and price copied at order time |
+| `ratings` | A buyer's stars and comment about a seller, one for each order, with the seller's reply |
 | `reports` | Complaints about a listing or a user |
 | `settings` | Simple key / value settings the admin can change |
 | `activity_logs` | Who did what and when: sign-ins, failed sign-ins, accounts created or suspended, moderation decisions |
@@ -52,7 +53,10 @@ erDiagram
     users ||--o{ cart_items : "has in cart"
     listings ||--o{ cart_items : "is in carts"
     users ||--o{ orders : "buyer / seller"
+    conversations ||--o{ orders : "ends in a sale"
     orders ||--o{ order_items : "contains"
+    orders ||--o| ratings : "is rated in"
+    users ||--o{ ratings : "buyer / seller"
     listings ||--o{ order_items : "is ordered"
     users ||--o{ reports : "reports"
     users ||--o{ activity_logs : "did"
@@ -60,7 +64,7 @@ erDiagram
 
 ## Activity log
 
-Every important action writes one row to `activity_logs`: who did it, a short action code (for example `auth.login`, `auth.login_failed`, `user.created`, `user.suspended`, `listing.approved`, `report.created`, `report.listing_removed`), a sentence a person can read, what it was about, the IP address and the time. Rows are only added, never changed. Passwords are never logged. For a failed sign-in, only the email or phone that was typed is kept.
+Every important action writes one row to `activity_logs`: who did it, a short action code (for example `auth.login`, `auth.login_failed`, `user.created`, `user.suspended`, `listing.approved`, `listing.sold`, `listing.sale_undone`, `order.received`, `rating.created`, `report.created`, `report.listing_removed`), a sentence a person can read, what it was about, the IP address and the time. Rows are only added, never changed. Passwords are never logged. For a failed sign-in, only the email or phone that was typed is kept.
 
 ---
 
@@ -122,6 +126,10 @@ any → removed (by an admin, or by a worker after a report)
 4. When all units of a listing are sold, the listing becomes `sold`. If only some are sold, it stays up with fewer left.
 
 **Order status** (`orders.status`): `pending` → `confirmed` → `processing` → `completed`, or `cancelled`.
+
+**Sales from the chat (added 2027-01-01).** "Mark as sold to this buyer" saves a `confirmed` order with `orders.conversation_id` set to the chat and the agreed price in `order_items.price`. The listing keeps its asking price. Undoing the sale makes the order `cancelled` and puts the units back. Orders from the cart leave `conversation_id` empty.
+
+**Receipt and ratings (added 2027-01-01).** `orders.sold_at` is set when the seller marks an in-person order as sold and its units leave the listing. It is separate from the status, because the buyer can confirm receipt (`completed`) before the seller does that. `ratings` has one row for each order: `stars` (1 to 5), `comment`, `reply` and `replied_at`. The average is counted from the rows, not stored.
 
 **Online payments (added 2026-12-10).** `payments` holds one Chapa payment for one seller's order: `tx_ref` (our reference at Chapa, at most 20 characters), `amount`, `commission` (Reloop's 1%, in Birr), `status` (pending, paid, failed), `checkout_url`, `chapa_reference`, `payment_method` and `paid_at`. `orders.payment_id` links an order to its payment. An order without a payment is paid in person.
 

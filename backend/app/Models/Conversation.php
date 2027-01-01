@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\OrderStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -44,6 +45,13 @@ class Conversation extends Model
     public function latestMessage(): HasOne
     {
         return $this->hasOne(Message::class)->latestOfMany();
+    }
+
+    // The newest sale made in this chat. Cancelled ones don't count.
+    public function sale(): HasOne
+    {
+        return $this->hasOne(Order::class)->ofMany(['id' => 'max'], fn (Builder $query) => $query
+            ->whereIn('status', [OrderStatus::Confirmed, OrderStatus::Completed]));
     }
 
     public function includes(User $user): bool

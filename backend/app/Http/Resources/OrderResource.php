@@ -2,14 +2,19 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\OrderStatus;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class OrderResource extends JsonResource
 {
+    // What a page needs loaded to show an order.
+    public const RELATIONS = ['items', 'buyer', 'seller', 'payment', 'rating'];
+
     public function toArray(Request $request): array
     {
         $payment = $this->payment;
+        $isSeller = $request->user()->id === $this->seller_id;
 
         return [
             'id' => $this->id,
@@ -31,6 +36,14 @@ class OrderResource extends JsonResource
             // Names only. Buyer and seller talk in the chat.
             'buyer' => ['id' => $this->buyer->id, 'name' => $this->buyer->name],
             'seller' => ['id' => $this->seller->id, 'name' => $this->seller->name],
+
+            // Which buttons this person gets. Laravel checks the same rules again on every click.
+            'can_mark_sold' => $isSeller && $this->canBeMarkedSold(),
+            'can_undo_sale' => $isSeller && $this->saleCanBeUndone(),
+            'can_confirm_receipt' => ! $isSeller && $this->canBeReceived(),
+            'can_rate' => ! $isSeller && $this->status === OrderStatus::Completed
+                && ($this->rating === null || $this->rating->canBeEdited()),
+            'rating' => $this->rating ? new RatingResource($this->rating) : null,
 
             'items' => $this->items->map(fn ($item) => [
                 'listing_id' => $item->listing_id,

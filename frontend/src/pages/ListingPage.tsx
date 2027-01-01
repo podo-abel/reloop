@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { cartButtonLabel } from '../components/ProductCard'
 import ReportListingModal from '../components/ReportListingModal'
+import SellerRating from '../components/SellerRating'
 import { api, errorMessage } from '../lib/api'
 import { formatDate, formatPrice } from '../lib/format'
 import { useShop } from '../shop/ShopContext'
@@ -264,7 +265,15 @@ export default function ListingPage() {
                 </div>
                 <div>
                   <span className="font-label-caps text-label-caps text-outline uppercase block">{t('listing.seller')}</span>
-                  <span className="font-body-md text-body-md text-on-surface block">{listing.seller.name}</span>
+                  <Link
+                    to={`/sellers/${listing.seller.id}`}
+                    className="font-body-md text-body-md text-on-surface block hover:underline"
+                  >
+                    {listing.seller.name}
+                  </Link>
+                  <span className="block font-body-sm text-body-sm text-on-surface-variant">
+                    {listing.seller.rating ? <SellerRating rating={listing.seller.rating} /> : t('rating.newSeller')}
+                  </span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">
                     {t('listing.memberSince', { date: formatDate(listing.seller.member_since) })}
                   </span>

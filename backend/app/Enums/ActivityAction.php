@@ -17,6 +17,8 @@ enum ActivityAction: string
     case ListingSubmitted = 'listing.submitted';
     case ListingTakenDown = 'listing.taken_down';
     case ListingDeleted = 'listing.deleted';
+    case ListingSold = 'listing.sold';
+    case ListingSaleUndone = 'listing.sale_undone';
     case ListingApproved = 'listing.approved';
     case ListingRejected = 'listing.rejected';
     case ListingChangesRequested = 'listing.changes_requested';
@@ -24,6 +26,12 @@ enum ActivityAction: string
     case ReportCreated = 'report.created';
     case ReportDismissed = 'report.dismissed';
     case ReportListingRemoved = 'report.listing_removed';
+
+    case OrderReceived = 'order.received';
+
+    case RatingCreated = 'rating.created';
+    case RatingUpdated = 'rating.updated';
+    case RatingReplied = 'rating.replied';
 
     // Groups used by the filter on the admin Activity page.
     public function group(): string
@@ -45,12 +53,18 @@ enum ActivityAction: string
             self::ListingSubmitted => 'Sent for review',
             self::ListingTakenDown => 'Taken down by seller',
             self::ListingDeleted => 'Draft deleted',
+            self::ListingSold => 'Marked as sold',
+            self::ListingSaleUndone => 'Sale undone',
             self::ListingApproved => 'Listing approved',
             self::ListingRejected => 'Listing rejected',
             self::ListingChangesRequested => 'Changes requested',
             self::ReportCreated => 'Listing reported',
             self::ReportDismissed => 'Report dismissed',
             self::ReportListingRemoved => 'Taken down after a report',
+            self::OrderReceived => 'Order received',
+            self::RatingCreated => 'Seller rated',
+            self::RatingUpdated => 'Rating changed',
+            self::RatingReplied => 'Rating answered',
         };
     }
 }

@@ -40,12 +40,7 @@ class ListingResource extends JsonResource
             ] : null),
 
             // Only public seller details. No email or phone number here.
-            'seller' => $this->whenLoaded('seller', fn () => [
-                'id' => $this->seller->id,
-                'name' => $this->seller->name,
-                'city' => $this->seller->city,
-                'member_since' => $this->seller->created_at?->toIso8601String(),
-            ]),
+            'seller' => new SellerResource($this->whenLoaded('seller')),
         ];
     }
 }

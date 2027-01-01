@@ -31,5 +31,17 @@
     "Pick a reason.": "Sababa filadhu.",
     "The note can be at most :max characters.": "Yaadni qubee :max hin caalu.",
     "Write a short reason.": "Sababa gabaabaa barreessi.",
-    "This report was already handled.": "Gabaasni kun duraan ilaalameera."
+    "This report was already handled.": "Gabaasni kun duraan ilaalameera.",
+    "This item is not for sale any more.": "Meeshaan kun kana booda gurgurtaaf hin jiru.",
+    "You only have :count left.": "Kan si harka jiru :count qofa.",
+    "This sale can no longer be undone.": "Gurgurtaa kana kana booda deebisuun hin danda'amu.",
+    "This order can no longer be marked as sold.": "Ajajni kun kana booda akka gurgurameetti mallatteeffamuu hin danda'u.",
+    "This order cannot be confirmed.": "Ajaja kana mirkaneessuun hin danda'amu.",
+    "You can rate the seller after you confirm that you received the order.": "Ajaja fudhachuu kee erga mirkaneessitee booda gurgurtaa madaaluu dandeessa.",
+    "This rating can no longer be changed.": "Madaalliin kun kana booda jijjiiramuu hin danda'u.",
+    "You already replied to this rating.": "Madaallii kanaaf duraan deebii kenniteetta.",
+    "Choose 1 to 5 stars.": "Urjii 1 hanga 5 filadhu.",
+    "The comment can be at most :max characters.": "Yaadni qubee :max hin caalu.",
+    "Write a reply first.": "Dura deebii barreessi.",
+    "The reply can be at most :max characters.": "Deebiin qubee :max hin caalu."
 }

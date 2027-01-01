@@ -13,7 +13,10 @@ use App\Http\Controllers\MyListingController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PayoutController;
+use App\Http\Controllers\RatingController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SaleController;
+use App\Http\Controllers\SellerController;
 use App\Http\Controllers\Worker;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +24,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/listings', [ListingController::class, 'index']);
 Route::get('/listings/{listing}', [ListingController::class, 'show']);
+Route::get('/sellers/{seller}', [SellerController::class, 'show'])->whereNumber('seller');
+Route::get('/sellers/{seller}/ratings', [SellerController::class, 'ratings'])->whereNumber('seller');
 
 // Sign in and sign up. Limited to 6 tries a minute to slow down password guessing.
 Route::middleware('throttle:6,1')->group(function () {
@@ -52,6 +57,14 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::get('/payments/{payment:tx_ref}', [PaymentController::class, 'show']);
         Route::get('/orders', [OrderController::class, 'index']);
 
+        // In person: the seller marks the order as sold. Then, or after paying online,
+        // the buyer confirms receipt and can rate the seller. The OrderPolicy checks who is who.
+        Route::post('/orders/{order}/sale', [OrderController::class, 'markSold']);
+        Route::delete('/orders/{order}/sale', [OrderController::class, 'undoSale']);
+        Route::post('/orders/{order}/received', [OrderController::class, 'received']);
+        Route::put('/orders/{order}/rating', [RatingController::class, 'save'])->middleware('throttle:20,1');
+        Route::post('/ratings/{rating}/reply', [RatingController::class, 'reply'])->middleware('throttle:20,1');
+
         // Where a seller receives online payments.
         Route::get('/payout', [PayoutController::class, 'show']);
         Route::get('/payout/banks', [PayoutController::class, 'banks']);
@@ -80,6 +93,10 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::get('/conversations/{conversation}/messages', [MessageController::class, 'index']);
         Route::post('/conversations/{conversation}/messages', [MessageController::class, 'store'])->middleware('throttle:30,1');
         Route::get('/conversations/{conversation}/messages/{message}/photo', [MessageController::class, 'photo']);
+
+        // "Mark as sold to this buyer" in the chat. Only the seller can do it or undo it.
+        Route::post('/conversations/{conversation}/sale', [SaleController::class, 'store']);
+        Route::delete('/conversations/{conversation}/sale/{order}', [SaleController::class, 'destroy']);
 
         // Report a listing to our team. One report per listing, and at most 10 an hour, to stop spam.
         Route::post('/listings/{listing}/reports', [ReportController::class, 'store'])->middleware('throttle:10,60');

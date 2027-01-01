@@ -16,6 +16,7 @@ import OrdersPage from './pages/OrdersPage'
 import PayoutPage from './pages/PayoutPage'
 import CompleteProfilePage from './pages/CompleteProfilePage'
 import SavedPage from './pages/SavedPage'
+import SellerPage from './pages/SellerPage'
 import SellPage from './pages/SellPage'
 import WorkerOverviewPage from './pages/WorkerOverviewPage'
 import WorkerReviewPage from './pages/WorkerReviewPage'
@@ -37,6 +38,7 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/explore" element={<ExplorePage />} />
               <Route path="/listings/:id" element={<ListingPage />} />
+              <Route path="/sellers/:id" element={<SellerPage />} />
 
               {/* Customers only. Visitors are sent to sign in first. */}
               <Route

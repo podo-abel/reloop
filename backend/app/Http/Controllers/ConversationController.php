@@ -38,7 +38,7 @@ class ConversationController extends Controller
     {
         Gate::authorize('view', $conversation);
 
-        return new ConversationResource($conversation->load(['listing.coverImage', 'buyer', 'seller']));
+        return new ConversationResource($conversation->load(['listing.coverImage', 'buyer', 'seller', 'sale.items']));
     }
 
     // The "Chat with seller" button. Opens the chat this buyer already has

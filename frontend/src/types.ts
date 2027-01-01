@@ -46,7 +46,27 @@ export type Listing = {
   images?: { id: number; url: string }[]
   // The worker's last decision. Only on the seller's own listings.
   review?: { decision: string; reason: string | null; decided_at: string | null } | null
-  seller?: { id: number; name: string; city: string | null; member_since: string | null }
+  seller?: Seller
+}
+
+// What everyone can see about a seller. The rating is empty until someone rates them.
+export type Seller = {
+  id: number
+  name: string
+  city: string | null
+  member_since: string | null
+  rating: { average: number; count: number } | null
+}
+
+export type Rating = {
+  id: number
+  stars: number
+  comment: string | null
+  reply: string | null
+  replied_at: string | null
+  created_at: string
+  // Only the first name, and only on the public seller page.
+  buyer_name?: string
 }
 
 // One line in the cart: a listing and how many of it the buyer wants.
@@ -65,7 +85,7 @@ export type ActivityEntry = {
   id: number
   action: string
   action_label: string
-  group: 'auth' | 'user' | 'listing' | 'report'
+  group: 'auth' | 'user' | 'listing' | 'report' | 'order' | 'rating'
   description: string
   user: { id: number; name: string; role: Role } | null
   properties: Record<string, string> | null
@@ -82,10 +102,13 @@ export type Conversation = {
     id: number
     title: string
     price: number
+    quantity: number
     negotiable: boolean
     status: string
     cover_image_url: string | null
   }
+  // The sale made in this chat. Only sent for the open chat, not for the list.
+  sale?: { id: number; order_number: string; total: number; quantity: number; can_undo: boolean } | null
   last_message?: { body: string | null; has_photo: boolean; is_mine: boolean; created_at: string } | null
   unread_count: number
   last_message_at: string | null
@@ -119,6 +142,12 @@ export type Order = {
   seller_receives: number
   buyer: { id: number; name: string }
   seller: { id: number; name: string }
+  // Which buttons the signed-in person gets on this order.
+  can_mark_sold: boolean
+  can_undo_sale: boolean
+  can_confirm_receipt: boolean
+  can_rate: boolean
+  rating: Rating | null
   items: { listing_id: number; title: string; price: number; quantity: number }[]
 }
 

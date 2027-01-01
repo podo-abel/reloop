@@ -31,5 +31,17 @@
     "Pick a reason.": "ምክንያት ይምረጡ።",
     "The note can be at most :max characters.": "ማስታወሻው ቢበዛ :max ፊደላት ሊሆን ይችላል።",
     "Write a short reason.": "አጭር ምክንያት ይጻፉ።",
-    "This report was already handled.": "ይህ ሪፖርት አስቀድሞ ታይቷል።"
+    "This report was already handled.": "ይህ ሪፖርት አስቀድሞ ታይቷል።",
+    "This item is not for sale any more.": "ይህ ዕቃ ከእንግዲህ ለሽያጭ አይገኝም።",
+    "You only have :count left.": "የቀረዎት :count ብቻ ነው።",
+    "This sale can no longer be undone.": "ይህን ሽያጭ ከእንግዲህ መመለስ አይቻልም።",
+    "This order can no longer be marked as sold.": "ይህ ትዕዛዝ ከእንግዲህ እንደተሸጠ ምልክት ሊደረግበት አይችልም።",
+    "This order cannot be confirmed.": "ይህን ትዕዛዝ ማረጋገጥ አይቻልም።",
+    "You can rate the seller after you confirm that you received the order.": "ትዕዛዙን መቀበልዎን ካረጋገጡ በኋላ ለሻጩ ደረጃ መስጠት ይችላሉ።",
+    "This rating can no longer be changed.": "ይህን ደረጃ ከእንግዲህ መቀየር አይቻልም።",
+    "You already replied to this rating.": "ለዚህ ደረጃ አስቀድመው መልስ ሰጥተዋል።",
+    "Choose 1 to 5 stars.": "ከ1 እስከ 5 ኮከብ ይምረጡ።",
+    "The comment can be at most :max characters.": "አስተያየቱ ቢበዛ :max ፊደላት ሊሆን ይችላል።",
+    "Write a reply first.": "መጀመሪያ መልስ ይጻፉ።",
+    "The reply can be at most :max characters.": "መልሱ ቢበዛ :max ፊደላት ሊሆን ይችላል።"
 }

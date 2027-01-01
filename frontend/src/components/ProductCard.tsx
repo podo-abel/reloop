@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import SellerRating from './SellerRating'
 import { errorMessage } from '../lib/api'
 import { formatPrice } from '../lib/format'
 import { useShop } from '../shop/ShopContext'
@@ -97,6 +98,7 @@ export default function ProductCard({ listing }: { listing: Listing }) {
           <h3 className="font-headline-sm text-headline-sm text-on-surface font-normal group-hover:text-primary transition-colors">
             <Link to={`/listings/${listing.id}`}>{listing.title}</Link>
           </h3>
+          <SellerRating rating={listing.seller?.rating ?? null} />
           {listing.quantity > 1 && (
             <p className="font-body-sm text-body-sm text-on-surface-variant">{t('card.available', { count: listing.quantity })}</p>
           )}

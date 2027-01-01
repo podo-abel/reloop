@@ -23,11 +23,12 @@ class ListingController extends Controller
             'min_price' => ['nullable', 'integer', 'min:0'],
             'max_price' => ['nullable', 'integer', 'min:0'],
             'condition' => ['nullable', Rule::enum(ListingCondition::class)],
+            'seller' => ['nullable', 'integer'],
             'sort' => ['nullable', Rule::in(['newest', 'price_asc', 'price_desc'])],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:48'],
         ]);
 
-        $query = Listing::published()->with(['category', 'coverImage']);
+        $query = Listing::published()->with(['category', 'coverImage', 'seller' => fn ($seller) => $seller->withRating()]);
 
         if (! empty($filters['q'])) {
             $this->applySearch($query, $filters['q']);
@@ -48,6 +49,10 @@ class ListingController extends Controller
 
         if (isset($filters['max_price'])) {
             $query->where('price', '<=', $filters['max_price']);
+        }
+
+        if (! empty($filters['seller'])) {
+            $query->where('seller_id', $filters['seller']);
         }
 
         if (! empty($filters['condition'])) {
@@ -101,7 +106,7 @@ class ListingController extends Controller
     {
         abort_unless($listing->status->value === 'approved', 404);
 
-        $listing->load(['category.parent', 'images', 'seller']);
+        $listing->load(['category.parent', 'images', 'seller' => fn ($seller) => $seller->withRating()]);
 
         return new ListingResource($listing);
     }

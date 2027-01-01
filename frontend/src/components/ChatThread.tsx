@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ChangeEvent, FormEvent, KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
+import ChatSaleBar from './ChatSaleBar'
 import { api, errorMessage, fieldErrors } from '../lib/api'
 import { formatMessageTime, formatPrice } from '../lib/format'
 import { shrinkPhoto } from '../lib/photos'
@@ -202,7 +203,7 @@ export default function ChatThread({ conversationId, onActivity }: Props) {
     .pop()
 
   return (
-    <div className="flex-1 flex flex-col min-h-0">
+    <div className="flex-1 flex flex-col min-h-0 min-w-0">
       {/* The item this chat is about, and who it is with. */}
       <div className="flex items-center gap-space-md p-space-md border-b border-surface-variant">
         <Link
@@ -250,6 +251,14 @@ export default function ChatThread({ conversationId, onActivity }: Props) {
           </span>
         )}
       </div>
+
+      <ChatSaleBar
+        conversation={conversation}
+        onChange={(updated) => {
+          setConversation(updated)
+          onActivity()
+        }}
+      />
 
       {/* The messages, oldest at the top. */}
       <div ref={messageList} className="flex-1 overflow-y-auto p-space-md space-y-space-sm">
@@ -330,7 +339,7 @@ export default function ChatThread({ conversationId, onActivity }: Props) {
             maxLength={2000}
             placeholder={t('chat.placeholder')}
             aria-label={t('chat.placeholder')}
-            className="flex-1 resize-none bg-surface-container-lowest border border-surface-variant rounded px-space-md py-space-sm font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container"
+            className="flex-1 min-w-0 resize-none bg-surface-container-lowest border border-surface-variant rounded px-space-md py-space-sm font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container"
           />
           <button
             type="submit"

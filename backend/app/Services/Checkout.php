@@ -133,7 +133,7 @@ class Checkout
         $order->status = OrderStatus::Pending;
         $order->save();
 
-        $order->update(['order_number' => sprintf('RL-%d-%06d', now()->year, $order->id)]);
+        $order->update(['order_number' => $order->readableNumber()]);
 
         foreach ($lines as $line) {
             $listing = $listings[$line->listing_id];

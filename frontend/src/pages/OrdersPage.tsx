@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import OrderActions from '../components/OrderActions'
 import { api, errorMessage } from '../lib/api'
 import { formatDate, formatPrice } from '../lib/format'
 import type { Order } from '../types'
@@ -24,6 +25,11 @@ export default function OrdersPage() {
       .then((response) => setOrders(response.data.data))
       .catch((failure) => setError(errorMessage(failure)))
   }, [tab])
+
+  // Puts the changed order back in its place in the list.
+  function handleChange(updated: Order) {
+    setOrders((current) => current?.map((order) => (order.id === updated.id ? updated : order)) ?? null)
+  }
 
   function showTab(name: 'buying' | 'selling') {
     setOrders(null)
@@ -82,7 +88,7 @@ export default function OrdersPage() {
 
         <div className="flex flex-col gap-space-md">
           {orders?.map((order) => (
-            <OrderCard key={order.id} order={order} selling={tab === 'selling'} />
+            <OrderCard key={order.id} order={order} selling={tab === 'selling'} onChange={handleChange} />
           ))}
         </div>
       </div>
@@ -90,9 +96,16 @@ export default function OrdersPage() {
   )
 }
 
-function OrderCard({ order, selling }: { order: Order; selling: boolean }) {
+type CardProps = {
+  order: Order
+  selling: boolean
+  onChange: (order: Order) => void
+}
+
+function OrderCard({ order, selling, onChange }: CardProps) {
   const { t } = useTranslation()
   const paidOnline = order.payment_method === 'online'
+  const cancelled = order.status === 'cancelled'
 
   return (
     <div className="bg-surface-container-lowest border border-surface-variant rounded-lg overflow-hidden">
@@ -107,15 +120,30 @@ function OrderCard({ order, selling }: { order: Order; selling: boolean }) {
           </span>
         </div>
 
+        {order.status === 'completed' && (
+          <span className="ml-auto font-label-caps text-label-caps uppercase tracking-wider px-space-sm py-1 rounded border border-primary-container/40 text-primary-container">
+            {t('orders.completed')}
+          </span>
+        )}
+
+        {/* A sale the seller undid stays in the list, so nobody wonders where it went. */}
+        {cancelled && (
+          <span className="font-label-caps text-label-caps uppercase tracking-wider px-space-sm py-1 rounded border border-error/40 text-error">
+            {t('orders.cancelled')}
+          </span>
+        )}
+
         {/* Paid online is shown in the brand green, pay in person in a quiet grey. */}
-        <span
-          className={`inline-flex items-center gap-1 font-label-caps text-label-caps uppercase tracking-wider px-space-sm py-1 rounded ${
-            paidOnline ? 'bg-primary-container text-on-primary' : 'bg-surface-container-low text-on-surface-variant'
-          }`}
-        >
-          <span className="material-symbols-outlined text-[14px]">{paidOnline ? 'verified' : 'handshake'}</span>
-          {paidOnline ? t('orders.paidOnline') : t('orders.payInPerson')}
-        </span>
+        {!cancelled && (
+          <span
+            className={`inline-flex items-center gap-1 font-label-caps text-label-caps uppercase tracking-wider px-space-sm py-1 rounded ${
+              paidOnline ? 'bg-primary-container text-on-primary' : 'bg-surface-container-low text-on-surface-variant'
+            }`}
+          >
+            <span className="material-symbols-outlined text-[14px]">{paidOnline ? 'verified' : 'handshake'}</span>
+            {paidOnline ? t('orders.paidOnline') : t('orders.payInPerson')}
+          </span>
+        )}
       </div>
 
       <div className="px-space-md py-space-sm">
@@ -164,6 +192,8 @@ function OrderCard({ order, selling }: { order: Order; selling: boolean }) {
           </>
         )}
       </div>
+
+      <OrderActions order={order} selling={selling} onChange={onChange} />
     </div>
   )
 }

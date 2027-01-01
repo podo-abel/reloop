@@ -12,6 +12,8 @@ const groups = [
   { value: 'user', label: 'Account changes' },
   { value: 'listing', label: 'Moderation' },
   { value: 'report', label: 'Reports' },
+  { value: 'order', label: 'Orders' },
+  { value: 'rating', label: 'Ratings' },
 ]
 
 export default function AdminActivityPage() {
@@ -41,7 +43,7 @@ export default function AdminActivityPage() {
       <PageHeader
         eyebrow="Admin dashboard"
         title="Activity log"
-        intro="Who did what, and when. Sign-ins, failed sign-ins, account changes, moderation decisions and reports are all recorded here."
+        intro="Who did what, and when. Sign-ins, failed sign-ins, account changes, moderation decisions, reports, orders and ratings are all recorded here."
       />
 
       <div className="flex flex-wrap items-center gap-space-sm mb-space-md">

@@ -29,10 +29,20 @@ class ConversationResource extends JsonResource
                 'id' => $this->listing->id,
                 'title' => $this->listing->title,
                 'price' => $this->listing->price,
+                'quantity' => $this->listing->quantity,
                 'negotiable' => $this->listing->negotiable,
                 'status' => $this->listing->status->value,
                 'cover_image_url' => $this->listing->coverImage?->url,
             ],
+
+            // What was sold to this buyer. A finished sale cannot be undone.
+            'sale' => $this->whenLoaded('sale', fn () => $this->sale ? [
+                'id' => $this->sale->id,
+                'order_number' => $this->sale->order_number,
+                'total' => $this->sale->total,
+                'quantity' => (int) $this->sale->items->sum('quantity'),
+                'can_undo' => $this->sale->saleCanBeUndone(),
+            ] : null),
 
             'last_message' => $this->whenLoaded('latestMessage', fn () => $this->latestMessage ? [
                 'body' => $this->latestMessage->body,
