@@ -2,14 +2,24 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import LanguageSwitcher from './LanguageSwitcher'
 
-// Footer from the approved homepage. Pages that do not exist yet are plain text, not dead links.
+const year = new Date().getFullYear()
+
+// Footer from the approved homepage. Each link's text is in the translation files.
 export default function PublicFooter() {
   const { t } = useTranslation()
 
-  // Each slug is also the name of its text in the translation files.
   const marketplaceLinks = ['fashion', 'furniture', 'electronics', 'vehicles', 'property']
-  const companyItems = ['about', 'editorial', 'howWeCheck', 'press']
-  const supportItems = ['guidelines', 'safety', 'contact', 'concierge']
+  const companyLinks = [
+    { text: 'about', to: '/about' },
+    { text: 'howWeCheck', to: '/how-we-check' },
+    { text: 'terms', to: '/terms' },
+    { text: 'privacy', to: '/privacy' },
+  ]
+  const supportLinks = [
+    { text: 'guidelines', to: '/selling' },
+    { text: 'safety', to: '/safety' },
+    { text: 'contact', to: '/contact' },
+  ]
 
   return (
     <footer className="w-full bg-surface-container-low border-t border-surface-variant mt-space-xl">
@@ -54,8 +64,12 @@ export default function PublicFooter() {
               {t('footer.company')}
             </h4>
             <ul className="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
-              {companyItems.map((item) => (
-                <li key={item}>{t(`footer.${item}`)}</li>
+              {companyLinks.map((link) => (
+                <li key={link.to}>
+                  <Link className="hover:text-on-surface transition-colors" to={link.to}>
+                    {t(`footer.${link.text}`)}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
@@ -65,8 +79,12 @@ export default function PublicFooter() {
               {t('footer.support')}
             </h4>
             <ul className="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
-              {supportItems.map((item) => (
-                <li key={item}>{t(`footer.${item}`)}</li>
+              {supportLinks.map((link) => (
+                <li key={link.to}>
+                  <Link className="hover:text-on-surface transition-colors" to={link.to}>
+                    {t(`footer.${link.text}`)}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
@@ -81,7 +99,7 @@ export default function PublicFooter() {
             <LanguageSwitcher />
           </div>
           <div className="font-body-sm text-body-sm text-outline">
-            {t('footer.copyright')}
+            {t('footer.copyright', { year })}
           </div>
         </div>
       </div>

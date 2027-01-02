@@ -17,6 +17,7 @@ import CheckoutReturnPage from './pages/CheckoutReturnPage'
 import OrdersPage from './pages/OrdersPage'
 import PayoutPage from './pages/PayoutPage'
 import CompleteProfilePage from './pages/CompleteProfilePage'
+import InfoPage from './pages/InfoPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import SavedPage from './pages/SavedPage'
@@ -137,6 +138,15 @@ export default function App() {
                     </RequireAuth>
                   }
                 />
+
+                {/* Text pages from the footer. */}
+                <Route path="/about" element={<InfoPage name="about" />} />
+                <Route path="/how-we-check" element={<InfoPage name="howWeCheck" />} />
+                <Route path="/selling" element={<InfoPage name="selling" />} />
+                <Route path="/safety" element={<InfoPage name="safety" />} />
+                <Route path="/contact" element={<InfoPage name="contact" />} />
+                <Route path="/terms" element={<InfoPage name="terms" />} />
+                <Route path="/privacy" element={<InfoPage name="privacy" />} />
 
                 <Route path="*" element={<NotFoundPage />} />
               </Route>

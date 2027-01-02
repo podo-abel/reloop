@@ -38,15 +38,14 @@
     "vehicles": "Collectibles & Vehicles",
     "property": "Architectural Property",
     "about": "About RELOOP",
-    "editorial": "Monograph & Editorial",
     "howWeCheck": "How We Check Listings",
-    "press": "Press & Inquiries",
-    "guidelines": "Consignment Guidelines",
+    "guidelines": "Selling on Reloop",
     "safety": "Buyer & Seller Safety",
-    "contact": "Contact Addis HQ",
-    "concierge": "VIP Concierge",
+    "contact": "Contact us",
     "currency": "ETB (Ethiopian Birr)",
-    "copyright": "© 2025 RELOOP Luxury Consignment PLC. All rights reserved."
+    "copyright": "© {{year}} Reloop. All rights reserved.",
+    "terms": "Terms of use",
+    "privacy": "Privacy policy"
   },
   "home": {
     "heroTitle": "Good things deserve another life.",
@@ -146,7 +145,7 @@
     "password": "Password",
     "confirmPassword": "Confirm password",
     "passwordHint": "At least 8 characters, with letters and numbers.",
-    "terms": "I accept the Reloop terms of use and privacy policy.",
+    "terms": "I accept the Reloop <terms>terms of use</terms> and <privacy>privacy policy</privacy>.",
     "submitting": "Creating account...",
     "submit": "Create account",
     "haveAccount": "Already have an account?",
@@ -290,7 +289,8 @@
     "or": "or",
     "failed": "Google sign-in did not finish. Please try again.",
     "staff": "Staff accounts sign in with their email and password.",
-    "suspended": "This account has been suspended. Contact support for help."
+    "suspended": "This account has been suspended. Contact support for help.",
+    "terms": "By continuing with Google, you accept the <terms>terms of use</terms> and <privacy>privacy policy</privacy>."
   },
   "changePassword": {
     "eyebrow": "Welcome, {{name}}",
@@ -557,5 +557,205 @@
     "submit": "Save the new password",
     "askAgain": "Ask for a new link",
     "done": "Your password is changed. Sign in with the new one."
+  },
+  "info": {
+    "updated": "Last updated: 1 January 2027",
+    "englishOnly": "This page is only in English for now.",
+    "writeToUs": "Write to us",
+    "noEmailYet": "Our email address will be here soon.",
+    "about": {
+      "title": "About Reloop",
+      "intro": "Reloop is a marketplace for second-hand things in Ethiopia.",
+      "sections": [
+        {
+          "title": "Why we built it",
+          "text": "Many homes have good things that nobody uses, and many people are looking for exactly those things. Reloop helps them find each other."
+        },
+        {
+          "title": "What makes it different",
+          "text": "Our team checks every listing online before it goes live. Buyers and sellers talk in a chat on the website, so nobody has to share a phone number in public."
+        },
+        {
+          "title": "What it costs",
+          "text": "Listing an item is free. On online payments, Reloop takes a commission of 1% from the amount the seller receives. There is no commission when you pay in person."
+        }
+      ]
+    },
+    "howWeCheck": {
+      "title": "How we check listings",
+      "intro": "Someone on our team looks at every listing before buyers can see it.",
+      "sections": [
+        {
+          "title": "What we look at",
+          "text": "The photos, the title, the description, the price and the category. They should be clear, honest and fit together."
+        },
+        {
+          "title": "What happens next",
+          "text": "We approve the listing, ask the seller to change something, or reject it with a reason. If a seller edits a live listing, we check it again."
+        },
+        {
+          "title": "What we cannot check",
+          "text": "We only see what the seller sends us online. We do not hold or test the item, so always look at it yourself before you pay."
+        },
+        {
+          "title": "If something is wrong",
+          "text": "Use \"Report\" on the listing. Our team reads every report and can take the listing down."
+        }
+      ]
+    },
+    "selling": {
+      "title": "Selling on Reloop",
+      "intro": "A good listing sells faster and gets approved faster.",
+      "sections": [
+        {
+          "title": "Take clear photos",
+          "text": "Use daylight, show the item from several sides, and show any damage. You can add up to 8 photos."
+        },
+        {
+          "title": "Be honest",
+          "text": "Write what works, what does not, and why you are selling. Use your own photos, not pictures from the internet."
+        },
+        {
+          "title": "Set a fair price",
+          "text": "Write the price in Birr, and choose whether it can be negotiated."
+        },
+        {
+          "title": "What you cannot sell",
+          "text": "Stolen or fake things, weapons, drugs, medicine, live animals, and anything that is against the law in Ethiopia."
+        },
+        {
+          "title": "After the sale",
+          "text": "Mark the item as sold in the chat or in My orders, so other buyers do not ask for it. Buyers can rate you after they receive the item."
+        }
+      ]
+    },
+    "safety": {
+      "title": "Staying safe",
+      "intro": "Most people are honest. These simple steps protect you from the few who are not.",
+      "sections": [
+        {
+          "title": "When you meet",
+          "text": "Meet in a busy public place, in daylight. Bring a friend if the item is expensive."
+        },
+        {
+          "title": "If you are buying",
+          "text": "Look at the item and test it before you pay. Never send money before you have seen it. For a car or a house, check the ownership papers."
+        },
+        {
+          "title": "If you are selling",
+          "text": "Check that the money has arrived before you hand over the item. Do not trust a screenshot of a payment."
+        },
+        {
+          "title": "Keep your account safe",
+          "text": "Nobody from Reloop will ever ask for your password or a code from your phone. Keep the conversation in the Reloop chat."
+        },
+        {
+          "title": "If something feels wrong",
+          "text": "Stop, and report the listing. If you were cheated or threatened, go to the police too."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact us",
+      "intro": "We are happy to help.",
+      "sections": [
+        {
+          "title": "A problem with a listing",
+          "text": "Use \"Report\" on the page of the listing. That is the fastest way, because it goes straight to the team that checks listings."
+        },
+        {
+          "title": "A question about an item",
+          "text": "Ask the seller in the chat on the page of the item."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "These are the rules for using Reloop. By making an account, you agree to them.",
+      "sections": [
+        {
+          "title": "1. What Reloop does",
+          "text": "Reloop is a place where people sell things to each other. Reloop does not own, hold or sell the items. The sale is an agreement between the buyer and the seller."
+        },
+        {
+          "title": "2. Your account",
+          "text": "You must be 18 or older. Give your real name, email and phone number, and keep your password secret. You are responsible for what happens with your account."
+        },
+        {
+          "title": "3. Selling",
+          "text": "Only sell things that are yours and that you are allowed to sell. Describe them honestly and use your own photos. You may not sell stolen or fake things, weapons, drugs, medicine, live animals, or anything that is against the law in Ethiopia."
+        },
+        {
+          "title": "4. Our checks",
+          "text": "Our team checks listings online before they go live, and may reject or remove a listing. This check is not a guarantee. We do not see or test the item, so buyers should look at it before they pay."
+        },
+        {
+          "title": "5. Paying",
+          "text": "You can pay in person when you meet, or online through Chapa if the seller accepts it. Online, the money goes to the seller through Chapa. Reloop takes a commission of 1% from the amount the seller receives. Chapa adds its own commission for the buyer. Paying in person has no commission."
+        },
+        {
+          "title": "6. Problems and refunds",
+          "text": "Reloop does not hold the money, so the buyer and the seller have to agree on a return or a refund with each other. If someone cheated you, report the listing and write to us. We can look into it and close accounts, but we cannot promise to get your money back."
+        },
+        {
+          "title": "7. Chat and ratings",
+          "text": "Be respectful. Do not send spam, threats, insults or false ratings. Only rate a seller about something you really bought."
+        },
+        {
+          "title": "8. Suspending accounts",
+          "text": "We may remove listings or suspend accounts that break these rules or put other people at risk."
+        },
+        {
+          "title": "9. Our responsibility",
+          "text": "We work to keep Reloop safe and running, but we cannot promise that it always works without problems. We are not responsible for the quality of items, or for what buyers and sellers do, except where the law says we are."
+        },
+        {
+          "title": "10. Changes and law",
+          "text": "We may change these terms, and the date at the top shows the latest version. The laws of Ethiopia apply."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "This page explains what Reloop knows about you, why, and who can see it.",
+      "sections": [
+        {
+          "title": "1. What you give us",
+          "text": "Your name, email, phone number and password. The password is stored in a form that nobody can read, also not us. If you use Google, we get your name and email from Google, and not your Google password.\n\nWe also keep what you do on Reloop: your listings and photos, saved items, cart, orders, chats, ratings and reports."
+        },
+        {
+          "title": "2. What we save automatically",
+          "text": "For safety, we save important actions, like signing in, with the time, your IP address and the type of browser. We also save failed sign-ins. Photos of listings are made smaller before they are sent, and this removes the place where they were taken."
+        },
+        {
+          "title": "3. Payments",
+          "text": "Online payments happen on the page of Chapa. We never see your card number or PIN. Chapa gets your name, email and phone number for the payment. If you sell and add a bank account, we send its number to Chapa and keep only the last 4 digits, the bank and the name on the account."
+        },
+        {
+          "title": "4. What everyone can see",
+          "text": "Your listings with your name, city and the date you joined, and the ratings you got. If you rate a seller, people see your first name. Your email and phone number are never shown in public."
+        },
+        {
+          "title": "5. Who else can see your data",
+          "text": "The buyer or seller you chat or trade with sees your name and what you write. Our staff can see accounts, listings, orders and reports, to run Reloop. We read a chat only when we need to look into a serious problem.\n\nWe do not sell your data, and there are no ads. These companies help us run Reloop: Chapa for payments, and Google for sign-in, sending emails and the fonts on the website. We also share data when the law says we must."
+        },
+        {
+          "title": "6. Cookies",
+          "text": "We only use cookies that are needed to keep you signed in and safe. Your browser also remembers your language and light or dark mode. We do not use cookies to follow you on other websites."
+        },
+        {
+          "title": "7. How long we keep it",
+          "text": "We keep your data while you have an account. After that, we may keep records of orders and payments for as long as the law asks."
+        },
+        {
+          "title": "8. Your choices",
+          "text": "You can ask us for a copy of your data, to correct it, or to delete your account. Write to us from the email address of your account."
+        },
+        {
+          "title": "9. Changes",
+          "text": "If we change this page, we change the date at the top."
+        }
+      ]
+    }
   }
 }

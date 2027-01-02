@@ -123,6 +123,10 @@ The seeder creates demo accounts on local machines only. They all use the passwo
 
 You can also sign in with a phone number, for example `+251911000004`.
 
+### Contact email
+
+The Contact, Terms and Privacy pages show an email address. Copy `frontend/.env.example` to `frontend/.env.local`, fill in `VITE_SUPPORT_EMAIL`, and restart `npm run dev`. Until then the pages say the address is coming soon.
+
 ### Sending emails with Gmail
 
 "Forgot password" sends an email. Until this is set up, the email is only written to `backend/storage/logs/laravel.log`.
@@ -185,6 +189,7 @@ reloop/
 - [x] "Mark as sold to this buyer" from the chat, with the final price and undo
 - [x] Staff must change their starting password
 - [x] Forgot password (by email)
+- [x] Terms, privacy and help pages, linked in the footer
 - [x] Admin and worker pages on phones
 - [x] Admin Categories, Products, Orders and Statistics pages
 - [x] Admin System page (maintenance mode, backup, cache, error log)

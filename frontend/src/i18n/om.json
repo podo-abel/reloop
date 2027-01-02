@@ -38,15 +38,14 @@
     "vehicles": "Wantoota Kuufamanii fi Konkolaattota",
     "property": "Manaa fi Qabeenya",
     "about": "Waa'ee RELOOP",
-    "editorial": "Barreeffamoota",
     "howWeCheck": "Akkaataa Meeshaalee Itti Mirkaneessinu",
-    "press": "Miidiyaaf",
-    "guidelines": "Qajeelfama Gurgurtaa",
+    "guidelines": "Reloop irratti gurguruu",
     "safety": "Nageenya Bitataa fi Gurgurataa",
-    "contact": "Waajjira Finfinnee Nu Qunnamaa",
-    "concierge": "Tajaajila Addaa",
+    "contact": "Nu qunnamaa",
     "currency": "ETB (Qarshii Itoophiyaa)",
-    "copyright": "© 2025 RELOOP Luxury Consignment PLC. Mirgi seeraan eegamaadha."
+    "copyright": "© {{year}} Reloop. Mirgi seeraan eegamaadha.",
+    "terms": "Seera itti fayyadamaa",
+    "privacy": "Imaammata dhuunfaa"
   },
   "home": {
     "heroTitle": "Wantoonni gaariin jireenya biraa argachuu qabu.",
@@ -146,7 +145,7 @@
     "password": "Jecha icciitii",
     "confirmPassword": "Jecha icciitii mirkaneessi",
     "passwordHint": "Yoo xiqqaate qubee 8, qubeelee fi lakkoofsota qabu.",
-    "terms": "Seera itti fayyadamaa fi imaammata dhuunfaa Reloop nan fudhadha.",
+    "terms": "<terms>Seera itti fayyadamaa</terms> fi <privacy>imaammata dhuunfaa</privacy> Reloop nan fudhadha.",
     "submitting": "Herrega uumaa jira...",
     "submit": "Herrega uumi",
     "haveAccount": "Herrega qabdaa?",
@@ -290,7 +289,8 @@
     "or": "ykn",
     "failed": "Google-n seenuun hin xumuramne. Mee irra deebi'ii yaali.",
     "staff": "Herregni hojjettootaa imeelii fi jecha icciitiin seena.",
-    "suspended": "Herregni kun dhorkameera. Gargaarsaaf garee deeggarsaa qunnamaa."
+    "suspended": "Herregni kun dhorkameera. Gargaarsaaf garee deeggarsaa qunnamaa.",
+    "terms": "Google dhaan yoo itti fuftan, <terms>seera itti fayyadamaa</terms> fi <privacy>imaammata dhuunfaa</privacy> ni fudhattu."
   },
   "changePassword": {
     "eyebrow": "Baga nagaan dhuftan, {{name}}",
@@ -557,5 +557,117 @@
     "submit": "Jecha icciitii haaraa olkaa'i",
     "askAgain": "Linkii haaraa gaafadhu",
     "done": "Jechi icciitii kee jijjiirameera. Isa haaraan seeni."
+  },
+  "info": {
+    "updated": "Yeroo dhumaaf kan haaromfame: Amajjii 1, 2027",
+    "englishOnly": "Fuulli kun yeroof Afaan Ingiliffaa qofaan jira.",
+    "writeToUs": "Nuuf barreessaa",
+    "noEmailYet": "Teessoon imeelii keenyaa dhiyootti asitti argama.",
+    "about": {
+      "title": "Waa'ee Reloop",
+      "intro": "Reloop gabaa meeshaalee itti fayyadamanii Itoophiyaa keessatti argamuudha.",
+      "sections": [
+        {
+          "title": "Maaliif hojjenne",
+          "text": "Manneen hedduu keessa meeshaalee gaarii namni itti hin fayyadamne jiru; namoonni hedduunis meeshaalee sana barbaadu. Reloop akka wal argan gargaara."
+        },
+        {
+          "title": "Maaltu adda isa taasisa",
+          "text": "Gareen keenya meeshaa hunda osoo hin baʼin dura onlaayiniin mirkaneessa. Bitaan fi gurguraan marsariiticha keessatti haasaʼu; kanaaf lakkoofsa bilbilaa ifatti qooduun hin barbaachisu."
+        },
+        {
+          "title": "Gatiin isaa",
+          "text": "Meeshaa galchuun bilisa. Kaffaltii onlaayinii irratti Reloop waan gurguraan argatu irraa komishinii 1% fudhata. Qaamaan yoo kaffaltan komishiniin hin jiru."
+        }
+      ]
+    },
+    "howWeCheck": {
+      "title": "Akkaataa meeshaalee itti mirkaneessinu",
+      "intro": "Bitattoonni osoo hin argin dura miseensi garee keenyaa meeshaa hunda ni ilaala.",
+      "sections": [
+        {
+          "title": "Maal ilaalla",
+          "text": "Suuraalee, mata duree, ibsa, gatii fi ramaddii. Ifa, dhugaa fi kan wal simatan taʼuu qabu."
+        },
+        {
+          "title": "Sana booda",
+          "text": "Meeshaa ni raggaasifna, gurguraan akka sirreessu gaafanna, yookaan sababa kennuun ni kufisna. Gurguraan meeshaa baʼe yoo sirreesse irra deebinee mirkaneessina."
+        },
+        {
+          "title": "Waan mirkaneessuu hin dandeenye",
+          "text": "Waan gurguraan onlaayiniin nuuf erge qofa argina. Meeshicha harkatti hin qabnu, hin yaallus; kanaaf kaffaluu keessan dura yeroo hunda ofii keessaniin ilaalaa."
+        },
+        {
+          "title": "Rakkoon yoo jiraate",
+          "text": "Fuula meeshichaa irratti gabaasaa. Gareen keenya gabaasa hunda ni dubbisa; meeshichas buusuu ni dandaʼa."
+        }
+      ]
+    },
+    "selling": {
+      "title": "Reloop irratti gurguruu",
+      "intro": "Beeksisni gaariin dafee gurgurama, dafees raggaafama.",
+      "sections": [
+        {
+          "title": "Suuraa ifa taʼe kaasaa",
+          "text": "Ifa guyyaatiin kaasaa, meeshicha kallattii adda addaatiin agarsiisaa, miidhaa yoo qabaates agarsiisaa. Hanga suuraa 8 dabaluu dandeessu."
+        },
+        {
+          "title": "Dhugaa dubbadhaa",
+          "text": "Waan hojjetu, waan hin hojjenne fi maaliif akka gurgurtan barreessaa. Suuraa mataa keessanii fayyadamaa, kan interneetii miti."
+        },
+        {
+          "title": "Gatii madaalawaa kaaʼaa",
+          "text": "Gatii Qarshiin barreessaa; waliigaltee ni dandaʼama yoo taʼes filadhaa."
+        },
+        {
+          "title": "Waan gurguruun hin dandaʼamne",
+          "text": "Meeshaalee hatamanii yookaan sobaa, meeshaa waraanaa, qoricha sammuu hadoochu, qoricha fayyaa, beeyilada lubbuu qaban, fi waan seerri Itoophiyaa dhorku kamiyyuu."
+        },
+        {
+          "title": "Gurgurtaa booda",
+          "text": "Bitattoonni biroo akka hin gaafanneef, haasaa keessatti yookaan ajaja koo keessatti akka gurgurametti mallatteessaa. Bitattoonni meeshaa erga fudhatanii booda sadarkaa isiniif kennuu dandaʼu."
+        }
+      ]
+    },
+    "safety": {
+      "title": "Nageenya keessan eegaa",
+      "intro": "Namoonni baayʼeen amanamoodha. Tarkaanfiiwwan salphaan kun warra muraasa amanamoo hin taane irraa isin eegu.",
+      "sections": [
+        {
+          "title": "Yeroo wal argitan",
+          "text": "Bakka namni baayʼatutti, guyyaadhaan wal argaa. Meeshichi qaalii yoo taʼe hiriyaa waliin deemaa."
+        },
+        {
+          "title": "Yoo bitaa jirtan",
+          "text": "Kaffaluu dura meeshicha ilaalaa, yaalaas. Osoo hin argin maallaqa hin erginaa. Konkolaataa yookaan manaaf ragaa abbummaa mirkaneessaa."
+        },
+        {
+          "title": "Yoo gurguraa jirtan",
+          "text": "Meeshicha kennuu dura maallaqni galuu isaa mirkaneessaa. Suuraa iskiriinii kaffaltii hin amaninaa."
+        },
+        {
+          "title": "Herrega keessan eegaa",
+          "text": "Namni Reloop irraa jecha icciitii yookaan koodii bilbila keessanii isin gaafatu hin jiru. Haasaa keessan Reloop keessatti godhaa."
+        },
+        {
+          "title": "Wanti tokko yoo isin shakkisiise",
+          "text": "Dhaabaa, meeshichas gabaasaa. Yoo gowwoomfamtan yookaan doorsifamtan poolisiifis beeksisaa."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Nu qunnamaa",
+      "intro": "Isin gargaaruun nu gammachiisa.",
+      "sections": [
+        {
+          "title": "Rakkoo meeshaa irratti",
+          "text": "Fuula meeshichaa irratti gabaasaa. Kallattiin garee meeshaalee mirkaneessutti waan deemuuf kun karaa saffisaa dha."
+        },
+        {
+          "title": "Gaaffii waaʼee meeshaa",
+          "text": "Haasaa fuula meeshichaa irra jiruun gurguraa gaafadhaa."
+        }
+      ]
+    }
   }
 }

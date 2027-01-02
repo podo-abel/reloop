@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import LegalText from './LegalText'
 
 // "Continue with Google". This is a plain link, not an API call: the whole page
 // goes to Laravel, then to Google, and Google sends the person back to Reloop.
@@ -20,6 +21,11 @@ export default function GoogleButton() {
         </svg>
         {t('google.button')}
       </a>
+
+      {/* Google can also make a new account, without the "I accept" box of the sign-up form. */}
+      <p className="mt-space-sm font-body-sm text-body-sm text-on-surface-variant">
+        <LegalText textKey="google.terms" />
+      </p>
 
       <div className="flex items-center gap-space-md my-space-lg">
         <span className="flex-1 h-px bg-surface-variant" />

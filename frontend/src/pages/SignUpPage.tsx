@@ -4,6 +4,7 @@ import type { FormEvent } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import AuthShell from '../components/AuthShell'
 import FormField from '../components/FormField'
+import LegalText from '../components/LegalText'
 import GoogleButton from '../components/GoogleButton'
 import { useAuth, homeForRole } from '../auth/AuthContext'
 import { errorMessage, fieldErrors } from '../lib/api'
@@ -128,7 +129,7 @@ export default function SignUpPage() {
               onChange={(event) => update('terms', event.target.checked)}
               className="w-4 h-4 mt-0.5 accent-primary-container"
             />
-            {t('signUp.terms')}
+            <LegalText textKey="signUp.terms" />
           </label>
           {errors.terms && <p className="mt-space-xs font-body-sm text-body-sm text-error">{errors.terms}</p>}
         </div>

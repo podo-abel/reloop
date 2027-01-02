@@ -129,6 +129,12 @@
 
 /* Material Symbols icons, as used in the design */
 .material-symbols-outlined {
+  /* One icon is as wide as its font size. Without this, the icon's name takes up
+     much more space until the icon font has loaded. */
+  width: 1em;
+  overflow: hidden;
+  flex-shrink: 0;
+
   font-family: 'Material Symbols Outlined';
   font-weight: normal;
   font-style: normal;

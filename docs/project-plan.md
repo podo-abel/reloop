@@ -208,6 +208,14 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
   - To find the newest link on your own computer, run this in `backend/`: `grep "^Choose a new password: http" storage/logs/laravel.log | tail -1`
   - API: `POST /api/forgot-password`, `POST /api/reset-password`. `PasswordResetTest`: 8 tests. **226 tests pass** in total.
 
+### Terms, privacy and help pages
+- **Built 2027-01-01.** The footer links open About, How we check listings, Selling, Safety, Contact, Terms and Privacy. All seven use one page (`InfoPage.tsx`), and the words are in the translation files under `info`.
+- The sign-up form links to the terms and the privacy policy. "Continue with Google" has the same links, because it can also make an account.
+- Removed from the footer, because they were not true: VIP Concierge, Press, Monograph & Editorial, and "RELOOP Luxury Consignment PLC".
+- **Before going live:** the terms and the privacy policy are **drafts**. Someone at the company must approve them, best with a lawyer who knows Ethiopian law. Check above all: the minimum age of 18, the list of forbidden items, refunds, and how long data is kept. After that, translate them. They are only in English for now.
+- The privacy policy says what Reloop really stores. If that changes, change the page too.
+- People can ask for a copy of their data or to delete their account by email. There is no button for it yet, so someone has to do it by hand.
+
 ### Dashboards on phones
 - **Built 2027-01-01.** On phones and tablets, the admin and worker side menu is hidden, and a menu button at the top opens it. Computer screens look the same as before.
 - Wide tables scroll sideways inside their own box (`WideTable.tsx`), with a short hint on phones.
