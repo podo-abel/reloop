@@ -92,4 +92,18 @@ class UserController extends Controller
 
         return new UserResource($user);
     }
+
+    // For photos that are offensive or show somebody else.
+    public function removePhoto(Request $request, User $user): UserResource
+    {
+        $user->changePhoto(null);
+
+        ActivityLog::record(
+            ActivityAction::UserPhotoRemoved,
+            "{$request->user()->name} removed the profile photo of {$user->name}",
+            $user,
+        );
+
+        return new UserResource($user);
+    }
 }

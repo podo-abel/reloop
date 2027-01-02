@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
+import Avatar from '../components/Avatar'
 import DashboardLayout from '../components/DashboardLayout'
 import FormField from '../components/FormField'
 import Modal from '../components/Modal'
@@ -38,6 +39,7 @@ export default function AdminUsersPage() {
   const [saving, setSaving] = useState(false)
 
   const [confirming, setConfirming] = useState<User | null>(null)
+  const [removingPhoto, setRemovingPhoto] = useState<User | null>(null)
   const [notice, setNotice] = useState('')
 
   const loadUsers = useCallback(() => {
@@ -74,6 +76,18 @@ export default function AdminUsersPage() {
       setFormErrors(Object.keys(found).length ? found : { form: errorMessage(failure) })
     } finally {
       setSaving(false)
+    }
+  }
+
+  async function removePhoto(person: User) {
+    try {
+      await api.delete(`/admin/users/${person.id}/photo`)
+      setNotice(`The profile photo of ${person.name} was removed.`)
+      loadUsers()
+    } catch (failure) {
+      setNotice(errorMessage(failure))
+    } finally {
+      setRemovingPhoto(null)
     }
   }
 
@@ -164,7 +178,21 @@ export default function AdminUsersPage() {
                 )}
                 {result.data.map((person) => (
                   <tr key={person.id} className="border-b border-surface-variant last:border-b-0">
-                    <td className="px-space-md py-space-sm font-medium">{person.name}</td>
+                    <td className="px-space-md py-space-sm font-medium">
+                      <span className="flex items-center gap-space-sm">
+                        <Avatar name={person.name} photo={person.avatar_url} className="w-8 h-8 text-label-md" />
+                        {person.name}
+                      </span>
+                      {person.avatar_url && (
+                        <button
+                          type="button"
+                          onClick={() => setRemovingPhoto(person)}
+                          className="mt-space-xs text-on-surface-variant underline underline-offset-4 font-normal hover:text-error"
+                        >
+                          Remove photo
+                        </button>
+                      )}
+                    </td>
                     <td className="px-space-md py-space-sm text-on-surface-variant">
                       {person.email}
                       <span className="block">{person.phone}</span>
@@ -307,6 +335,30 @@ export default function AdminUsersPage() {
               }`}
             >
               {confirming.status === 'active' ? 'Suspend' : 'Reactivate'}
+            </button>
+          </div>
+        </Modal>
+      )}
+
+      {removingPhoto && (
+        <Modal title="Remove this photo?" onClose={() => setRemovingPhoto(null)}>
+          <p className="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+            The profile photo of {removingPhoto.name} will be deleted. They can add a new one.
+          </p>
+          <div className="flex justify-end gap-space-sm">
+            <button
+              type="button"
+              onClick={() => setRemovingPhoto(null)}
+              className="border border-on-surface text-on-surface font-label-md text-label-md px-space-md py-space-sm rounded hover:bg-on-surface hover:text-background transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={() => removePhoto(removingPhoto)}
+              className="bg-error text-on-primary font-label-md text-label-md px-space-md py-space-sm rounded hover:opacity-90 transition-colors"
+            >
+              Remove photo
             </button>
           </div>
         </Modal>

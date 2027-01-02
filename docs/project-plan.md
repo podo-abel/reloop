@@ -216,6 +216,16 @@ any -> removed (by an admin, or by a worker after a report; the seller sees the 
 - The privacy policy says what Reloop really stores. If that changes, change the page too.
 - People can ask for a copy of their data or to delete their account by email. There is no button for it yet, so someone has to do it by hand.
 
+### Profile photo
+- **Built 2027-01-02.** Optional on sign-up. Customers can add, change or remove it later on "My profile" (`/profile`), opened from the photo in the top bar. This is also where people who signed up with Google add one.
+- Shown in the top bar, the seller box on the product page, the seller's page and the admin Users page. Without a photo, the first letter of the name is shown.
+- The browser makes the photo smaller (400 pixels) and removes the GPS location. The old file is deleted when a photo is changed or removed.
+- Photos are not checked before they go live, so an admin can remove a bad one on the Users page. This goes to the activity log.
+- "My profile" shows the name, email and phone, but they cannot be changed there yet.
+
+### Public pages on phones
+- **Built 2027-01-02.** The top bar was cut off on phones: cart, messages, orders and "Sell" were off the screen. Below 1280 pixels it now shows search, cart and a menu with everything else (`PhoneMenu.tsx`).
+
 ### Dashboards on phones
 - **Built 2027-01-01.** On phones and tablets, the admin and worker side menu is hidden, and a menu button at the top opens it. Computer screens look the same as before.
 - Wide tables scroll sideways inside their own box (`WideTable.tsx`), with a short hint on phones.

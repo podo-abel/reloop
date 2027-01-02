@@ -23,7 +23,8 @@
     "messages": "Ergaawwan",
     "messagesUnread_one": "Ergaawwan, {{count}} hin dubbifamne",
     "messagesUnread_other": "Ergaawwan, {{count}} hin dubbifamne",
-    "orders": "Ajajawwan koo"
+    "orders": "Ajajawwan koo",
+    "menu": "Baafata"
   },
   "footer": {
     "tagline": "Wantoonni gaariin jireenya biraa argachuu qabu. Uffata, meeshaalee dizaayinii fi meeshaalee itti fayyadaman biroo Itoophiyaa guutuu keessatti dhiheessina.",
@@ -625,7 +626,7 @@
         },
         {
           "title": "Gurgurtaa booda",
-          "text": "Bitattoonni biroo akka hin gaafanneef, haasaa keessatti yookaan ajaja koo keessatti akka gurgurametti mallatteessaa. Bitattoonni meeshaa erga fudhatanii booda sadarkaa isiniif kennuu dandaʼu."
+          "text": "Bitattoonni biroo akka hin gaafanneef, haasaa keessatti yookaan \"Ajajawwan koo\" keessatti akka gurgurametti mallatteessaa. Bitattoonni meeshaa erga fudhatanii booda sadarkaa isiniif kennuu dandaʼu."
         }
       ]
     },
@@ -669,5 +670,17 @@
         }
       ]
     }
+  },
+  "photo": {
+    "add": "Suuraa piroofaayilii dabali",
+    "change": "Suuraa jijjiiri",
+    "remove": "Suuraa haqi",
+    "hint": "Dirqama miti. Namni hundi arguu dandaʼa.",
+    "wait": "Xiqqoo eegi...",
+    "failed": "Suuraa kana dubbisuu hin dandeenye. Maaloo kan biraa yaali."
+  },
+  "profile": {
+    "title": "Piroofaayilii koo",
+    "private": "Imeeliin fi lakkoofsi bilbilaa kee gonkumaa ifatti hin mulʼatu."
   }
 }

@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { cartButtonLabel } from '../components/ProductCard'
 import ReportListingModal from '../components/ReportListingModal'
+import Avatar from '../components/Avatar'
 import SellerRating from '../components/SellerRating'
 import { api, errorMessage } from '../lib/api'
 import { formatDate, formatPrice } from '../lib/format'
@@ -260,9 +261,7 @@ export default function ListingPage() {
 
             {listing.seller && (
               <div className="flex items-center gap-space-md bg-surface-container-low rounded-lg p-space-md">
-                <div className="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm">
-                  {listing.seller.name.charAt(0)}
-                </div>
+                <Avatar name={listing.seller.name} photo={listing.seller.avatar_url} className="w-12 h-12 text-headline-sm" />
                 <div>
                   <span className="font-label-caps text-label-caps text-outline uppercase block">{t('listing.seller')}</span>
                   <Link

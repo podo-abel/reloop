@@ -13,6 +13,7 @@ class SellerResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
+            'avatar_url' => $this->photoUrl(),
             'city' => $this->city,
             'member_since' => $this->created_at?->toIso8601String(),
 

@@ -23,6 +23,9 @@ class RegisterRequest extends FormRequest
 
             'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
             'terms' => ['accepted'],
+
+            // Optional. Same rules as on "My profile".
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 

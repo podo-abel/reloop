@@ -17,6 +17,7 @@ import CheckoutReturnPage from './pages/CheckoutReturnPage'
 import OrdersPage from './pages/OrdersPage'
 import PayoutPage from './pages/PayoutPage'
 import CompleteProfilePage from './pages/CompleteProfilePage'
+import ProfilePage from './pages/ProfilePage'
 import InfoPage from './pages/InfoPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
@@ -135,6 +136,15 @@ export default function App() {
                   element={
                     <RequireAuth roles={['customer']}>
                       <MessagesPage />
+                    </RequireAuth>
+                  }
+                />
+
+                <Route
+                  path="/profile"
+                  element={
+                    <RequireAuth roles={['customer']}>
+                      <ProfilePage />
                     </RequireAuth>
                   }
                 />

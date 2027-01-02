@@ -6,6 +6,7 @@ import AuthShell from '../components/AuthShell'
 import FormField from '../components/FormField'
 import LegalText from '../components/LegalText'
 import GoogleButton from '../components/GoogleButton'
+import PhotoPicker from '../components/PhotoPicker'
 import { useAuth, homeForRole } from '../auth/AuthContext'
 import { errorMessage, fieldErrors } from '../lib/api'
 
@@ -23,6 +24,7 @@ export default function SignUpPage() {
     password_confirmation: '',
     terms: false,
   })
+  const [photo, setPhoto] = useState<{ file: File; preview: string } | null>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [message, setMessage] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -36,6 +38,16 @@ export default function SignUpPage() {
     setForm({ ...form, [field]: value })
   }
 
+  function choosePhoto(file: File | null) {
+    // Free the preview of the photo they chose before.
+    if (photo) {
+      URL.revokeObjectURL(photo.preview)
+    }
+
+    setPhoto(file ? { file, preview: URL.createObjectURL(file) } : null)
+    setErrors({ ...errors, photo: '' })
+  }
+
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
 
@@ -44,7 +56,7 @@ export default function SignUpPage() {
     setSubmitting(true)
 
     try {
-      await signUp(form)
+      await signUp({ ...form, photo: photo?.file ?? null })
     } catch (error) {
       const found = fieldErrors(error)
       setErrors(found)
@@ -120,6 +132,14 @@ export default function SignUpPage() {
         <p className="font-body-sm text-body-sm text-outline -mt-space-sm">
           {t('signUp.passwordHint')}
         </p>
+
+        <PhotoPicker
+          name={form.name}
+          photo={photo?.preview ?? null}
+          onChoose={choosePhoto}
+          onRemove={() => choosePhoto(null)}
+          error={errors.photo}
+        />
 
         <div>
           <label className="flex items-start gap-space-sm font-body-sm text-body-sm text-on-surface-variant">

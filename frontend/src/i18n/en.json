@@ -23,7 +23,8 @@
     "messages": "Messages",
     "messagesUnread_one": "Messages, {{count}} unread",
     "messagesUnread_other": "Messages, {{count}} unread",
-    "orders": "My orders"
+    "orders": "My orders",
+    "menu": "Menu"
   },
   "footer": {
     "tagline": "Good things deserve another life. Curating archival fashion, design artifacts, and other second-hand finds across Ethiopia.",
@@ -721,7 +722,7 @@
       "sections": [
         {
           "title": "1. What you give us",
-          "text": "Your name, email, phone number and password. The password is stored in a form that nobody can read, also not us. If you use Google, we get your name and email from Google, and not your Google password.\n\nWe also keep what you do on Reloop: your listings and photos, saved items, cart, orders, chats, ratings and reports."
+          "text": "Your name, email, phone number and password, and a profile photo if you add one. The password is stored in a form that nobody can read, also not us. If you use Google, we get your name and email from Google, and not your Google password.\n\nWe also keep what you do on Reloop: your listings and photos, saved items, cart, orders, chats, ratings and reports."
         },
         {
           "title": "2. What we save automatically",
@@ -733,7 +734,7 @@
         },
         {
           "title": "4. What everyone can see",
-          "text": "Your listings with your name, city and the date you joined, and the ratings you got. If you rate a seller, people see your first name. Your email and phone number are never shown in public."
+          "text": "Your listings with your name, profile photo, city and the date you joined, and the ratings you got. If you rate a seller, people see your first name. Your email and phone number are never shown in public."
         },
         {
           "title": "5. Who else can see your data",
@@ -757,5 +758,17 @@
         }
       ]
     }
+  },
+  "photo": {
+    "add": "Add a profile photo",
+    "change": "Change photo",
+    "remove": "Remove photo",
+    "hint": "Optional. Everyone can see it.",
+    "wait": "One moment...",
+    "failed": "We could not read this photo. Please try another one."
+  },
+  "profile": {
+    "title": "My profile",
+    "private": "Your email and phone number are never shown in public."
   }
 }

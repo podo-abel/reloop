@@ -15,6 +15,7 @@ enum ActivityAction: string
     case UserCreated = 'user.created';
     case UserSuspended = 'user.suspended';
     case UserReactivated = 'user.reactivated';
+    case UserPhotoRemoved = 'user.photo_removed';
 
     case ListingSubmitted = 'listing.submitted';
     case ListingTakenDown = 'listing.taken_down';
@@ -64,6 +65,7 @@ enum ActivityAction: string
             self::UserCreated => 'User created',
             self::UserSuspended => 'User suspended',
             self::UserReactivated => 'User reactivated',
+            self::UserPhotoRemoved => 'Profile photo removed',
             self::ListingSubmitted => 'Sent for review',
             self::ListingTakenDown => 'Taken down by seller',
             self::ListingDeleted => 'Draft deleted',

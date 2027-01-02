@@ -5,6 +5,8 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth, homeForRole } from '../auth/AuthContext'
 import { api } from '../lib/api'
 import type { Category } from '../types'
+import Avatar from './Avatar'
+import PhoneMenu from './PhoneMenu'
 import ThemeToggle from './ThemeToggle'
 import LanguageSwitcher from './LanguageSwitcher'
 import { useShop } from '../shop/ShopContext'
@@ -13,9 +15,12 @@ import { useShop } from '../shop/ShopContext'
 export default function PublicHeader() {
   const { t, i18n } = useTranslation()
   const { user, signOut } = useAuth()
-  const { cartCount, unreadMessages } = useShop()
+  const { unreadMessages } = useShop()
   const navigate = useNavigate()
   const location = useLocation()
+
+  // Staff accounts are for work only, so they do not sell or buy.
+  const canShop = !user || user.role === 'customer'
 
   const [search, setSearch] = useState('')
   const [categories, setCategories] = useState<Category[]>([])
@@ -140,7 +145,7 @@ export default function PublicHeader() {
           </nav>
         </div>
 
-        <form onSubmit={handleSearch} className="flex-1 max-w-md hidden lg:flex items-center">
+        <form onSubmit={handleSearch} className="flex-1 max-w-md hidden xl:flex items-center">
           <div className="w-full flex items-center gap-space-sm px-space-md py-space-xs bg-surface-container-lowest border border-surface-variant rounded">
             <span className="material-symbols-outlined text-outline text-[18px]">search</span>
             <input
@@ -153,15 +158,16 @@ export default function PublicHeader() {
           </div>
         </form>
 
-        <div className="flex items-center gap-space-md">
-          <Link
-            to="/explore"
-            aria-label={t('nav.search')}
-            className="lg:hidden flex items-center justify-center text-on-surface-variant hover:text-on-surface"
-          >
+        {/* Phones and tablets: search, cart and a menu with everything else. */}
+        <div className="xl:hidden flex items-center gap-space-md">
+          <Link to="/explore" aria-label={t('nav.search')} className="flex items-center text-on-surface-variant hover:text-on-surface">
             <span className="material-symbols-outlined text-[22px]">search</span>
           </Link>
+          {canShop && <CartLink />}
+          <PhoneMenu onSignOut={handleSignOut} />
+        </div>
 
+        <div className="hidden xl:flex items-center gap-space-md">
           <LanguageSwitcher />
           <ThemeToggle />
 
@@ -173,6 +179,11 @@ export default function PublicHeader() {
                   className="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors px-space-xs"
                 >
                   {t('nav.dashboard')}
+                </Link>
+              )}
+              {user.role === 'customer' && (
+                <Link to="/profile" aria-label={t('profile.title')} title={t('profile.title')} className="shrink-0">
+                  <Avatar name={user.name} photo={user.avatar_url} className="w-8 h-8 text-label-md" />
                 </Link>
               )}
               <button
@@ -192,8 +203,7 @@ export default function PublicHeader() {
             </Link>
           )}
 
-          {/* Staff accounts are for work only, so they do not sell or buy. */}
-          {(!user || user.role === 'customer') && (
+          {canShop && (
             <>
               <Link
                 to="/sell"
@@ -252,25 +262,34 @@ export default function PublicHeader() {
                 <span className="material-symbols-outlined text-[22px]">favorite</span>
               </Link>
 
-              <Link
-                to="/cart"
-                aria-label={t('nav.cartCount', { count: cartCount })}
-                title={t('nav.cart')}
-                className="relative flex items-center text-on-surface-variant hover:text-on-surface transition-colors"
-              >
-                <span className="material-symbols-outlined text-[22px]">shopping_cart</span>
-
-                {/* How many items are in the cart. Hidden when it is empty. */}
-                {cartCount > 0 && (
-                  <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-primary-container text-on-primary text-[11px] font-semibold leading-none">
-                    {cartCount}
-                  </span>
-                )}
-              </Link>
+              <CartLink />
             </>
           )}
         </div>
       </div>
     </header>
+  )
+}
+
+function CartLink() {
+  const { t } = useTranslation()
+  const { cartCount } = useShop()
+
+  return (
+    <Link
+      to="/cart"
+      aria-label={t('nav.cartCount', { count: cartCount })}
+      title={t('nav.cart')}
+      className="relative flex items-center text-on-surface-variant hover:text-on-surface transition-colors"
+    >
+      <span className="material-symbols-outlined text-[22px]">shopping_cart</span>
+
+      {/* How many items are in the cart. Hidden when it is empty. */}
+      {cartCount > 0 && (
+        <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-primary-container text-on-primary text-[11px] font-semibold leading-none">
+          {cartCount}
+        </span>
+      )}
+    </Link>
   )
 }

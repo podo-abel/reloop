@@ -1,9 +1,7 @@
 // Phone photos are often 4 to 8 MB. We make them smaller before uploading,
 // so they upload fast on mobile data and stay under Laravel's 2 MB limit.
 // Re-drawing the photo also removes hidden details like the GPS location.
-const longestSide = 1600
-
-export async function shrinkPhoto(file: File): Promise<File> {
+export async function shrinkPhoto(file: File, longestSide = 1600): Promise<File> {
   const image = await createImageBitmap(file)
 
   const scale = Math.min(1, longestSide / Math.max(image.width, image.height))

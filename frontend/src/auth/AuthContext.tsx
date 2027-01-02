@@ -10,6 +10,8 @@ type SignUpData = {
   password: string
   password_confirmation: string
   terms: boolean
+  // Optional.
+  photo: File | null
 }
 
 type PasswordData = {
@@ -25,6 +27,7 @@ type AuthState = {
   signUp: (data: SignUpData) => Promise<User>
   signOut: () => Promise<void>
   savePhone: (phone: string) => Promise<void>
+  savePhoto: (photo: File | null) => Promise<void>
   changePassword: (data: PasswordData) => Promise<void>
 }
 
@@ -55,7 +58,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signUp = useCallback(async (data: SignUpData) => {
     await getCsrfCookie()
 
-    const response = await api.post('/register', data)
+    // Sent as a form, because it can contain a photo.
+    const response = await api.postForm('/register', data)
     setUser(response.data.data)
 
     return response.data.data as User
@@ -72,13 +76,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(response.data.data)
   }, [])
 
+  // Without a photo, the current one is removed.
+  const savePhoto = useCallback(async (photo: File | null) => {
+    const response = photo ? await api.postForm('/user/photo', { photo }) : await api.delete('/user/photo')
+    setUser(response.data.data)
+  }, [])
+
   const changePassword = useCallback(async (data: PasswordData) => {
     const response = await api.put('/user/password', data)
     setUser(response.data.data)
   }, [])
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, savePhone, changePassword }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, savePhone, savePhoto, changePassword }}>
       {children}
     </AuthContext.Provider>
   )

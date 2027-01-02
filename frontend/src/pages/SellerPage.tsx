@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
+import Avatar from '../components/Avatar'
 import ProductCard from '../components/ProductCard'
 import RatingText from '../components/RatingText'
 import SellerRating from '../components/SellerRating'
@@ -69,9 +70,7 @@ export default function SellerPage() {
     <section className="w-full px-margin md:px-margin-desktop py-space-xl">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex items-center gap-space-md mb-space-xl">
-          <div className="w-16 h-16 shrink-0 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline-md text-headline-md">
-            {seller.name.charAt(0)}
-          </div>
+          <Avatar name={seller.name} photo={seller.avatar_url} className="w-16 h-16 text-headline-md" />
           <div>
             <h1 className="font-headline-lg text-headline-lg text-on-surface font-light tracking-tight">{seller.name}</h1>
             <div className="flex flex-wrap items-center gap-x-space-md font-body-sm text-body-sm text-on-surface-variant">

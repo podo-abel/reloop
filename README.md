@@ -190,6 +190,8 @@ reloop/
 - [x] Staff must change their starting password
 - [x] Forgot password (by email)
 - [x] Terms, privacy and help pages, linked in the footer
+- [x] Optional profile photo, and a "My profile" page
+- [x] Menu for phones on the public pages
 - [x] Admin and worker pages on phones
 - [x] Admin Categories, Products, Orders and Statistics pages
 - [x] Admin System page (maintenance mode, backup, cache, error log)

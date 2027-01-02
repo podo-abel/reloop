@@ -14,6 +14,7 @@ use App\Http\Controllers\MyListingController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PayoutController;
+use App\Http\Controllers\ProfilePhotoController;
 use App\Http\Controllers\RatingController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SaleController;
@@ -47,6 +48,8 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::patch('/user/phone', [AuthController::class, 'updatePhone']);
     Route::put('/user/password', [AuthController::class, 'updatePassword'])->middleware('throttle:6,1');
+    Route::post('/user/photo', [ProfilePhotoController::class, 'update'])->middleware('throttle:10,1');
+    Route::delete('/user/photo', [ProfilePhotoController::class, 'destroy']);
 
     // Buying and saving. Staff accounts are for work only, so only customers can do this.
     Route::middleware(['role:customer', 'phone'])->group(function () {
@@ -127,6 +130,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::get('/users', [Admin\UserController::class, 'index']);
         Route::post('/users', [Admin\UserController::class, 'store']);
         Route::patch('/users/{user}/status', [Admin\UserController::class, 'updateStatus']);
+        Route::delete('/users/{user}/photo', [Admin\UserController::class, 'removePhoto']);
 
         Route::get('/listings', [Admin\ListingController::class, 'index']);
         Route::get('/listings/{listing}', [Admin\ListingController::class, 'show']);

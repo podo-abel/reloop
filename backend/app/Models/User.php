@@ -13,7 +13,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 
 // Role and status are left out of Fillable on purpose.
@@ -69,6 +71,25 @@ class User extends Authenticatable
     public function sendPasswordResetNotification($token): void
     {
         $this->notify((new ResetPassword($token))->locale(app()->getLocale()));
+    }
+
+    // Saves a new profile photo, or removes it when there is none. The old file is deleted.
+    public function changePhoto(?UploadedFile $photo): void
+    {
+        $oldPath = $this->avatar_path;
+
+        $this->avatar_path = $photo?->store('avatars', 'public');
+        $this->save();
+
+        if ($oldPath) {
+            Storage::disk('public')->delete($oldPath);
+        }
+    }
+
+    // Full web address of the profile photo, for the frontend.
+    public function photoUrl(): ?string
+    {
+        return $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null;
     }
 
     // Listings this user is selling.

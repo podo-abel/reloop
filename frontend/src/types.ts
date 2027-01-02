@@ -71,6 +71,7 @@ export type Listing = {
 export type Seller = {
   id: number
   name: string
+  avatar_url: string | null
   city: string | null
   member_since: string | null
   rating: { average: number; count: number } | null

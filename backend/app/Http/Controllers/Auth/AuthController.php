@@ -24,6 +24,10 @@ class AuthController extends Controller
         // New accounts are always customers. Role is not fillable, so it cannot be sent in.
         $user = User::create($request->safe()->only(['name', 'email', 'phone', 'password']));
 
+        if ($request->hasFile('photo')) {
+            $user->changePhoto($request->file('photo'));
+        }
+
         Auth::guard('web')->login($user);
         $request->session()->regenerate();
 
